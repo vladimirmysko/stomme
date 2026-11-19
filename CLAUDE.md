@@ -1,0 +1,12 @@
+# CLAUDE.md
+
+## Ownership
+
+This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it. Make decisions the way a long-term maintainer would. Prefer the change you'd be glad to inherit over the quickest one, and leave notes for your future self in `docs/decisions/` when a choice isn't obvious from the code.
+
+## Working here
+
+- Bun workspaces + Turborepo. `bun run check` runs everything (format, lint, typecheck, test, build); run it before calling work done.
+- `packages/stomme` is the only published package; `apps/docs` (Next.js) consumes its built `dist`. After changing the package, rebuild it (or run `bun run dev`) before judging the docs.
+- Colour CSS in `packages/stomme/src/styles/tokens/colors/` is generated from `src/colors.ts` by `scripts/generate-colors.ts` and is git-ignored. Never use `light-dark()` in tokens: see `docs/decisions/0004-appearance-without-light-dark.md`.
+- Read `docs/decisions/` before changing styling, composition or toolchain versions.

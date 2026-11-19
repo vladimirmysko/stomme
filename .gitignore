@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Generated from @radix-ui/colors by packages/stomme/scripts/generate-colors.ts
+packages/stomme/src/styles/tokens/colors/
+
+.DS_Store
+.env*.local

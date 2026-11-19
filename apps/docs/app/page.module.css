@@ -1,0 +1,123 @@
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5);
+}
+
+.header {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-7);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-8);
+  line-height: var(--line-height-8);
+  letter-spacing: var(--letter-spacing-8);
+}
+
+.lead {
+  margin: var(--space-2) 0 0;
+  color: var(--gray-11);
+}
+
+.button {
+  flex-shrink: 0;
+  height: var(--space-6);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-2);
+  background: var(--accent-9);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-medium);
+  cursor: var(--cursor-button);
+}
+
+.button:hover {
+  background: var(--accent-10);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus-8);
+  outline-offset: 2px;
+}
+
+.section {
+  margin-bottom: var(--space-8);
+}
+
+.heading {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-5);
+  line-height: var(--line-height-5);
+}
+
+.steps,
+.row {
+  display: grid;
+  grid-template-columns: 96px repeat(12, 1fr);
+  gap: 4px;
+  align-items: center;
+}
+
+.row + .row,
+.row {
+  margin-top: 4px;
+}
+
+.label {
+  font-size: var(--font-size-1);
+  color: var(--gray-11);
+}
+
+.stepNumber {
+  font-size: var(--font-size-1);
+  color: var(--gray-10);
+  text-align: center;
+}
+
+.swatch {
+  height: 32px;
+  border-radius: var(--radius-2);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-3);
+}
+
+.solid {
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-thumb);
+  background: var(--accent-9);
+  color: var(--accent-contrast);
+  font-size: var(--font-size-2);
+}
+
+@media (max-width: 640px) {
+  .steps,
+  .row {
+    grid-template-columns: 64px repeat(12, 1fr);
+    gap: 2px;
+  }
+
+  .swatch {
+    height: 24px;
+  }
+}

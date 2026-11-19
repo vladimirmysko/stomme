@@ -1,0 +1,232 @@
+/*
+ * Non-colour tokens and the root styles of <Theme>.
+ *
+ * Tokens that depend on Theme settings (scaling, radius, gray) are declared on
+ * every `.stomme` element, so a nested Theme recomputes them. Declarations use
+ * `:where()` to keep specificity at zero, which lets the `[data-*]` selectors of
+ * the same layer override them regardless of source order.
+ *
+ * Tokens that differ by appearance use the `--stomme-light` / `--stomme-dark`
+ * switches: `var(--stomme-light, A) var(--stomme-dark, B)` is A under the nearest
+ * `.light` and B under the nearest `.dark`. See
+ * docs/decisions/0004-appearance-without-light-dark.md.
+ */
+
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+
+@import './colors/black-white.css';
+
+@layer stomme.tokens {
+  /* `initial` makes var() fall back to its second argument; an empty value
+     makes the whole var() collapse to nothing. */
+  :root,
+  .light {
+    color-scheme: light;
+    --stomme-light: initial;
+    --stomme-dark: ;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --stomme-light: ;
+    --stomme-dark: initial;
+  }
+
+  :where(.stomme) {
+    /* Scaling */
+    --scaling: 1;
+
+    /* Space */
+    --space-1: calc(4px * var(--scaling));
+    --space-2: calc(8px * var(--scaling));
+    --space-3: calc(12px * var(--scaling));
+    --space-4: calc(16px * var(--scaling));
+    --space-5: calc(24px * var(--scaling));
+    --space-6: calc(32px * var(--scaling));
+    --space-7: calc(40px * var(--scaling));
+    --space-8: calc(48px * var(--scaling));
+    --space-9: calc(64px * var(--scaling));
+
+    /* Typography */
+    --default-font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', system-ui,
+      sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --heading-font-family: var(--default-font-family);
+    --code-font-family:
+      ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', Consolas,
+      'Liberation Mono', monospace;
+
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+
+    --font-size-1: calc(12px * var(--scaling));
+    --font-size-2: calc(14px * var(--scaling));
+    --font-size-3: calc(16px * var(--scaling));
+    --font-size-4: calc(18px * var(--scaling));
+    --font-size-5: calc(20px * var(--scaling));
+    --font-size-6: calc(24px * var(--scaling));
+    --font-size-7: calc(28px * var(--scaling));
+    --font-size-8: calc(35px * var(--scaling));
+    --font-size-9: calc(60px * var(--scaling));
+
+    --line-height-1: calc(16px * var(--scaling));
+    --line-height-2: calc(20px * var(--scaling));
+    --line-height-3: calc(24px * var(--scaling));
+    --line-height-4: calc(26px * var(--scaling));
+    --line-height-5: calc(28px * var(--scaling));
+    --line-height-6: calc(30px * var(--scaling));
+    --line-height-7: calc(36px * var(--scaling));
+    --line-height-8: calc(40px * var(--scaling));
+    --line-height-9: calc(60px * var(--scaling));
+
+    --letter-spacing-1: 0.0025em;
+    --letter-spacing-2: 0em;
+    --letter-spacing-3: 0em;
+    --letter-spacing-4: -0.0025em;
+    --letter-spacing-5: -0.005em;
+    --letter-spacing-6: -0.00625em;
+    --letter-spacing-7: -0.0075em;
+    --letter-spacing-8: -0.01em;
+    --letter-spacing-9: -0.025em;
+
+    /* Surfaces */
+    --color-background: var(--stomme-light, white) var(--stomme-dark, var(--gray-1));
+    --color-overlay: var(--stomme-light, var(--black-a6)) var(--stomme-dark, var(--black-a8));
+    --color-surface: var(--stomme-light, color-mix(in oklab, white 85%, transparent))
+      var(--stomme-dark, color-mix(in oklab, var(--gray-2) 50%, transparent));
+    --color-panel-solid: var(--stomme-light, white) var(--stomme-dark, var(--gray-2));
+    --color-panel-translucent: var(--stomme-light, color-mix(in oklab, white 70%, transparent))
+      var(--stomme-dark, color-mix(in oklab, var(--gray-2) 70%, transparent));
+    --color-panel: var(--color-panel-translucent);
+    --backdrop-filter-panel: blur(64px);
+    --color-transparent: transparent;
+
+    /* Focus */
+    --focus-8: var(--accent-8);
+    --focus-a8: var(--accent-a8);
+
+    /* Shadows */
+    --shadow-1:
+      inset 0 0 0 1px var(--gray-a5), inset 0 1.5px 2px 0 var(--gray-a2),
+      inset 0 1.5px 2px 0 var(--black-a2);
+    --shadow-2:
+      0 0 0 1px var(--gray-a3), 0 0 0 0.5px var(--black-a1), 0 1px 1px 0 var(--gray-a2),
+      0 2px 1px -1px var(--black-a1), 0 1px 3px 0 var(--black-a1);
+    --shadow-3:
+      0 0 0 1px var(--gray-a3), 0 2px 3px -2px var(--gray-a3), 0 3px 12px -4px var(--black-a2),
+      0 4px 16px -8px var(--black-a2);
+    --shadow-4:
+      0 0 0 1px var(--gray-a3), 0 8px 40px var(--black-a1), 0 12px 32px -16px var(--gray-a3);
+    --shadow-5:
+      0 0 0 1px var(--gray-a3), 0 12px 60px var(--black-a3), 0 12px 32px -16px var(--gray-a5);
+    --shadow-6:
+      0 0 0 1px var(--gray-a3), 0 12px 60px var(--black-a3), 0 16px 64px var(--gray-a2),
+      0 16px 36px -20px var(--gray-a7);
+
+    /* Radius */
+    --radius-factor: 1;
+    --radius-full: 0px;
+    --radius-thumb: 9999px;
+
+    /* Cursors */
+    --cursor-button: default;
+    --cursor-checkbox: default;
+    --cursor-disabled: not-allowed;
+    --cursor-link: pointer;
+    --cursor-menu-item: default;
+    --cursor-radio: default;
+    --cursor-slider-thumb: default;
+    --cursor-switch: default;
+  }
+
+  /* Radius steps are recomputed wherever the factor can change: on every Theme,
+     and on any component that takes a `radius` prop. */
+  :where(.stomme, [data-radius]) {
+    --radius-1: calc(3px * var(--scaling) * var(--radius-factor));
+    --radius-2: calc(4px * var(--scaling) * var(--radius-factor));
+    --radius-3: calc(6px * var(--scaling) * var(--radius-factor));
+    --radius-4: calc(8px * var(--scaling) * var(--radius-factor));
+    --radius-5: calc(12px * var(--scaling) * var(--radius-factor));
+    --radius-6: calc(16px * var(--scaling) * var(--radius-factor));
+  }
+
+  [data-radius='none'] {
+    --radius-factor: 0;
+    --radius-full: 0px;
+    --radius-thumb: 0.5px;
+  }
+  [data-radius='small'] {
+    --radius-factor: 0.75;
+    --radius-full: 0px;
+    --radius-thumb: 0.5px;
+  }
+  [data-radius='medium'] {
+    --radius-factor: 1;
+    --radius-full: 0px;
+    --radius-thumb: 9999px;
+  }
+  [data-radius='large'] {
+    --radius-factor: 1.5;
+    --radius-full: 0px;
+    --radius-thumb: 9999px;
+  }
+  [data-radius='full'] {
+    --radius-factor: 1.5;
+    --radius-full: 9999px;
+    --radius-thumb: 9999px;
+  }
+
+  [data-scaling='90%'] {
+    --scaling: 0.9;
+  }
+  [data-scaling='95%'] {
+    --scaling: 0.95;
+  }
+  [data-scaling='100%'] {
+    --scaling: 1;
+  }
+  [data-scaling='105%'] {
+    --scaling: 1.05;
+  }
+  [data-scaling='110%'] {
+    --scaling: 1.1;
+  }
+
+  [data-panel-background='solid'] {
+    --color-panel: var(--color-panel-solid);
+    --backdrop-filter-panel: none;
+  }
+  [data-panel-background='translucent'] {
+    --color-panel: var(--color-panel-translucent);
+    --backdrop-filter-panel: blur(64px);
+  }
+}
+
+@layer stomme.base {
+  .stomme {
+    font-family: var(--default-font-family);
+    font-size: var(--font-size-3);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    line-height: var(--line-height-3);
+    letter-spacing: var(--letter-spacing-3);
+    text-align: start;
+    color: var(--gray-12);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stomme:where([data-has-background='true']) {
+    background-color: var(--color-background);
+  }
+
+  .stomme:where([data-is-root-theme='true']) {
+    position: relative;
+    z-index: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
