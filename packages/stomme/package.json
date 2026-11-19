@@ -21,6 +21,8 @@
       "default": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./components.css": "./dist/components.css",
+    "./utilities.css": "./dist/utilities.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens/base.css": "./dist/tokens/base.css",
     "./tokens/colors/*.css": "./dist/tokens/colors/*.css",
@@ -29,7 +31,7 @@
   "scripts": {
     "build": "bun scripts/build.ts",
     "dev": "bun scripts/build.ts --watch",
-    "generate": "bun scripts/generate-colors.ts",
+    "generate": "bun scripts/generate-colors.ts && bun scripts/generate-utilities.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "bun run generate && vitest run"

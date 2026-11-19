@@ -1,6 +1,6 @@
 /**
- * Builds the package: colour tokens → JS and types (tsdown) → CSS (Lightning CSS).
- * `--watch` keeps both halves rebuilding.
+ * Builds the package: generated CSS (colour tokens, utilities) → CSS (Lightning
+ * CSS) → JS and types (tsdown). `--watch` keeps everything rebuilding.
  */
 import { $, Glob } from 'bun';
 import { watch } from 'node:fs';
@@ -17,7 +17,11 @@ const isWatch = process.argv.includes('--watch');
 if (!isWatch) {
   await rm(join(root, 'dist'), { recursive: true, force: true });
 }
-await $`bun ${join(import.meta.dir, 'generate-colors.ts')}`.cwd(root);
+const generate = async (script: string) => {
+  await $`bun ${join(import.meta.dir, script)}`.cwd(root);
+};
+await generate('generate-colors.ts');
+await generate('generate-utilities.ts');
 await buildCss();
 
 if (isWatch) {
@@ -33,6 +37,19 @@ if (isWatch) {
     }, 50);
   });
   console.log('Watching src/styles for CSS changes');
+
+  // Utilities come from the *.props.ts files. The generator runs in its own
+  // process so it imports fresh modules; its output wakes the CSS watcher above.
+  let pendingProps: ReturnType<typeof setTimeout> | undefined;
+  watch(join(root, 'src'), { recursive: true }, (_event, file) => {
+    if (!file?.endsWith('.props.ts') && !file?.includes('props/')) return;
+    clearTimeout(pendingProps);
+    pendingProps = setTimeout(() => {
+      generate('generate-utilities.ts').catch((error: unknown) => {
+        console.error(error);
+      });
+    }, 50);
+  });
 }
 
 await build({ watch: isWatch });

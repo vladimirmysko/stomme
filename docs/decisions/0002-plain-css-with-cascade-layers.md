@@ -23,8 +23,8 @@ React Server Components and must not fight the user's own styles or Tailwind.
 - `scripts/build-css.ts` bundles the CSS entry points with Lightning CSS. Targets:
   the `color-mix()` baseline (Chrome/Edge 111, Firefox 113, Safari 16.2).
   Exports: `stomme/styles.css` (everything), `stomme/tokens.css`,
-  `stomme/tokens/base.css`, `stomme/tokens/colors/<name>.css`. A
-  `components.css` entry comes with the first styled component.
+  `stomme/tokens/base.css`, `stomme/tokens/colors/<name>.css`,
+  `stomme/components.css` and `stomme/utilities.css` (added in 0006).
 - JS is built by tsdown in unbundle mode, so each file keeps its own
   `'use client'`. `scripts/build.ts` fails the build if a directive goes missing.
 

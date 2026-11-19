@@ -1,0 +1,12 @@
+@layer stomme.components {
+  .st-Grid {
+    box-sizing: border-box;
+    display: grid;
+    align-items: stretch;
+    justify-content: flex-start;
+    /* One column that may shrink below its content, rather than the implicit
+       auto track that grows with it. */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+}

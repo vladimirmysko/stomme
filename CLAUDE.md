@@ -9,4 +9,5 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 - Bun workspaces + Turborepo. `bun run check` runs everything (format, lint, typecheck, test, build); run it before calling work done.
 - `packages/stomme` is the only published package; `apps/docs` (Next.js) consumes its built `dist`. After changing the package, rebuild it (or run `bun run dev`) before judging the docs.
 - Colour CSS in `packages/stomme/src/styles/tokens/colors/` is generated from `src/colors.ts` by `scripts/generate-colors.ts` and is git-ignored. Never use `light-dark()` in tokens: see `docs/decisions/0004-appearance-without-light-dark.md`.
+- `packages/stomme/src/styles/utilities.css` is generated from the `*.props.ts` files by `scripts/generate-utilities.ts` and is git-ignored. Responsive props are `PropDef`s; see `docs/decisions/0006-layout-components.md`.
 - Read `docs/decisions/` before changing styling, composition or toolchain versions.

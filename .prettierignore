@@ -4,3 +4,4 @@ dist/
 coverage/
 bun.lock
 packages/stomme/src/styles/tokens/colors/
+packages/stomme/src/styles/utilities.css

@@ -26,6 +26,8 @@ async function entries(): Promise<string[]> {
   return [
     'styles.css',
     'tokens.css',
+    'components.css',
+    'utilities.css',
     'tokens/base.css',
     ...colors.filter((f) => !f.endsWith('index.css')),
   ];

@@ -1,0 +1,7 @@
+@layer stomme.components {
+  .st-Flex {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
+  }
+}

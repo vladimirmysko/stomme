@@ -47,6 +47,12 @@
     --space-8: calc(48px * var(--scaling));
     --space-9: calc(64px * var(--scaling));
 
+    /* Container widths (not scaled, like the viewport they are measured against) */
+    --container-1: 448px;
+    --container-2: 688px;
+    --container-3: 880px;
+    --container-4: 1136px;
+
     /* Typography */
     --default-font-family:
       -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', system-ui,

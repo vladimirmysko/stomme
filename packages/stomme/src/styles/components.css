@@ -1,0 +1,7 @@
+/* Styles of every component, in the `stomme.components` layer. */
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+
+@import '../components/box/box.css';
+@import '../components/container/container.css';
+@import '../components/flex/flex.css';
+@import '../components/grid/grid.css';

@@ -7,10 +7,11 @@ decision, numbered in order. When a decision is replaced, mark the old record
 Each record covers: the context, the decision, and the consequences, including
 what we gave up.
 
-| #                                             | Decision                                            |
-| --------------------------------------------- | --------------------------------------------------- |
-| [0001](0001-monorepo-layout.md)               | One published package in a Bun + Turborepo monorepo |
-| [0002](0002-plain-css-with-cascade-layers.md) | Plain CSS with cascade layers, no CSS-in-JS         |
-| [0003](0003-render-prop.md)                   | Composition through Base UI's `render` prop         |
-| [0004](0004-appearance-without-light-dark.md) | Appearance through classes, not `light-dark()`      |
-| [0005](0005-toolchain-versions.md)            | TypeScript 6 and ESLint 10                          |
+| #                                             | Decision                                                      |
+| --------------------------------------------- | ------------------------------------------------------------- |
+| [0001](0001-monorepo-layout.md)               | One published package in a Bun + Turborepo monorepo           |
+| [0002](0002-plain-css-with-cascade-layers.md) | Plain CSS with cascade layers, no CSS-in-JS                   |
+| [0003](0003-render-prop.md)                   | Composition through Base UI's `render` prop                   |
+| [0004](0004-appearance-without-light-dark.md) | Appearance through classes, not `light-dark()`                |
+| [0005](0005-toolchain-versions.md)            | TypeScript 6 and ESLint 10                                    |
+| [0006](0006-layout-components.md)             | Layout components: server components with generated utilities |

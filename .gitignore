@@ -9,6 +9,8 @@ next-env.d.ts
 
 # Generated from @radix-ui/colors by packages/stomme/scripts/generate-colors.ts
 packages/stomme/src/styles/tokens/colors/
+# Generated from the *.props.ts files by packages/stomme/scripts/generate-utilities.ts
+packages/stomme/src/styles/utilities.css
 
 .DS_Store
 .env*.local

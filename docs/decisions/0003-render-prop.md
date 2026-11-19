@@ -19,7 +19,7 @@ components exactly.
 - One composition model across the whole system; no `asChild` / `render` mix.
 - Users migrating from Radix Themes rewrite `asChild` usages:
   `<Button asChild><a /></Button>` becomes `<Button render={<a />} />`.
-- `useRender` calls `useRef` internally (through `useMergedRefs`), so a component
-  that uses it can't be a server component even if it has no state. Layout
-  primitives that should render on the server will need a different path;
-  decide when building them.
+- `useRender` calls `useRef` internally (through `useMergedRefs`), but only when
+  `document` exists, so a stateless component that uses it can still be a server
+  component. The layout components rely on that; see
+  [0006](0006-layout-components.md).

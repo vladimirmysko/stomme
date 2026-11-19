@@ -5,3 +5,5 @@
 @layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
 @import './tokens.css';
+@import './components.css';
+@import './utilities.css';
