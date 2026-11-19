@@ -46,6 +46,9 @@ const sizeStyles: Record<ButtonSize, ButtonSizeStyle> = {
   },
 };
 
+/** The sizes radix-ui.com gives icons in buttons (its `buttonSizeToIconSize`). */
+const iconSizes: Record<ButtonSize, number> = { '1': 16, '2': 16, '3': 18, '4': 20 };
+
 export const buttonPropDefs: { size: PropDef<ButtonSize, false> } = {
   /** Height, type, padding and gap; a ghost button is padded only as far as its hover fill. */
   size: {
@@ -58,7 +61,7 @@ export const buttonPropDefs: { size: PropDef<ButtonSize, false> } = {
       const style = sizeStyles[size];
       return {
         '&': {
-          ...baseButtonSizeDeclarations(size),
+          ...baseButtonSizeDeclarations(size, iconSizes[size]),
           gap: style.gap,
           'font-size': `var(--font-size-${size})`,
           'line-height': `var(--line-height-${size})`,

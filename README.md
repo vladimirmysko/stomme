@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `Field`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -81,6 +81,20 @@ Inside a Button, icons grow with its `size` (16px to 20px) unless given a
 `aria-label`. To add more,
 run `bun run icons <name…>` in `packages/stomme` with their Radix names
 (`bun run icons arrow-up cross-1`).
+
+`IconButton` is the square version, with the same props, for a single icon
+([Radix Themes' IconButton](https://www.radix-ui.com/themes/docs/components/icon-button)).
+Its icons grow from 15px to 26px. It has no visible text, so give it an
+`aria-label`:
+
+```tsx
+import { IconButton } from 'stomme';
+import { Cross2Icon } from 'stomme/icons';
+
+<IconButton variant="ghost" aria-label="Close" onClick={close}>
+  <Cross2Icon />
+</IconButton>;
+```
 
 ### Fields
 

@@ -36,9 +36,10 @@
     box-sizing: border-box;
   }
 
-  /* A Stomme icon without its own `width` or `height` grows with the button:
-     16px at sizes 1 and 2, 18px at 3, 20px at 4 (`--base-button-icon-size`,
-     from the size utilities). Other SVGs keep their size. */
+  /* A Stomme icon without its own `width` or `height` grows with the button,
+     to `--base-button-icon-size`, which each button's size utilities set
+     (Button: 16px to 20px, IconButton: 15px to 26px). Other SVGs keep their
+     size. */
   .st-BaseButton :where(.st-Icon) {
     flex-shrink: 0;
     width: var(--base-button-icon-size, 15px);

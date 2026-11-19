@@ -1,0 +1,18 @@
+/* Also a `.st-BaseButton`, which has the variants. Sizes come from the size utilities. */
+@layer stomme.components {
+  .st-IconButton:where(:not(.st-variant-ghost)) {
+    width: var(--base-button-height);
+    height: var(--base-button-height);
+  }
+
+  /*
+   * A ghost icon button is padded only so its hover fill has room, and pulls
+   * that padding back with negative margins: at rest its icon lines up with the
+   * content around it. A margin prop replaces the offset on its side, as on a
+   * ghost Button (docs/decisions/0008-button-and-icons.md).
+   */
+  .st-IconButton:where(.st-variant-ghost) {
+    margin: calc(-1 * var(--icon-button-ghost-padding));
+    padding: var(--icon-button-ghost-padding);
+  }
+}

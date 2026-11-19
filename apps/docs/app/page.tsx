@@ -17,6 +17,7 @@ import {
   Grid,
   grayColors,
   Heading,
+  IconButton,
   Kbd,
   Link,
   linkUnderlines,
@@ -32,6 +33,8 @@ import {
   BookmarkIcon,
   Cross2Icon,
   DotsHorizontalIcon,
+  GearIcon,
+  HeartIcon,
   MagnifyingGlassIcon,
   Pencil1Icon,
 } from 'stomme/icons';
@@ -402,6 +405,125 @@ export default function Home() {
         </Flex>
       </Box>
 
+      <Box render={<section id="icon-buttons" />} mb="8">
+        <SectionHeading>Icon buttons</SectionHeading>
+        <Caption>
+          <Code>IconButton variant</Code>, then with <Code>highContrast</Code>
+        </Caption>
+        <Flex direction="column" gap="3">
+          <Flex gap="3" align="center" wrap="wrap">
+            {buttonVariants.map((variant) => (
+              <IconButton key={variant} variant={variant} aria-label={`Bookmark (${variant})`}>
+                <BookmarkIcon />
+              </IconButton>
+            ))}
+          </Flex>
+          <Flex gap="3" align="center" wrap="wrap">
+            {buttonVariants.map((variant) => (
+              <IconButton
+                key={variant}
+                variant={variant}
+                highContrast
+                aria-label={`Bookmark (${variant}, high contrast)`}
+              >
+                <BookmarkIcon />
+              </IconButton>
+            ))}
+          </Flex>
+        </Flex>
+
+        <Caption>
+          Every <Code>size</Code> of each variant, beside a Button of the same size; icons grow from
+          15px to 26px
+        </Caption>
+        <Grid columns="64px repeat(4, max-content)" gapX="6" gapY="3" align="center">
+          <span />
+          {buttonSizes.map((size) => (
+            <Text key={size} size="1" color="gray">
+              Size {size}
+            </Text>
+          ))}
+          {buttonVariants.map((variant) => (
+            <Fragment key={variant}>
+              <Text size="1" color="gray">
+                {variant}
+              </Text>
+              {buttonSizes.map((size) => (
+                <Flex key={size} gap="2" align="center">
+                  <IconButton size={size} variant={variant} aria-label="Search">
+                    <MagnifyingGlassIcon />
+                  </IconButton>
+                  <Button size={size} variant={variant}>
+                    Search
+                  </Button>
+                </Flex>
+              ))}
+            </Fragment>
+          ))}
+        </Grid>
+
+        <Caption>
+          <Code>radius</Code>, <Code>color</Code> and a responsive{' '}
+          <Code>size=&#123;&#123; initial: &apos;1&apos;, md: &apos;3&apos; &#125;&#125;</Code>
+        </Caption>
+        <Flex gap="3" align="center" wrap="wrap">
+          {themeRadii.map((radius) => (
+            <IconButton
+              key={radius}
+              radius={radius}
+              variant="soft"
+              aria-label={`Settings (${radius})`}
+            >
+              <GearIcon />
+            </IconButton>
+          ))}
+          <IconButton color="crimson" aria-label="Like">
+            <HeartIcon />
+          </IconButton>
+          <IconButton color="jade" variant="surface" aria-label="Like">
+            <HeartIcon />
+          </IconButton>
+          <IconButton color="gray" variant="outline" aria-label="Like">
+            <HeartIcon />
+          </IconButton>
+          <IconButton size={{ initial: '1', md: '3' }} variant="classic" aria-label="Next">
+            <ArrowRightIcon />
+          </IconButton>
+        </Flex>
+
+        <Caption>
+          <Code>disabled</Code>, then <Code>loading</Code>
+        </Caption>
+        <Flex direction="column" gap="3">
+          <Flex gap="3" align="center" wrap="wrap">
+            {buttonVariants.map((variant) => (
+              <IconButton key={variant} variant={variant} disabled aria-label="Bookmark">
+                <BookmarkIcon />
+              </IconButton>
+            ))}
+          </Flex>
+          <Flex gap="3" align="center" wrap="wrap">
+            {buttonVariants.map((variant) => (
+              <IconButton key={variant} variant={variant} loading aria-label="Bookmark">
+                <BookmarkIcon />
+              </IconButton>
+            ))}
+          </Flex>
+        </Flex>
+
+        <Caption>
+          A <Code>ghost</Code> icon button lines its icon up with the content around it
+        </Caption>
+        <Flex direction="column" align="start" gap="3" className={styles.outline}>
+          <Text size="2">Text at the edge of the box</Text>
+          {buttonSizes.map((size) => (
+            <IconButton key={size} variant="ghost" size={size} aria-label={`Close (size ${size})`}>
+              <Cross2Icon />
+            </IconButton>
+          ))}
+        </Flex>
+      </Box>
+
       <Box render={<section id="fields" />} mb="8">
         <SectionHeading>Fields</SectionHeading>
         <Caption>
@@ -422,9 +544,9 @@ export default function Home() {
                     <MagnifyingGlassIcon />
                   </Field.Slot>
                   <Field.Slot>
-                    <Button variant="ghost" size={size === '3' ? '2' : '1'} aria-label="More">
+                    <IconButton variant="ghost" size={size === '3' ? '2' : '1'} aria-label="More">
                       <DotsHorizontalIcon />
-                    </Button>
+                    </IconButton>
                   </Field.Slot>
                 </Field.Control>
               ))}

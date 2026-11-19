@@ -227,8 +227,9 @@
   }
 
   /* A Stomme icon without its own `width` or `height` grows with the field:
-     16px at sizes 1 and 2, 18px at 3. Other SVGs keep their size. */
-  .st-FieldSlot :where(.st-Icon) {
+     16px at sizes 1 and 2, 18px at 3. Other SVGs keep their size, and so do
+     icons in a button in the slot, which the button sizes. */
+  .st-FieldSlot :where(.st-Icon:not(.st-BaseButton *)) {
     flex-shrink: 0;
     width: var(--field-icon-size, 15px);
     height: var(--field-icon-size, 15px);

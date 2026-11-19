@@ -18,3 +18,4 @@ what we gave up.
 | [0007](0007-typography-components.md)         | Typography components on the layout machinery                      |
 | [0008](0008-button-and-icons.md)              | Button on Base UI, and icons generated from Radix Icons            |
 | [0009](0009-field.md)                         | Field: Base UI's Field with Radix Themes' TextField as the control |
+| [0010](0010-icon-button.md)                   | IconButton on BaseButton                                           |
