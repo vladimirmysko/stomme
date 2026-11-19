@@ -1,7 +1,11 @@
+import { Fragment } from 'react';
 import {
   accentColors,
   Blockquote,
   Box,
+  Button,
+  buttonSizes,
+  buttonVariants,
   Code,
   codeVariants,
   Container,
@@ -18,9 +22,12 @@ import {
   Text,
   textSizes,
   Theme,
+  themeRadii,
 } from 'stomme';
+import { ArrowRightIcon, BookmarkIcon, Pencil1Icon } from 'stomme/icons';
 
 import { AppearanceToggle } from './appearance-toggle';
+import { LoadingButton } from './loading-button';
 import styles from './page.module.css';
 
 // A server component: the layout and typography components render here without 'use client'.
@@ -259,6 +266,129 @@ export default function Home() {
               This sentence is far too long to fit in two hundred and forty pixels.
             </Text>
           </Box>
+        </Flex>
+      </Box>
+
+      <Box render={<section id="buttons" />} mb="8">
+        <SectionHeading>Buttons</SectionHeading>
+        <Caption>
+          <Code>Button variant</Code>, then with <Code>highContrast</Code>
+        </Caption>
+        <Flex direction="column" gap="3">
+          <Flex gap="3" align="center" wrap="wrap">
+            {buttonVariants.map((variant) => (
+              <Button key={variant} variant={variant}>
+                <BookmarkIcon /> {variant}
+              </Button>
+            ))}
+          </Flex>
+          <Flex gap="3" align="center" wrap="wrap">
+            {buttonVariants.map((variant) => (
+              <Button key={variant} variant={variant} highContrast>
+                <BookmarkIcon /> {variant}
+              </Button>
+            ))}
+          </Flex>
+        </Flex>
+
+        <Caption>
+          Every <Code>size</Code> and <Code>radius</Code> of each variant; icons grow with the size
+        </Caption>
+        <Flex direction="column" gap="5">
+          {buttonVariants.map((variant) => (
+            <Grid
+              key={variant}
+              columns="64px repeat(5, max-content)"
+              gapX="5"
+              gapY="3"
+              align="center"
+            >
+              <Text size="1" color="gray">
+                {variant}
+              </Text>
+              {themeRadii.map((radius) => (
+                <Text key={radius} size="1" color="gray">
+                  {radius}
+                </Text>
+              ))}
+              {buttonSizes.map((size) => (
+                <Fragment key={size}>
+                  <Text size="1" color="gray">
+                    Size {size}
+                  </Text>
+                  {themeRadii.map((radius) => (
+                    <Box key={radius}>
+                      <Button size={size} variant={variant} radius={radius}>
+                        Next <ArrowRightIcon />
+                      </Button>
+                    </Box>
+                  ))}
+                </Fragment>
+              ))}
+            </Grid>
+          ))}
+        </Flex>
+
+        <Caption>
+          <Code>color</Code>, <Code>radius</Code> and a responsive{' '}
+          <Code>size=&#123;&#123; initial: &apos;1&apos;, md: &apos;3&apos; &#125;&#125;</Code>
+        </Caption>
+        <Flex gap="3" align="center" wrap="wrap">
+          <Button color="crimson">Crimson</Button>
+          <Button color="jade" variant="soft">
+            Jade
+          </Button>
+          <Button color="amber">Amber</Button>
+          <Button color="gray" variant="surface">
+            Gray
+          </Button>
+          {themeRadii.map((radius) => (
+            <Button key={radius} radius={radius} variant="outline">
+              {radius}
+            </Button>
+          ))}
+          <Button size={{ initial: '1', md: '3' }} variant="classic">
+            Responsive <ArrowRightIcon />
+          </Button>
+        </Flex>
+
+        <Caption>
+          <Code>disabled</Code>
+        </Caption>
+        <Flex gap="3" align="center" wrap="wrap">
+          {buttonVariants.map((variant) => (
+            <Button key={variant} variant={variant} disabled>
+              {variant}
+            </Button>
+          ))}
+        </Flex>
+
+        <Caption>
+          <Code>loading</Code>; the buttons on the right load for two seconds when clicked
+        </Caption>
+        <Flex gap="3" align="center" wrap="wrap">
+          <Button loading>Saving</Button>
+          <Button loading variant="soft">
+            Saving
+          </Button>
+          <Button loading variant="classic" size="4">
+            Saving
+          </Button>
+          <LoadingButton variant="solid" />
+          <LoadingButton variant="surface" />
+        </Flex>
+
+        <Caption>
+          A <Code>ghost</Code> button lines its label up with the text around it
+        </Caption>
+        <Flex direction="column" align="start" gap="3" className={styles.outline}>
+          <Text size="2">Text at the edge of the box</Text>
+          <Button variant="ghost">
+            <Pencil1Icon /> Ghost, size 2
+          </Button>
+          <Button variant="ghost" size="3">
+            <Pencil1Icon /> Ghost, size 3
+          </Button>
         </Flex>
       </Box>
 

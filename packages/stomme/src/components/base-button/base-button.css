@@ -1,0 +1,421 @@
+/*
+ * Styles every button shares: layout, the six variants and their states.
+ * Ported from Radix Themes' BaseButton. Radix's `[data-state='open']` is Base
+ * UI's `[data-popup-open]`, set on a button that opens a popup; `[data-disabled]`
+ * is set by Base UI's Button on whatever element it renders. Tokens that differ
+ * by appearance (`--base-button-*`) are in tokens/base.css.
+ */
+@layer stomme.components {
+  /* Starts from no browser styles, whatever element it renders. */
+  :where(.st-BaseButton) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-BaseButton {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    vertical-align: top;
+    font-family: var(--default-font-family);
+    font-style: normal;
+    font-weight: normal;
+    text-align: center;
+    text-indent: initial;
+    cursor: var(--cursor-button);
+    user-select: none;
+  }
+
+  /* `all: unset` leaves `content-box`. The classic variant's press adds
+     `padding-top`, which mustn't make the button taller, and its `::after`
+     has a border. */
+  .st-BaseButton,
+  .st-BaseButton::before,
+  .st-BaseButton::after {
+    box-sizing: border-box;
+  }
+
+  /* A Stomme icon without its own `width` or `height` grows with the button:
+     16px at sizes 1 and 2, 18px at 3, 20px at 4 (`--base-button-icon-size`,
+     from the size utilities). Other SVGs keep their size. */
+  .st-BaseButton :where(.st-Icon) {
+    flex-shrink: 0;
+    width: var(--base-button-icon-size, 15px);
+    height: var(--base-button-icon-size, 15px);
+  }
+
+  .st-BaseButton:where([data-disabled]) {
+    --spinner-opacity: 1;
+    cursor: var(--cursor-disabled);
+  }
+
+  .st-BaseButton:where(.st-loading) {
+    position: relative;
+  }
+
+  /* Loading: the content keeps its place, invisible, under a centred spinner. */
+
+  .st-BaseButtonContent {
+    display: contents;
+    visibility: hidden;
+  }
+
+  .st-BaseButtonSpinner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Sizes. `--base-button-height` and the radius come from the size utilities. */
+
+  .st-BaseButton:where(:not(.st-variant-ghost)) {
+    height: var(--base-button-height);
+  }
+
+  .st-BaseButton:where(.st-variant-ghost) {
+    box-sizing: content-box;
+    /* Not stretched by a flex or grid parent. */
+    height: fit-content;
+  }
+
+  /* Classic: solid, with a bevel of light and shadow */
+
+  .st-BaseButton:where(.st-variant-classic) {
+    position: relative;
+    z-index: 0;
+    background-color: var(--accent-9);
+    background-image:
+      linear-gradient(to bottom, transparent 50%, var(--gray-a4)),
+      linear-gradient(to bottom, transparent 50%, var(--accent-9) 80%);
+    box-shadow:
+      var(--base-button-classic-box-shadow-top),
+      inset 0 0 0 1px var(--accent-9),
+      var(--base-button-classic-box-shadow-bottom);
+    color: var(--accent-contrast);
+  }
+
+  .st-BaseButton:where(.st-variant-classic)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: var(--base-button-classic-after-inset) solid transparent;
+    border-radius: inherit;
+    background-clip: content-box;
+    background-color: inherit;
+    background-image: linear-gradient(var(--black-a1), transparent, var(--white-a2));
+    box-shadow: inset 0 2px 3px -1px var(--white-a4);
+    pointer-events: none;
+  }
+
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast) {
+    background-color: var(--accent-12);
+    background-image:
+      linear-gradient(to bottom, transparent 50%, var(--gray-a4)),
+      linear-gradient(to bottom, transparent 50%, var(--accent-12) 80%);
+    box-shadow:
+      var(--base-button-classic-box-shadow-top),
+      inset 0 0 0 1px var(--accent-12),
+      var(--base-button-classic-box-shadow-bottom);
+    color: var(--gray-1);
+  }
+
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast)::after {
+    background-image: linear-gradient(var(--black-a3), transparent, var(--white-a2));
+  }
+
+  .st-BaseButton:where(.st-variant-classic):where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .st-BaseButton:where(.st-variant-classic):where(:hover)::after {
+      background-color: var(--accent-10);
+      background-image: linear-gradient(var(--black-a2) -15%, transparent, var(--white-a3));
+    }
+
+    .st-BaseButton:where(.st-variant-classic.st-high-contrast):where(:hover) {
+      filter: var(--base-button-classic-high-contrast-hover-filter);
+    }
+
+    .st-BaseButton:where(.st-variant-classic.st-high-contrast):where(:hover)::after {
+      background-color: var(--accent-12);
+      background-image: linear-gradient(var(--black-a5), transparent, var(--white-a2));
+    }
+  }
+
+  .st-BaseButton:where(.st-variant-classic):where([data-popup-open])::after {
+    background-color: var(--accent-10);
+    background-image: linear-gradient(var(--black-a2) -15%, transparent, var(--white-a3));
+  }
+
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where([data-popup-open]) {
+    filter: var(--base-button-classic-high-contrast-hover-filter);
+  }
+
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where([data-popup-open])::after {
+    background-color: var(--accent-12);
+    background-image: linear-gradient(var(--black-a5), transparent, var(--white-a2));
+  }
+
+  /* Pressed: the bevel inverts and the label moves down. */
+  .st-BaseButton:where(.st-variant-classic):where(:active:not([data-popup-open], [data-disabled])) {
+    padding-top: var(--base-button-classic-active-padding-top);
+    background-color: var(--accent-9);
+    background-image: linear-gradient(var(--black-a1), transparent);
+    box-shadow:
+      var(--base-button-classic-active-box-shadow-top),
+      inset 0 0 0 1px var(--accent-9),
+      var(--base-button-classic-active-box-shadow-bottom);
+  }
+
+  .st-BaseButton:where(.st-variant-classic):where(
+      :active:not([data-popup-open], [data-disabled])
+    )::after {
+    background-color: inherit;
+    background-image: linear-gradient(var(--black-a2), transparent, var(--white-a3));
+    box-shadow: none;
+  }
+
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where(
+      :active:not([data-popup-open], [data-disabled])
+    ) {
+    background-color: var(--accent-12);
+    box-shadow:
+      var(--base-button-classic-active-box-shadow-top),
+      inset 0 0 0 1px var(--accent-12),
+      var(--base-button-classic-active-box-shadow-bottom);
+    filter: var(--base-button-classic-high-contrast-active-filter);
+  }
+
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where(
+      :active:not([data-popup-open], [data-disabled])
+    )::after {
+    background-image: linear-gradient(var(--black-a5), transparent, var(--white-a3));
+  }
+
+  .st-BaseButton:where(.st-variant-classic):where([data-disabled]) {
+    background-color: var(--gray-2);
+    background-image: none;
+    box-shadow: var(--base-button-classic-disabled-box-shadow);
+    color: var(--gray-a8);
+    outline: none;
+    filter: none;
+  }
+
+  .st-BaseButton:where(.st-variant-classic):where([data-disabled])::after {
+    background-color: var(--gray-a2);
+    background-image: linear-gradient(var(--black-a1) -20%, transparent, var(--white-a1));
+    box-shadow: none;
+  }
+
+  /* Solid */
+
+  .st-BaseButton:where(.st-variant-solid) {
+    background-color: var(--accent-9);
+    color: var(--accent-contrast);
+  }
+
+  @media (hover: hover) {
+    .st-BaseButton:where(.st-variant-solid):where(:hover) {
+      background-color: var(--accent-10);
+    }
+  }
+
+  .st-BaseButton:where(.st-variant-solid):where([data-popup-open]) {
+    background-color: var(--accent-10);
+  }
+
+  .st-BaseButton:where(.st-variant-solid):where(:active:not([data-popup-open])) {
+    background-color: var(--accent-10);
+    filter: var(--base-button-solid-active-filter);
+  }
+
+  .st-BaseButton:where(.st-variant-solid):where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: 2px;
+  }
+
+  .st-BaseButton:where(.st-variant-solid.st-high-contrast) {
+    background-color: var(--accent-12);
+    color: var(--gray-1);
+  }
+
+  @media (hover: hover) {
+    .st-BaseButton:where(.st-variant-solid.st-high-contrast):where(:hover) {
+      background-color: var(--accent-12);
+      filter: var(--base-button-solid-high-contrast-hover-filter);
+    }
+  }
+
+  .st-BaseButton:where(.st-variant-solid.st-high-contrast):where([data-popup-open]) {
+    background-color: var(--accent-12);
+    filter: var(--base-button-solid-high-contrast-hover-filter);
+  }
+
+  .st-BaseButton:where(.st-variant-solid.st-high-contrast):where(:active:not([data-popup-open])) {
+    background-color: var(--accent-12);
+    filter: var(--base-button-solid-high-contrast-active-filter);
+  }
+
+  .st-BaseButton:where(.st-variant-solid):where([data-disabled]) {
+    background-color: var(--gray-a3);
+    color: var(--gray-a8);
+    outline: none;
+    filter: none;
+  }
+
+  /* A visible press on touch screens, in place of the tap highlight. It gives
+     way to the focus ring and to a disabled button's lack of outline. */
+  @media (pointer: coarse) {
+    .st-BaseButton:where(.st-variant-classic, .st-variant-solid):where(
+        :active:not(:focus-visible, [data-popup-open], [data-disabled])
+      ) {
+      outline: 0.5em solid var(--accent-a4);
+      outline-offset: 0;
+    }
+  }
+
+  /* Soft and ghost */
+
+  .st-BaseButton:where(.st-variant-soft, .st-variant-ghost) {
+    color: var(--accent-a11);
+  }
+
+  .st-BaseButton:where(.st-variant-soft, .st-variant-ghost):where(.st-high-contrast) {
+    color: var(--accent-12);
+  }
+
+  .st-BaseButton:where(.st-variant-soft) {
+    background-color: var(--accent-a3);
+  }
+
+  .st-BaseButton:where(.st-variant-soft):where(:focus-visible) {
+    outline: 2px solid var(--accent-8);
+    outline-offset: -1px;
+  }
+
+  @media (hover: hover) {
+    .st-BaseButton:where(.st-variant-soft):where(:hover) {
+      background-color: var(--accent-a4);
+    }
+  }
+
+  .st-BaseButton:where(.st-variant-soft):where([data-popup-open]) {
+    background-color: var(--accent-a4);
+  }
+
+  .st-BaseButton:where(.st-variant-soft):where(:active:not([data-popup-open])) {
+    background-color: var(--accent-a5);
+  }
+
+  .st-BaseButton:where(.st-variant-soft):where([data-disabled]) {
+    background-color: var(--gray-a3);
+    color: var(--gray-a8);
+  }
+
+  @media (hover: hover) {
+    .st-BaseButton:where(.st-variant-ghost):where(:hover) {
+      background-color: var(--accent-a3);
+    }
+  }
+
+  .st-BaseButton:where(.st-variant-ghost):where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -1px;
+  }
+
+  .st-BaseButton:where(.st-variant-ghost):where([data-popup-open]) {
+    background-color: var(--accent-a3);
+  }
+
+  .st-BaseButton:where(.st-variant-ghost):where(:active:not([data-popup-open])) {
+    background-color: var(--accent-a4);
+  }
+
+  .st-BaseButton:where(.st-variant-ghost):where([data-disabled]) {
+    background-color: transparent;
+    color: var(--gray-a8);
+  }
+
+  /* Outline */
+
+  .st-BaseButton:where(.st-variant-outline) {
+    box-shadow: inset 0 0 0 1px var(--accent-a8);
+    color: var(--accent-a11);
+  }
+
+  @media (hover: hover) {
+    .st-BaseButton:where(.st-variant-outline):where(:hover) {
+      background-color: var(--accent-a2);
+    }
+  }
+
+  .st-BaseButton:where(.st-variant-outline):where([data-popup-open]) {
+    background-color: var(--accent-a2);
+  }
+
+  .st-BaseButton:where(.st-variant-outline):where(:active:not([data-popup-open])) {
+    background-color: var(--accent-a3);
+  }
+
+  .st-BaseButton:where(.st-variant-outline):where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -1px;
+  }
+
+  .st-BaseButton:where(.st-variant-outline.st-high-contrast) {
+    box-shadow:
+      inset 0 0 0 1px var(--accent-a7),
+      inset 0 0 0 1px var(--gray-a11);
+    color: var(--accent-12);
+  }
+
+  .st-BaseButton:where(.st-variant-outline):where([data-disabled]) {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--gray-a7);
+    color: var(--gray-a8);
+  }
+
+  /* Surface */
+
+  .st-BaseButton:where(.st-variant-surface) {
+    background-color: var(--accent-surface);
+    box-shadow: inset 0 0 0 1px var(--accent-a7);
+    color: var(--accent-a11);
+  }
+
+  @media (hover: hover) {
+    .st-BaseButton:where(.st-variant-surface):where(:hover) {
+      box-shadow: inset 0 0 0 1px var(--accent-a8);
+    }
+  }
+
+  .st-BaseButton:where(.st-variant-surface):where([data-popup-open]) {
+    box-shadow: inset 0 0 0 1px var(--accent-a8);
+  }
+
+  .st-BaseButton:where(.st-variant-surface):where(:active:not([data-popup-open])) {
+    background-color: var(--accent-a3);
+    box-shadow: inset 0 0 0 1px var(--accent-a8);
+  }
+
+  .st-BaseButton:where(.st-variant-surface):where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -1px;
+  }
+
+  .st-BaseButton:where(.st-variant-surface.st-high-contrast) {
+    color: var(--accent-12);
+  }
+
+  .st-BaseButton:where(.st-variant-surface):where([data-disabled]) {
+    background-color: var(--gray-a2);
+    box-shadow: inset 0 0 0 1px var(--gray-a6);
+    color: var(--gray-a8);
+  }
+}

@@ -16,3 +16,4 @@ what we gave up.
 | [0005](0005-toolchain-versions.md)            | TypeScript 6 and ESLint 10                                    |
 | [0006](0006-layout-components.md)             | Layout components: server components with generated utilities |
 | [0007](0007-typography-components.md)         | Typography components on the layout machinery                 |
+| [0008](0008-button-and-icons.md)              | Button on Base UI, and icons generated from Radix Icons       |

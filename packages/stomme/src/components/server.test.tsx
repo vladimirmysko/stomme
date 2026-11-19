@@ -12,11 +12,14 @@ import { Heading } from './heading/heading';
 import { Kbd } from './kbd/kbd';
 import { Link } from './link/link';
 import { Quote } from './quote/quote';
+import { Spinner } from './spinner/spinner';
 import { Strong } from './strong/strong';
 import { Text } from './text/text';
+import { VisuallyHidden } from './visually-hidden/visually-hidden';
+import * as icons from '../icons';
 
 /*
- * The layout and typography components have no 'use client' and must stay
+ * The layout, typography and static components (Spinner, VisuallyHidden, icons) have no 'use client' and must stay
  * server components. Calling one as a plain function, outside any React
  * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none. See docs/decisions/0006-layout-components.md.
@@ -48,6 +51,17 @@ describe('components on the server', () => {
     const element = Component({ wrap: 'pretty', children: 'x' });
     const { className } = element.props as { className: string };
     expect(className).toContain('st-r-tw-pretty');
+  });
+
+  it('renders Spinner, VisuallyHidden and the icons without hooks', () => {
+    // Spinner renders an inner component; calling that one checks it too.
+    const spinner = Spinner({ mt: '3' });
+    const leaves = (spinner.type as (props: object) => React.ReactElement)(spinner.props as object);
+    expect((leaves.props as { className: string }).className).toContain('st-r-mt-3');
+    expect(VisuallyHidden({ children: 'x' }).type).toBe('span');
+    for (const Icon of Object.values(icons)) {
+      expect(Icon({}).type).toBeTypeOf('function');
+    }
   });
 
   it('renders the default element', () => {

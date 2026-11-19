@@ -15,3 +15,7 @@
 @import '../components/link/link.css';
 @import '../components/quote/quote.css';
 @import '../components/strong/strong.css';
+@import '../components/visually-hidden/visually-hidden.css';
+@import '../components/spinner/spinner.css';
+@import '../components/base-button/base-button.css';
+@import '../components/button/button.css';

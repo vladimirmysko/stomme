@@ -1,0 +1,142 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import * as React from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { BookmarkIcon } from '../../icons';
+import { Button } from './button';
+
+afterEach(cleanup);
+
+describe('Button', () => {
+  it('renders a solid size 2 button of type button', () => {
+    render(<Button>Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.className).toBe('st-BaseButton st-Button st-variant-solid st-r-size-2');
+    expect(button.hasAttribute('data-accent-color')).toBe(false);
+    expect(button.hasAttribute('data-radius')).toBe(false);
+  });
+
+  it('maps size, variant, colour, contrast, radius and margins', () => {
+    render(
+      <Button
+        size={{ initial: '1', md: '3' }}
+        variant="soft"
+        color="crimson"
+        highContrast
+        radius="full"
+        mt="2"
+        ml="10px"
+        className="mine"
+        style={{ color: 'red' }}
+      >
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button');
+    expect(button.className).toBe(
+      'st-BaseButton st-Button st-variant-soft st-high-contrast st-r-size-1 md:st-r-size-3 st-r-mt-2 st-r-ml mine',
+    );
+    expect(button.dataset.accentColor).toBe('crimson');
+    expect(button.dataset.radius).toBe('full');
+    expect(button.style.getPropertyValue('--st-ml')).toBe('10px');
+    expect(button.style.color).toBe('red');
+  });
+
+  it('calls className and style functions with the state', () => {
+    const className = vi.fn((state: { disabled: boolean }) => (state.disabled ? 'off' : 'on'));
+    render(
+      <Button disabled mt="10px" className={className} style={() => ({ color: 'red' })}>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button');
+    expect(className).toHaveBeenCalledWith(expect.objectContaining({ disabled: true }));
+    expect(button.className).toBe(
+      'st-BaseButton st-Button st-variant-solid st-r-size-2 st-r-mt off',
+    );
+    expect(button.style.getPropertyValue('--st-mt')).toBe('10px');
+    expect(button.style.color).toBe('red');
+  });
+
+  it('is disabled through Base UI, with the data attribute the styles use', () => {
+    const onClick = vi.fn();
+    render(
+      <Button disabled onClick={onClick}>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button');
+    expect(button.hasAttribute('disabled')).toBe(true);
+    expect(button.hasAttribute('data-disabled')).toBe(true);
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('shows a spinner while loading, keeping its name and focus', () => {
+    const onClick = vi.fn();
+    render(
+      <Button loading size="4" onClick={onClick}>
+        <BookmarkIcon /> Save
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button.className).toContain('st-loading');
+    // Focusable while disabled: aria-disabled instead of the disabled attribute.
+    expect(button.hasAttribute('disabled')).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.hasAttribute('data-disabled')).toBe(true);
+    expect(button.querySelector('.st-BaseButtonContent')?.getAttribute('aria-hidden')).toBe('true');
+    expect(button.querySelector('.st-VisuallyHidden')?.textContent).toBe(' Save');
+    expect(button.querySelector('.st-Spinner')?.className).toBe('st-Spinner st-r-size-3');
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('sizes the spinner at every breakpoint of the button', () => {
+    render(
+      <Button loading size={{ initial: '1', md: '4' }}>
+        Save
+      </Button>,
+    );
+    expect(document.querySelector('.st-Spinner')?.className).toBe(
+      'st-Spinner st-r-size-1 md:st-r-size-3',
+    );
+  });
+
+  it('lets an explicit disabled or focusableWhenDisabled win over loading', () => {
+    render(
+      <Button loading focusableWhenDisabled={false}>
+        Save
+      </Button>,
+    );
+    expect(screen.getByRole('button').hasAttribute('disabled')).toBe(true);
+  });
+
+  it('forwards its ref and renders another element through render', () => {
+    const ref = React.createRef<HTMLElement>();
+    render(
+      <Button ref={ref} render={<div />} nativeButton={false}>
+        Div
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Div' });
+    expect(button.tagName).toBe('DIV');
+    expect(ref.current).toBe(button);
+    expect(button.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('submits a form with type="submit"', () => {
+    const onSubmit = vi.fn((event: React.SyntheticEvent) => {
+      event.preventDefault();
+    });
+    render(
+      <form onSubmit={onSubmit}>
+        <Button type="submit">Send</Button>
+      </form>,
+    );
+    fireEvent.click(screen.getByRole('button'));
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+});

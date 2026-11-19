@@ -1,0 +1,20 @@
+/* Also a `.st-BaseButton`, which has the variants. Sizes come from the size utilities. */
+@layer stomme.components {
+  .st-Button:where(:not(.st-variant-ghost)) {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .st-Button:where(:not(.st-variant-ghost)) :where(svg) {
+    opacity: 0.9;
+  }
+
+  /*
+   * A ghost button is padded only so its hover fill has room, and pulls that
+   * padding back with negative margins: at rest its label lines up with the
+   * content around it. A margin prop replaces the offset on its side.
+   */
+  .st-Button:where(.st-variant-ghost) {
+    margin: calc(-1 * var(--button-ghost-padding-y)) calc(-1 * var(--button-ghost-padding-x));
+    padding: var(--button-ghost-padding-y) var(--button-ghost-padding-x);
+  }
+}

@@ -6,6 +6,12 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["run", "dev", "--ui=stream"],
       "port": 3000
+    },
+    {
+      "name": "docs-build",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd apps/docs && bun run build && bun run start --port 3100"],
+      "port": 3100
     }
   ]
 }

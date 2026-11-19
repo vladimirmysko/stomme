@@ -17,3 +17,23 @@ export const breakpointWidths: Record<Exclude<Breakpoint, 'initial'>, number> = 
  * applies from its breakpoint upward: `{ initial: '1', md: '3' }`.
  */
 export type Responsive<T> = T | Partial<Record<Breakpoint, T>>;
+
+/** Maps every value of a responsive prop, keeping its breakpoints: a Button's size to its Spinner's. */
+export function mapResponsive<T, U>(value: Responsive<T>, map: (item: T) => U): Responsive<U>;
+export function mapResponsive<T, U>(
+  value: Responsive<T> | undefined,
+  map: (item: T) => U,
+): Responsive<U> | undefined;
+export function mapResponsive<T, U>(
+  value: Responsive<T> | undefined,
+  map: (item: T) => U,
+): Responsive<U> | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'object' || value === null) return map(value);
+  const result: Partial<Record<Breakpoint, U>> = {};
+  for (const breakpoint of breakpoints) {
+    const item = (value as Partial<Record<Breakpoint, T>>)[breakpoint];
+    if (item !== undefined) result[breakpoint] = map(item);
+  }
+  return result;
+}

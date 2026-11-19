@@ -20,6 +20,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./components.css": "./dist/components.css",
     "./utilities.css": "./dist/utilities.css",
@@ -32,6 +36,7 @@
     "build": "bun scripts/build.ts",
     "dev": "bun scripts/build.ts --watch",
     "generate": "bun scripts/generate-colors.ts && bun scripts/generate-utilities.ts",
+    "icons": "bun scripts/icons.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "bun run generate && vitest run"
@@ -51,6 +56,7 @@
   },
   "devDependencies": {
     "@radix-ui/colors": "^3.0.0",
+    "@radix-ui/react-icons": "^1.3.2",
     "@stomme/eslint-config": "workspace:*",
     "@stomme/tsconfig": "workspace:*",
     "@testing-library/react": "^16.3.3",
@@ -60,6 +66,7 @@
     "eslint": "^10.15.0",
     "jsdom": "^31.0.1",
     "lightningcss": "^1.33.0",
+    "prettier": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsdown": "^0.23.7",

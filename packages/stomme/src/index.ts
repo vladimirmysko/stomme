@@ -1,6 +1,7 @@
 export * from './colors';
 export * from './components/blockquote';
 export * from './components/box';
+export * from './components/button';
 export * from './components/code';
 export * from './components/container';
 export * from './components/em';
@@ -10,7 +11,9 @@ export * from './components/heading';
 export * from './components/kbd';
 export * from './components/link';
 export * from './components/quote';
+export * from './components/spinner';
 export * from './components/strong';
 export * from './components/text';
 export * from './components/theme';
+export * from './components/visually-hidden';
 export * from './props';

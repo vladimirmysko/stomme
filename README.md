@@ -4,8 +4,8 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Colors](https://www.radix-ui.com/colors), in the spirit of
 [Radix Themes](https://www.radix-ui.com/themes).
 
-> Early work in progress: tokens, `<Theme>` and the layout components (`Box`, `Flex`,
-> `Grid`, `Container`) are in place.
+> Early work in progress: tokens, `<Theme>`, the layout and typography components,
+> `Button`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -57,6 +57,30 @@ breakpoint up (`xs` 520px, `sm` 768px, `md` 1024px, `lg` 1280px, `xl` 1640px):
 Space props (`p`, `m`, `gap`, `inset`, …) take the steps `"0"` to `"9"` or any
 CSS value; margins and offsets also take negative steps and `auto`. Instead of
 `as` / `asChild`, render another element with `render`: `<Box render={<section />} />`.
+
+### Buttons and icons
+
+`Button` is Base UI's Button with the props and look of
+[Radix Themes' Button](https://www.radix-ui.com/themes/docs/components/button):
+`size` (`"1"` to `"4"`, responsive), `variant` (`classic`, `solid`, `soft`,
+`surface`, `outline`, `ghost`), `color`, `highContrast`, `radius` and `loading`.
+Icons from [Radix Icons](https://www.radix-ui.com/icons) are in `stomme/icons`,
+under the same names:
+
+```tsx
+import { Button } from 'stomme';
+import { BookmarkIcon } from 'stomme/icons';
+
+<Button variant="soft" loading={saving} onClick={save}>
+  <BookmarkIcon /> Bookmark
+</Button>;
+```
+
+Inside a Button, icons grow with its `size` (16px to 20px) unless given a
+`width` or `height`. Icons are hidden from screen readers unless given an
+`aria-label`. To add more,
+run `bun run icons <name…>` in `packages/stomme` with their Radix names
+(`bun run icons arrow-up cross-1`).
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use
 (`stomme/tokens/colors/indigo.css`, `stomme/tokens/colors/slate.css`, …), then
