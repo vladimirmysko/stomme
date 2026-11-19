@@ -5,3 +5,5 @@ coverage/
 bun.lock
 packages/stomme/src/styles/tokens/colors/
 packages/stomme/src/styles/utilities.css
+# Claude Code worktrees: other checkouts of this repo, with their own generated files
+.claude/worktrees/
