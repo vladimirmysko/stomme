@@ -10,6 +10,9 @@ import {
   codeVariants,
   Container,
   Em,
+  Field,
+  fieldSizes,
+  fieldVariants,
   Flex,
   Grid,
   grayColors,
@@ -24,7 +27,14 @@ import {
   Theme,
   themeRadii,
 } from 'stomme';
-import { ArrowRightIcon, BookmarkIcon, Pencil1Icon } from 'stomme/icons';
+import {
+  ArrowRightIcon,
+  BookmarkIcon,
+  Cross2Icon,
+  DotsHorizontalIcon,
+  MagnifyingGlassIcon,
+  Pencil1Icon,
+} from 'stomme/icons';
 
 import { AppearanceToggle } from './appearance-toggle';
 import { LoadingButton } from './loading-button';
@@ -390,6 +400,155 @@ export default function Home() {
             <Pencil1Icon /> Ghost, size 3
           </Button>
         </Flex>
+      </Box>
+
+      <Box render={<section id="fields" />} mb="8">
+        <SectionHeading>Fields</SectionHeading>
+        <Caption>
+          <Code>Field.Control variant</Code> at every <Code>size</Code>, with slots on both sides
+        </Caption>
+        <Grid columns={{ initial: '1', sm: '3' }} gap="3">
+          {fieldVariants.map((variant) => (
+            <Flex key={variant} direction="column" gap="3">
+              {fieldSizes.map((size) => (
+                <Field.Control
+                  key={size}
+                  variant={variant}
+                  size={size}
+                  placeholder={`Search the docs (${variant}, ${size})`}
+                  aria-label="Search the docs"
+                >
+                  <Field.Slot>
+                    <MagnifyingGlassIcon />
+                  </Field.Slot>
+                  <Field.Slot>
+                    <Button variant="ghost" size={size === '3' ? '2' : '1'} aria-label="More">
+                      <DotsHorizontalIcon />
+                    </Button>
+                  </Field.Slot>
+                </Field.Control>
+              ))}
+            </Flex>
+          ))}
+        </Grid>
+
+        <Caption>
+          <Code>color</Code>, <Code>radius</Code>, a slot with its own colour, and a responsive{' '}
+          <Code>size</Code>
+        </Caption>
+        <Grid columns={{ initial: '1', sm: '2' }} gap="3">
+          <Field.Control
+            variant="soft"
+            color="crimson"
+            placeholder="Crimson, soft"
+            aria-label="Crimson"
+          />
+          <Field.Control radius="full" placeholder="Full radius" aria-label="Full radius">
+            <Field.Slot color="jade">
+              <BookmarkIcon />
+            </Field.Slot>
+          </Field.Control>
+          <Field.Control
+            radius="none"
+            variant="classic"
+            placeholder="No radius"
+            aria-label="No radius"
+          />
+          <Field.Control
+            size={{ initial: '1', md: '3' }}
+            placeholder="Size 1, 3 from md"
+            aria-label="Responsive"
+          >
+            <Field.Slot side="right">
+              <Kbd>⌘K</Kbd>
+            </Field.Slot>
+          </Field.Control>
+        </Grid>
+
+        <Caption>
+          <Code>disabled</Code>, <Code>readOnly</Code>, <Code>type=&quot;date&quot;</Code> and{' '}
+          <Code>type=&quot;password&quot;</Code>
+        </Caption>
+        <Grid columns={{ initial: '1', sm: '3' }} gap="3">
+          {fieldVariants.map((variant) => (
+            <Flex key={variant} direction="column" gap="3">
+              <Field.Control
+                variant={variant}
+                disabled
+                placeholder="Disabled"
+                aria-label="Disabled"
+              />
+              <Field.Control
+                variant={variant}
+                readOnly
+                defaultValue="Read only"
+                aria-label="Read only"
+              />
+              <Field.Control variant={variant} type="date" aria-label="Date" />
+              <Field.Control
+                variant={variant}
+                type="password"
+                defaultValue="secret"
+                aria-label="Password"
+              >
+                <Field.Slot side="right">
+                  <Cross2Icon />
+                </Field.Slot>
+              </Field.Control>
+            </Flex>
+          ))}
+        </Grid>
+
+        <Caption>
+          <Code>Field.Root</Code> with a label, a description and errors. Validated on blur: type an
+          invalid address, or type and clear the name
+        </Caption>
+        <Grid columns={{ initial: '1', sm: '2' }} gap="5" maxWidth="640px">
+          <Field.Root validationMode="onBlur">
+            <Field.Label>Name</Field.Label>
+            <Field.Control required placeholder="Ada Lovelace" />
+            <Field.Description>Visible on your profile</Field.Description>
+            <Field.Error match="valueMissing">Please enter your name</Field.Error>
+          </Field.Root>
+          <Field.Root validationMode="onBlur">
+            <Field.Label>Email</Field.Label>
+            <Field.Control type="email" required placeholder="ada@example.com" />
+            <Field.Error match="valueMissing">Please enter an email address</Field.Error>
+            <Field.Error match="typeMismatch">
+              That doesn&apos;t look like an email address
+            </Field.Error>
+          </Field.Root>
+        </Grid>
+
+        <Caption>
+          <Code>invalid</Code> on <Code>Field.Root</Code>, in each variant
+        </Caption>
+        <Grid columns={{ initial: '1', sm: '3' }} gap="5">
+          {fieldVariants.map((variant) => (
+            <Field.Root key={variant} invalid>
+              <Field.Label>Username</Field.Label>
+              <Field.Control variant={variant} defaultValue="ada!">
+                <Field.Slot>@</Field.Slot>
+              </Field.Control>
+              <Field.Error match>Letters and numbers only</Field.Error>
+            </Field.Root>
+          ))}
+        </Grid>
+
+        <Caption>
+          <Code>gap</Code> on <Code>Field.Root</Code>: <Code>2</Code> (the default), <Code>1</Code>{' '}
+          and a responsive{' '}
+          <Code>&#123;&#123; initial: &apos;1&apos;, md: &apos;4&apos; &#125;&#125;</Code>
+        </Caption>
+        <Grid columns={{ initial: '1', sm: '3' }} gap="5" align="start">
+          {([undefined, '1', { initial: '1', md: '4' }] as const).map((gap, index) => (
+            <Field.Root key={index} gap={gap}>
+              <Field.Label>Name</Field.Label>
+              <Field.Control placeholder="Ada Lovelace" />
+              <Field.Description>Visible on your profile</Field.Description>
+            </Field.Root>
+          ))}
+        </Grid>
       </Box>
 
       <Box render={<section />} mb="8">

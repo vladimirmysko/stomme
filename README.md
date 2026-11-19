@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `Field`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -81,6 +81,32 @@ Inside a Button, icons grow with its `size` (16px to 20px) unless given a
 `aria-label`. To add more,
 run `bun run icons <name…>` in `packages/stomme` with their Radix names
 (`bun run icons arrow-up cross-1`).
+
+### Fields
+
+`Field` is Base UI's Field (labels, descriptions, validation) with
+[Radix Themes' TextField](https://www.radix-ui.com/themes/docs/components/text-field)
+as its control: `Field.Control` takes `size` (`"1"` to `"3"`, responsive),
+`variant` (`classic`, `surface`, `soft`), `color` and `radius`, and
+`Field.Slot`s for icons and buttons beside the text. `Field.Control` also works
+on its own, like Radix's `TextField.Root`. `Field.Root` stacks its parts with a
+`gap` (`"2"`, 8px, by default; any space step or CSS length, responsive).
+
+```tsx
+import { Field } from 'stomme';
+import { MagnifyingGlassIcon } from 'stomme/icons';
+
+<Field.Root validationMode="onBlur">
+  <Field.Label>Email</Field.Label>
+  <Field.Control type="email" required placeholder="ada@example.com">
+    <Field.Slot>
+      <MagnifyingGlassIcon />
+    </Field.Slot>
+  </Field.Control>
+  <Field.Description>We never share it</Field.Description>
+  <Field.Error match="typeMismatch">That doesn't look like an email address</Field.Error>
+</Field.Root>;
+```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use
 (`stomme/tokens/colors/indigo.css`, `stomme/tokens/colors/slate.css`, …), then

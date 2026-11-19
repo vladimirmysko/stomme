@@ -1,0 +1,394 @@
+/*
+ * Field: Base UI's Field parts, with Radix Themes' TextField as the control.
+ *
+ * `.st-FieldControl` is the box (Radix's TextFieldRoot), `.st-FieldInput` the
+ * input in it, `.st-FieldSlot` the slots beside it. Base UI puts the field's
+ * state on the input (`data-invalid`, `data-disabled`, …), so the box reads it
+ * through `:has()`. Sizes come from the size utilities as `--field-*`
+ * properties. Physical sides in Radix are logical here, so slots and padding
+ * flip in right-to-left text. See docs/decisions/0009-field.md.
+ */
+@layer stomme.components {
+  /* The default gap; the `gap` prop's utilities come later and win. */
+  .st-FieldRoot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  /* Also a `.st-Text`, which sets the type and an accent colour. */
+  .st-FieldDescription:where(:not([data-accent-color])) {
+    color: var(--gray-a11);
+  }
+
+  .st-FieldDescription:where(.st-high-contrast:not([data-accent-color])) {
+    color: var(--gray-12);
+  }
+
+  /* The box */
+
+  .st-FieldControl {
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    height: var(--field-height);
+    padding: var(--field-border-width);
+    border-radius: var(--field-border-radius);
+    font-family: var(--default-font-family);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    text-align: start;
+  }
+
+  @supports selector(:has(*)) {
+    .st-FieldControl:where(:has(> .st-FieldInput:focus)) {
+      outline: 2px solid var(--field-focus-color);
+      outline-offset: -1px;
+    }
+  }
+
+  @supports not selector(:has(*)) {
+    .st-FieldControl:where(:focus-within) {
+      outline: 2px solid var(--field-focus-color);
+      outline-offset: -1px;
+    }
+  }
+
+  .st-FieldControl::selection {
+    background-color: var(--field-selection-color);
+  }
+
+  /* The input. Starts from no browser styles. */
+
+  :where(.st-FieldInput) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-FieldInput {
+    box-sizing: border-box;
+    /* When the box is narrower than the input's intrinsic width plus the
+       slots, this lets the input shrink to the space left. */
+    width: 100%;
+    /* Lines up date inputs in Chrome and Safari. */
+    display: flex;
+    align-items: center;
+    padding-bottom: var(--field-input-padding-bottom);
+    /* Clips the text to the box's corners. */
+    border-radius: calc(var(--field-border-radius) - var(--field-border-width));
+    font-weight: normal;
+    font-style: normal;
+    /* Follows the box, in case its alignment is overridden. */
+    text-align: inherit;
+    /* Padding that doesn't cut off a long value when the caret is at its end. */
+    text-indent: var(--field-padding);
+    /* A label around the field mustn't change the cursor. */
+    cursor: text;
+  }
+
+  .st-FieldInput:where(:focus) {
+    outline: none;
+  }
+
+  .st-FieldInput::placeholder {
+    color: unset;
+    opacity: unset;
+    /* Placeholders are selectable in Chrome and Safari. */
+    user-select: none;
+  }
+
+  .st-FieldInput::selection {
+    background-color: var(--field-selection-color);
+  }
+
+  /* No stepper on number inputs: it is small and hard to use. A better one
+     fits in a slot. */
+  .st-FieldInput:where([type='number']) {
+    -moz-appearance: textfield;
+  }
+
+  .st-FieldInput::-webkit-inner-spin-button {
+    appearance: none;
+  }
+
+  /* No native clear button on search inputs. */
+  .st-FieldInput::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  /* Safari's credentials autofill icon */
+  .st-FieldInput::-webkit-textfield-decoration-container {
+    padding-right: var(--field-decoration-padding-right);
+    margin-right: var(--field-decoration-margin-right);
+  }
+
+  /* Date and time inputs. Safari is buggy with `text-indent` on these. */
+  .st-FieldInput:where(
+    [type='date'],
+    [type='datetime-local'],
+    [type='time'],
+    [type='week'],
+    [type='month']
+  ) {
+    text-indent: 0;
+    padding-inline: var(--field-padding);
+  }
+
+  /* Chrome's calendar and clock icons */
+  .st-FieldInput::-webkit-calendar-picker-indicator {
+    box-sizing: content-box;
+    width: var(--field-native-icon-size);
+    height: var(--field-native-icon-size);
+    padding: var(--space-1);
+    margin-inline-start: 0;
+    margin-inline-end: calc(var(--space-1) * -1);
+    border-radius: calc(var(--field-border-radius) - 2px);
+  }
+
+  .st-FieldInput:where(:not([type='time']))::-webkit-calendar-picker-indicator {
+    margin-inline-start: var(--space-1);
+  }
+
+  .st-FieldInput::-webkit-calendar-picker-indicator:where(:hover) {
+    background-color: var(--gray-a3);
+  }
+
+  .st-FieldInput::-webkit-calendar-picker-indicator:where(:focus-visible) {
+    outline: 2px solid var(--field-focus-color);
+  }
+
+  /* Date parts take the selection colour when focused, not a focus ring. */
+  .st-FieldInput::-webkit-datetime-edit-ampm-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-day-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-hour-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-millisecond-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-minute-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-month-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-second-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-week-field:where(:focus),
+  .st-FieldInput::-webkit-datetime-edit-year-field:where(:focus) {
+    background-color: var(--field-selection-color);
+    color: inherit;
+    outline: none;
+  }
+
+  @supports selector(:has(*)) {
+    /* Reliably removes the browser's autofill colours. */
+    .st-FieldInput:where(:autofill, [data-com-onepassword-filled]) {
+      background-clip: text;
+      -webkit-text-fill-color: var(--gray-12);
+    }
+  }
+
+  /* The text meets a slot without padding or rounded corners on that side. */
+  .st-FieldInput:where(:has(~ .st-FieldSlot:not([data-side='right']))) {
+    text-indent: 0;
+    padding-inline-start: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  /* prettier-ignore */
+  .st-FieldInput:where(:has(
+    ~ .st-FieldSlot[data-side='right'],
+    ~ .st-FieldSlot:not([data-side='right']) ~ .st-FieldSlot:not([data-side='left'])
+  )) {
+    padding-inline-end: 0;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* Slots. One without a side goes at the start; a slot after such a slot
+     goes at the end, unless it says otherwise. Two slots without sides
+     therefore go one either side of the text. Their padding and gap come from
+     the size unless a padding or gap prop is set. */
+
+  .st-FieldSlot {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--field-slot-gap);
+    padding-inline: var(--field-slot-padding);
+    cursor: text;
+  }
+
+  .st-FieldSlot:where(:not([data-side='right'])) {
+    order: -1;
+    margin-inline-start: calc(var(--field-border-width) * -1);
+    margin-inline-end: 0;
+  }
+
+  .st-FieldSlot:where([data-side='right']),
+  :where(.st-FieldSlot:not([data-side='right'])) ~ .st-FieldSlot:where(:not([data-side='left'])) {
+    order: 0;
+    margin-inline-start: 0;
+    margin-inline-end: calc(var(--field-border-width) * -1);
+  }
+
+  /* A Stomme icon without its own `width` or `height` grows with the field:
+     16px at sizes 1 and 2, 18px at 3. Other SVGs keep their size. */
+  .st-FieldSlot :where(.st-Icon) {
+    flex-shrink: 0;
+    width: var(--field-icon-size, 15px);
+    height: var(--field-icon-size, 15px);
+  }
+
+  /* Surface */
+
+  .st-FieldControl:where(.st-variant-surface) {
+    --field-selection-color: var(--focus-a5);
+    --field-focus-color: var(--focus-8);
+    --field-border-width: 1px;
+    /* Blends the inner shadow with the page background. */
+    background-clip: content-box;
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 var(--field-border-width) var(--gray-a7);
+    color: var(--gray-12);
+  }
+
+  /* Classic */
+
+  .st-FieldControl:where(.st-variant-classic) {
+    --field-selection-color: var(--focus-a5);
+    --field-focus-color: var(--focus-8);
+    --field-border-width: 1px;
+    background-clip: content-box;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-1);
+    color: var(--gray-12);
+  }
+
+  .st-FieldControl:where(.st-variant-surface, .st-variant-classic)
+    :where(.st-FieldInput)::placeholder {
+    color: var(--gray-a10);
+  }
+
+  .st-FieldControl:where(.st-variant-surface, .st-variant-classic) :where(.st-FieldSlot) {
+    color: var(--gray-a11);
+  }
+
+  /* prettier-ignore */
+  .st-FieldControl:where(.st-variant-surface, .st-variant-classic):where(:has(> .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
+    /* Blends with the focus colour. */
+    background-image: linear-gradient(var(--focus-a2), var(--focus-a2));
+    box-shadow:
+      inset 0 0 0 1px var(--focus-a5),
+      inset 0 0 0 1px var(--gray-a5);
+  }
+
+  /* Soft */
+
+  .st-FieldControl:where(.st-variant-soft) {
+    --field-selection-color: var(--accent-a5);
+    --field-focus-color: var(--accent-8);
+    --field-border-width: 0px;
+    background-color: var(--accent-a3);
+    color: var(--accent-12);
+  }
+
+  .st-FieldControl:where(.st-variant-soft) :where(.st-FieldInput)::placeholder {
+    color: var(--accent-12);
+    opacity: 0.6;
+  }
+
+  .st-FieldControl:where(.st-variant-soft) :where(.st-FieldSlot) {
+    color: var(--accent-12);
+  }
+
+  /* prettier-ignore */
+  .st-FieldControl:where(.st-variant-soft):where(:has(> .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
+    box-shadow:
+      inset 0 0 0 1px var(--accent-a5),
+      inset 0 0 0 1px var(--gray-a4);
+  }
+
+  /* A slot with its own colour, in any variant */
+  .st-FieldControl :where(.st-FieldSlot[data-accent-color]) {
+    color: var(--accent-a11);
+  }
+
+  /* Invalid: Base UI marks the input once validation fails. In red, like
+     Field.Error. A disabled or read-only input isn't validated. */
+
+  .st-FieldControl:where(:has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))) {
+    --field-selection-color: var(--red-a5);
+    --field-focus-color: var(--red-8);
+  }
+
+  .st-FieldControl:where(.st-variant-surface):where(
+      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+    ) {
+    box-shadow: inset 0 0 0 var(--field-border-width) var(--red-a8);
+  }
+
+  .st-FieldControl:where(.st-variant-classic):where(
+      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+    ) {
+    box-shadow:
+      inset 0 0 0 var(--field-border-width) var(--red-a8),
+      inset 0 1.5px 2px 0 var(--gray-a2),
+      inset 0 1.5px 2px 0 var(--black-a2);
+  }
+
+  .st-FieldControl:where(.st-variant-soft):where(
+      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+    ) {
+    background-color: var(--red-a3);
+    color: var(--red-12);
+  }
+
+  .st-FieldControl:where(.st-variant-soft):where(
+      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+    )
+    :where(.st-FieldInput)::placeholder,
+  .st-FieldControl:where(.st-variant-soft):where(
+      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+    )
+    :where(.st-FieldSlot:not([data-accent-color])) {
+    color: var(--red-12);
+  }
+
+  /* Disabled and read-only: gray, in every variant */
+
+  .st-FieldControl:where(:has(> .st-FieldInput:where(:disabled, :read-only))) {
+    --field-selection-color: var(--gray-a5);
+    --field-focus-color: var(--gray-8);
+  }
+
+  .st-FieldControl:where(.st-variant-surface):where(
+      :has(> .st-FieldInput:where(:disabled, :read-only))
+    ) {
+    background-image: linear-gradient(var(--gray-a2), var(--gray-a2));
+    box-shadow: inset 0 0 0 var(--field-border-width) var(--gray-a6);
+  }
+
+  .st-FieldControl:where(.st-variant-classic):where(
+      :has(> .st-FieldInput:where(:disabled, :read-only))
+    ) {
+    background-image: linear-gradient(var(--gray-a2), var(--gray-a2));
+  }
+
+  .st-FieldControl:where(.st-variant-soft):where(
+      :has(> .st-FieldInput:where(:disabled, :read-only))
+    ) {
+    background-color: var(--gray-a3);
+  }
+
+  .st-FieldInput:where(:disabled, :read-only) {
+    cursor: text;
+    color: var(--gray-a11);
+    /* Safari */
+    -webkit-text-fill-color: var(--gray-a11);
+  }
+
+  .st-FieldInput:where(:disabled, :read-only)::placeholder {
+    opacity: 0.5;
+  }
+
+  /* An empty disabled or read-only field can't be typed in or selected. */
+  .st-FieldInput:where(:disabled, :read-only):where(:placeholder-shown),
+  .st-FieldInput:where(:disabled, :read-only):where(:placeholder-shown) ~ :where(.st-FieldSlot) {
+    cursor: var(--cursor-disabled);
+  }
+}

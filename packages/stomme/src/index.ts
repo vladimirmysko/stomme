@@ -5,6 +5,7 @@ export * from './components/button';
 export * from './components/code';
 export * from './components/container';
 export * from './components/em';
+export * from './components/field';
 export * from './components/flex';
 export * from './components/grid';
 export * from './components/heading';
