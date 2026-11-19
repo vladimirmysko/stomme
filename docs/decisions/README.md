@@ -15,3 +15,4 @@ what we gave up.
 | [0004](0004-appearance-without-light-dark.md) | Appearance through classes, not `light-dark()`                |
 | [0005](0005-toolchain-versions.md)            | TypeScript 6 and ESLint 10                                    |
 | [0006](0006-layout-components.md)             | Layout components: server components with generated utilities |
+| [0007](0007-typography-components.md)         | Typography components on the layout machinery                 |

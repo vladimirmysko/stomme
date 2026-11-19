@@ -26,6 +26,9 @@ hydration, switching dark mode without a flash).
   tokens without React, split a `@stomme/tokens` package out then, not before.
 - The docs app consumes the built `dist`, exactly as a user would. `turbo dev`
   builds the package first and then watches it; a stale `dist` is the usual
-  suspect when the docs look wrong.
+  suspect when the docs look wrong. The editor's ESLint server can keep the old
+  `dist` types after a rebuild: a new export then shows as `no-unsafe-call` /
+  "could not be resolved" in the docs app while `bun run lint` passes. Restart
+  the ESLint server.
 - No Storybook. The docs app shows what Storybook can't: App Router and RSC
   behaviour.

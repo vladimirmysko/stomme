@@ -1,0 +1,8 @@
+@layer stomme.components {
+  /* Also a `.st-Text`, which sets the type and colour. */
+  .st-Blockquote {
+    box-sizing: border-box;
+    border-inline-start: max(var(--space-1), 0.25em) solid var(--accent-a6);
+    padding-inline-start: min(var(--space-5), max(var(--space-3), 0.5em));
+  }
+}

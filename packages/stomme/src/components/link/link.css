@@ -1,0 +1,67 @@
+@layer stomme.components {
+  /* Also a `.st-Text`, which sets the type and the accent colour. */
+  :where(.st-Link):where(a, button) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-Link:where(:any-link, button) {
+    cursor: var(--cursor-link);
+    text-decoration-line: none;
+    text-decoration-style: solid;
+    text-decoration-thickness: min(2px, max(1px, 0.05em));
+    text-underline-offset: calc(0.025em + 2px);
+    /* Mixed with gray so bright accents still give a visible line. */
+    text-decoration-color: color-mix(in oklab, var(--accent-a5), var(--gray-a6));
+  }
+
+  .st-Link:where(:disabled, [data-disabled]) {
+    cursor: var(--cursor-disabled);
+  }
+
+  /* A Link without its own colour inside coloured text takes the darkest step of that colour. */
+  :where([data-accent-color]:not(.stomme, .st-high-contrast))
+    .st-Link:where([data-accent-color='']) {
+    color: var(--accent-12);
+  }
+
+  /* Underline */
+
+  .st-Link:where(:any-link, button):where(.st-underline-always) {
+    text-decoration-line: underline;
+  }
+
+  .st-Link:where(:any-link, button):where(.st-underline-auto.st-high-contrast),
+  :where([data-accent-color]:not(.stomme, .st-high-contrast))
+    .st-Link:where(:any-link, button):where(.st-underline-auto[data-accent-color='']) {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent-a6), var(--gray-a6));
+  }
+
+  @media (hover: hover) {
+    .st-Link:where(:any-link, button):where(.st-underline-auto, .st-underline-hover):where(:hover) {
+      text-decoration-line: underline;
+    }
+  }
+
+  /* A visible press on touch screens, in place of the tap highlight. */
+  @media (pointer: coarse) {
+    .st-Link:where(:any-link, button):where(:active:not(:focus-visible, [data-popup-open])) {
+      outline: 0.75em solid var(--accent-a4);
+      outline-offset: -0.6em;
+    }
+  }
+
+  /* Focus shows the ring instead of the underline. */
+  .st-Link:where(:focus-visible) {
+    border-radius: calc(0.07em * var(--radius-factor));
+    outline: 2px solid var(--focus-8);
+    outline-offset: 2px;
+    text-decoration-line: none;
+  }
+
+  /* A line under a lone code chip is hard to see; the chip highlights instead. */
+  .st-Link:where(:has(.st-Code:not(.st-variant-ghost):only-child)) {
+    text-decoration-color: transparent;
+  }
+}

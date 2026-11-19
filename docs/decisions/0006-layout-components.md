@@ -25,7 +25,7 @@ Two questions had to be settled:
   layout components run as server components, and in a client tree they are
   ordinary components with Base UI's ref merging. `render` works in both,
   including a function `render` in a server component.
-  `src/components/layout.server.test.tsx` calls each component as a plain
+  `src/components/server.test.tsx` calls each component as a plain
   function in a Node environment, which throws if a hook runs, and the docs
   home page (a server component) uses all four.
 - **Utility classes, as in Radix Themes.** Each listed value has a class

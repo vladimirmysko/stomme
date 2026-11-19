@@ -1,0 +1,20 @@
+@layer stomme.components {
+  .st-Em {
+    box-sizing: border-box;
+    font-family: var(--em-font-family);
+    font-size: calc(var(--em-font-size-adjust) * 1em);
+    font-style: var(--em-font-style);
+    font-weight: var(--em-font-weight);
+    /* Tight, so the larger serif doesn't push the lines apart. */
+    line-height: 1.25;
+    letter-spacing: calc(
+      var(--em-letter-spacing) + var(--letter-spacing, var(--default-letter-spacing))
+    );
+    color: inherit;
+  }
+
+  /* Emphasis inside emphasis doesn't grow twice. */
+  .st-Em :where(.st-Em) {
+    font-size: inherit;
+  }
+}

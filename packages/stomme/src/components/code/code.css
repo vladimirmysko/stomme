@@ -1,0 +1,129 @@
+@layer stomme.components {
+  /* Code rendered as a link or button starts from no browser styles. */
+  :where(.st-Code):where(a, button) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-Code {
+    --code-variant-font-size-adjust: calc(var(--code-font-size-adjust) * 0.95);
+    box-sizing: border-box;
+    /* Not stretched by a flex or grid parent. */
+    height: fit-content;
+    padding: var(--code-padding-top) var(--code-padding-right) var(--code-padding-bottom)
+      var(--code-padding-left);
+    border-radius: calc((0.5px + 0.2em) * var(--radius-factor));
+    font-family: var(--code-font-family);
+    font-size: calc(var(--code-variant-font-size-adjust) * 1em);
+    font-style: var(--code-font-style);
+    font-weight: var(--code-font-weight);
+    line-height: 1.25;
+    letter-spacing: calc(
+      var(--code-letter-spacing) + var(--letter-spacing, var(--default-letter-spacing))
+    );
+  }
+
+  .st-Code:where(:any-link, button):where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: 2px;
+  }
+
+  /* Code inside code doesn't shrink twice. */
+  .st-Code :where(.st-Code) {
+    font-size: inherit;
+  }
+
+  /* Ghost */
+
+  .st-Code:where(.st-variant-ghost) {
+    --code-variant-font-size-adjust: var(--code-font-size-adjust);
+    padding: 0;
+  }
+
+  .st-Code:where(.st-variant-ghost):where([data-accent-color]) {
+    color: var(--accent-a11);
+  }
+
+  .st-Code:where(.st-variant-ghost):where([data-accent-color].st-high-contrast),
+  :where([data-accent-color]:not(.stomme)) .st-Code:where(.st-variant-ghost.st-high-contrast) {
+    color: var(--accent-12);
+  }
+
+  /* Solid */
+
+  .st-Code:where(.st-variant-solid) {
+    background-color: var(--accent-a9);
+    color: var(--accent-contrast);
+  }
+
+  .st-Code:where(.st-variant-solid)::selection {
+    background-color: var(--accent-7);
+    color: var(--accent-12);
+  }
+
+  .st-Code:where(.st-variant-solid.st-high-contrast) {
+    background-color: var(--accent-12);
+    color: var(--accent-1);
+  }
+
+  .st-Code:where(.st-variant-solid.st-high-contrast)::selection {
+    background-color: var(--accent-a11);
+    color: var(--accent-1);
+  }
+
+  /* Soft */
+
+  .st-Code:where(.st-variant-soft) {
+    background-color: var(--accent-a3);
+    color: var(--accent-a11);
+  }
+
+  .st-Code:where(.st-variant-soft.st-high-contrast) {
+    color: var(--accent-12);
+  }
+
+  /* Outline */
+
+  .st-Code:where(.st-variant-outline) {
+    box-shadow: inset 0 0 0 max(1px, 0.033em) var(--accent-a8);
+    color: var(--accent-a11);
+  }
+
+  .st-Code:where(.st-variant-outline.st-high-contrast) {
+    box-shadow:
+      inset 0 0 0 max(1px, 0.033em) var(--accent-a7),
+      inset 0 0 0 max(1px, 0.033em) var(--gray-a11);
+    color: var(--accent-12);
+  }
+
+  /* Code that is a link or a button, or sits in a Link, highlights on hover. */
+
+  :where(.st-Link) .st-Code:where(:not(.st-variant-ghost)),
+  .st-Code:where(:not(.st-variant-ghost)):where(:any-link, button) {
+    /* Its own stacking context, so the hover `filter` doesn't create one. */
+    isolation: isolate;
+  }
+
+  @media (hover: hover) {
+    :where(.st-Link) .st-Code:where(.st-variant-solid):where(:hover),
+    .st-Code:where(.st-variant-solid):where(:any-link, button):where(:hover) {
+      background-color: var(--accent-10);
+    }
+
+    :where(.st-Link) .st-Code:where(.st-variant-solid.st-high-contrast):where(:hover),
+    .st-Code:where(.st-variant-solid.st-high-contrast):where(:any-link, button):where(:hover) {
+      background-color: var(--accent-12);
+      filter: contrast(0.88) saturate(1.1) brightness(1.1);
+    }
+
+    :where(.st-Link) .st-Code:where(.st-variant-soft):where(:hover),
+    .st-Code:where(.st-variant-soft):where(:any-link, button):where(:hover) {
+      background-color: var(--accent-a4);
+    }
+
+    :where(.st-Link) .st-Code:where(.st-variant-outline):where(:hover),
+    .st-Code:where(.st-variant-outline):where(:any-link, button):where(:hover) {
+      background-color: var(--accent-a2);
+    }
+  }
+}

@@ -1,0 +1,62 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest';
+
+import { Blockquote } from './blockquote/blockquote';
+import { Box } from './box/box';
+import { Code } from './code/code';
+import { Container } from './container/container';
+import { Em } from './em/em';
+import { Flex } from './flex/flex';
+import { Grid } from './grid/grid';
+import { Heading } from './heading/heading';
+import { Kbd } from './kbd/kbd';
+import { Link } from './link/link';
+import { Quote } from './quote/quote';
+import { Strong } from './strong/strong';
+import { Text } from './text/text';
+
+/*
+ * The layout and typography components have no 'use client' and must stay
+ * server components. Calling one as a plain function, outside any React
+ * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
+ * calls none. See docs/decisions/0006-layout-components.md.
+ */
+describe('components on the server', () => {
+  it.each([
+    ['Box', Box],
+    ['Flex', Flex],
+    ['Grid', Grid],
+    ['Container', Container],
+    ['Text', Text],
+    ['Heading', Heading],
+    ['Blockquote', Blockquote],
+    ['Code', Code],
+    ['Kbd', Kbd],
+    ['Link', Link],
+  ] as const)('%s renders without hooks', (_name, Component) => {
+    expect(typeof document).toBe('undefined');
+    const element = Component({ mt: '3', children: 'x' });
+    const { className } = element.props as { className: string };
+    expect(className).toContain('st-r-mt-3');
+  });
+
+  it.each([
+    ['Em', Em],
+    ['Quote', Quote],
+    ['Strong', Strong],
+  ] as const)('%s renders without hooks', (_name, Component) => {
+    const element = Component({ wrap: 'pretty', children: 'x' });
+    const { className } = element.props as { className: string };
+    expect(className).toContain('st-r-tw-pretty');
+  });
+
+  it('renders the default element', () => {
+    expect(Heading({ children: 'x' }).type).toBe('h1');
+    expect(Link({ href: '/', children: 'x' }).type).toBe('a');
+  });
+
+  it('calls a render function on the server', () => {
+    const element = Box({ p: '1', render: (props) => <section {...props} /> });
+    expect(element.type).toBe('section');
+  });
+});

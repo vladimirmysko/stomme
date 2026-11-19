@@ -1,0 +1,10 @@
+/* Classes several components share, from props that aren't responsive. */
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+
+@layer stomme.components {
+  .st-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

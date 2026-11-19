@@ -97,6 +97,83 @@
     --letter-spacing-8: -0.01em;
     --letter-spacing-9: -0.025em;
 
+    /* Body text: what <Theme> and a Text without `size` use */
+    --default-font-size: var(--font-size-3);
+    --default-font-style: normal;
+    --default-font-weight: var(--font-weight-regular);
+    --default-line-height: 1.5;
+    --default-letter-spacing: 0em;
+    /* How much of the line height sits above and below the glyphs; used by `trim` */
+    --default-leading-trim-start: 0.42em;
+    --default-leading-trim-end: 0.36em;
+
+    /* Heading */
+    --heading-font-size-adjust: 1;
+    --heading-font-style: normal;
+    --heading-leading-trim-start: var(--default-leading-trim-start);
+    --heading-leading-trim-end: var(--default-leading-trim-end);
+    --heading-letter-spacing: 0em;
+    --heading-line-height-1: calc(16px * var(--scaling));
+    --heading-line-height-2: calc(18px * var(--scaling));
+    --heading-line-height-3: calc(22px * var(--scaling));
+    --heading-line-height-4: calc(24px * var(--scaling));
+    --heading-line-height-5: calc(26px * var(--scaling));
+    --heading-line-height-6: calc(30px * var(--scaling));
+    --heading-line-height-7: calc(36px * var(--scaling));
+    --heading-line-height-8: calc(40px * var(--scaling));
+    --heading-line-height-9: calc(60px * var(--scaling));
+
+    /* Code. `inherit` leaves the weight to the surrounding text. */
+    --code-font-size-adjust: 0.95;
+    --code-font-style: normal;
+    --code-font-weight: inherit;
+    --code-letter-spacing: -0.007em;
+    --code-padding-top: 0.1em;
+    --code-padding-bottom: 0.1em;
+    --code-padding-left: 0.25em;
+    --code-padding-right: 0.25em;
+
+    /* Strong */
+    --strong-font-family: var(--default-font-family);
+    --strong-font-size-adjust: 1;
+    --strong-font-style: inherit;
+    --strong-font-weight: var(--font-weight-bold);
+    --strong-letter-spacing: 0em;
+
+    /* Em */
+    --em-font-family: 'Times New Roman', Times, serif;
+    --em-font-size-adjust: 1.18;
+    --em-font-style: italic;
+    --em-font-weight: inherit;
+    --em-letter-spacing: -0.025em;
+
+    /* Quote */
+    --quote-font-family: 'Times New Roman', Times, serif;
+    --quote-font-size-adjust: 1.18;
+    --quote-font-style: italic;
+    --quote-font-weight: inherit;
+    --quote-letter-spacing: -0.025em;
+
+    /* Kbd: a key cap, lit from above */
+    --kbd-box-shadow: var(
+        --stomme-light,
+        inset 0 -0.05em 0.5em var(--gray-a2),
+        inset 0 0.05em var(--white-a12),
+        inset 0 0.25em 0.5em var(--gray-a2),
+        inset 0 -0.05em var(--gray-a6),
+        0 0 0 0.05em var(--gray-a5),
+        0 0.08em 0.17em var(--gray-a7)
+      )
+      var(
+        --stomme-dark,
+        inset 0 -0.05em 0.5em var(--gray-a3),
+        inset 0 0.05em var(--gray-a11),
+        inset 0 0.25em 0.5em var(--gray-a2),
+        inset 0 -0.1em var(--black-a11),
+        0 0 0 0.075em var(--gray-a7),
+        0 0.08em 0.17em var(--black-a12)
+      );
+
     /* Surfaces */
     --color-background: var(--stomme-light, white) var(--stomme-dark, var(--gray-1));
     --color-overlay: var(--stomme-light, var(--black-a6)) var(--stomme-dark, var(--black-a8));
@@ -213,11 +290,12 @@
 @layer stomme.base {
   .stomme {
     font-family: var(--default-font-family);
-    font-size: var(--font-size-3);
-    font-weight: var(--font-weight-regular);
-    font-style: normal;
-    line-height: var(--line-height-3);
-    letter-spacing: var(--letter-spacing-3);
+    font-size: var(--default-font-size);
+    font-weight: var(--default-font-weight);
+    font-style: var(--default-font-style);
+    line-height: var(--default-line-height);
+    letter-spacing: var(--default-letter-spacing);
+    overflow-wrap: break-word;
     text-align: start;
     color: var(--gray-12);
     -webkit-font-smoothing: antialiased;

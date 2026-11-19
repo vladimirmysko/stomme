@@ -1,0 +1,23 @@
+@layer stomme.components {
+  .st-Heading {
+    --leading-trim-start: var(--heading-leading-trim-start);
+    --leading-trim-end: var(--heading-leading-trim-end);
+    font-family: var(--heading-font-family);
+    font-style: var(--heading-font-style);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height);
+  }
+
+  :where(.st-Heading) {
+    margin: 0;
+  }
+
+  .st-Heading:where([data-accent-color]) {
+    color: var(--accent-a11);
+  }
+
+  .st-Heading:where([data-accent-color].st-high-contrast),
+  :where([data-accent-color]:not(.stomme)) .st-Heading:where(.st-high-contrast) {
+    color: var(--accent-12);
+  }
+}

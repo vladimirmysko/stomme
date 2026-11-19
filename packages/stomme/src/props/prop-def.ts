@@ -12,7 +12,7 @@ import type { Breakpoint, Responsive } from './breakpoints';
 export interface PropDef<Value extends string = string, Arbitrary extends boolean = boolean> {
   /** Class stem: `p` gives `st-r-p-3`, `md:st-r-p-3`, and `st-r-p` for other values. */
   className: string;
-  /** CSS properties the prop sets. */
+  /** CSS properties the prop sets. With `rules`, only arbitrary values use them. */
   properties: readonly string[];
   /** Values that get a class of their own. */
   values: readonly Value[];
@@ -20,6 +20,12 @@ export interface PropDef<Value extends string = string, Arbitrary extends boolea
   arbitrary: Arbitrary;
   /** CSS value of a listed value. Defaults to the value itself. */
   token?(value: Value): string;
+  /**
+   * The CSS of a listed value, when it isn't one value for every property:
+   * declarations by selector, where `&` stands for the utility class
+   * (`'&'`, `'&::before'`). Replaces `properties` and `token` for listed values.
+   */
+  rules?(value: Value): Readonly<Record<string, Readonly<Record<string, string>>>>;
   /** Rewrites any other value before it is set. */
   parse?(value: string): string;
   /** Limits the classes to one component, as `<scope>:where(.<class>)`. */

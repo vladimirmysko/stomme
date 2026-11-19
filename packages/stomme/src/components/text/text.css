@@ -1,0 +1,33 @@
+@layer stomme.components {
+  /* `--line-height` and `--letter-spacing` come from `size`; `trim` reads the first. */
+  .st-Text {
+    line-height: var(--line-height, var(--default-line-height));
+    letter-spacing: var(--letter-spacing, inherit);
+  }
+
+  :where(.st-Text) {
+    margin: 0;
+  }
+
+  .st-Text:where([data-accent-color]) {
+    color: var(--accent-a11);
+  }
+
+  /* High contrast on a coloured Text, or inside one. */
+  .st-Text:where([data-accent-color].st-high-contrast),
+  :where([data-accent-color]:not(.stomme)) .st-Text:where(.st-high-contrast) {
+    color: var(--accent-12);
+  }
+
+  .st-Text:where(label) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A visible press on touch screens, in place of the tap highlight. */
+  @media (pointer: coarse) {
+    .st-Text:where(label):where(:active) {
+      outline: 0.75em solid var(--gray-a4);
+      outline-offset: -0.6em;
+    }
+  }
+}

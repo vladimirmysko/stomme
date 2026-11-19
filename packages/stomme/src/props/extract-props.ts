@@ -11,8 +11,9 @@ interface StyleableProps {
 
 /**
  * Turns the props described by `defs` into utility classes and inline custom
- * properties, and returns the remaining props with `componentClassName`, the
- * utility classes and the user's `className` joined in that order. The user's
+ * properties, and returns the remaining props with `componentClassName` (the
+ * component's own classes), the utility classes and the user's `className`
+ * joined in that order. The user's
  * `style` is applied over the generated custom properties.
  *
  * Has no hooks, so it runs in server components.
@@ -20,10 +21,10 @@ interface StyleableProps {
 export function extractProps<Props extends StyleableProps, Defs extends PropDefs>(
   props: Props,
   defs: Defs,
-  componentClassName: string,
+  componentClassName: string | undefined,
 ): Omit<Props, keyof Defs> {
   const rest: Record<string, unknown> = {};
-  const classes: string[] = [componentClassName];
+  const classes: (string | undefined)[] = [componentClassName];
   let style: Record<string, string> | undefined;
 
   for (const [key, value] of Object.entries(props)) {

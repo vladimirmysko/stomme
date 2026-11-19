@@ -15,7 +15,11 @@ describe('generated utilities', () => {
     for (const def of defs) {
       for (const breakpoint of breakpoints) {
         for (const value of def.values) {
-          expect(css).toContain(`${utilitySelector(def, breakpoint, value)} {`);
+          const selector = utilitySelector(def, breakpoint, value);
+          const patterns = def.rules ? Object.keys(def.rules(value)) : ['&'];
+          for (const pattern of patterns) {
+            expect(css).toContain(`${pattern.replaceAll('&', selector)} {`);
+          }
         }
         if (def.arbitrary) {
           expect(css).toContain(`${utilitySelector(def, breakpoint)} {`);
@@ -32,6 +36,15 @@ describe('generated utilities', () => {
     expect(css).toContain('.st-r-gtc-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }');
     expect(css).toContain('.md\\:st-r-w { width: var(--st-w-md); }');
     expect(css).toContain('.st-Container:where(.st-r-display-initial) { display: flex; }');
+  });
+
+  it('writes the rules of definitions that set different values or pseudo-elements', () => {
+    expect(css).toContain(
+      '.st-Text:where(.st-r-size-2) { font-size: var(--font-size-2); --line-height: var(--line-height-2); --letter-spacing: var(--letter-spacing-2); }',
+    );
+    expect(css).toContain('.md\\:st-r-tw-pretty { white-space: normal; text-wrap: pretty; }');
+    expect(css).toMatch(/\.st-r-lt-start::before \{ content: ''; display: table; margin-bottom: /);
+    expect(css).toContain('.st-r-lt-start::after { content: none; }');
   });
 
   it('puts breakpoints after the base rules, smallest first', () => {

@@ -58,8 +58,7 @@ export function utilitySelector(def: PropDef, breakpoint: Breakpoint, value?: st
 /** Rules for one breakpoint, keyed by selector. */
 function rules(defs: PropDef[], breakpoint: Breakpoint): Map<string, string> {
   const result = new Map<string, string>();
-  const add = (selector: string, def: PropDef, value: string) => {
-    const declarations = def.properties.map((property) => `${property}: ${value};`).join(' ');
+  const add = (selector: string, declarations: string) => {
     const existing = result.get(selector);
     // The same class may come from several components (`display`, `ai`, …);
     // it has to mean the same thing everywhere.
@@ -68,15 +67,30 @@ function rules(defs: PropDef[], breakpoint: Breakpoint): Map<string, string> {
     }
     if (existing === undefined) result.set(selector, declarations);
   };
+  const same = (def: PropDef, value: string) =>
+    declare(Object.fromEntries(def.properties.map((property) => [property, value])));
   for (const def of defs) {
     for (const value of def.values) {
-      add(utilitySelector(def, breakpoint, value), def, def.token ? def.token(value) : value);
+      const selector = utilitySelector(def, breakpoint, value);
+      if (def.rules) {
+        for (const [pattern, declarations] of Object.entries(def.rules(value))) {
+          add(pattern.replaceAll('&', selector), declare(declarations));
+        }
+      } else {
+        add(selector, same(def, def.token ? def.token(value) : value));
+      }
     }
     if (def.arbitrary) {
-      add(utilitySelector(def, breakpoint), def, `var(${utilityProperty(def, breakpoint)})`);
+      add(utilitySelector(def, breakpoint), same(def, `var(${utilityProperty(def, breakpoint)})`));
     }
   }
   return result;
+}
+
+function declare(declarations: Readonly<Record<string, string>>): string {
+  return Object.entries(declarations)
+    .map(([property, value]) => `${property}: ${value};`)
+    .join(' ');
 }
 
 export async function generateUtilities(): Promise<string> {
