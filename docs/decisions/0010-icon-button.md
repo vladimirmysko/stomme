@@ -1,6 +1,7 @@
 # 0010. IconButton on BaseButton
 
-**Status:** Accepted (2026-11-19)
+**Status:** Accepted (2026-11-19). The ghost-margin bullet and consequence are
+superseded by [0011](0011-margin-overrides.md).
 
 ## Context
 
@@ -37,7 +38,8 @@ behaviour. 0008 built BaseButton for this.
   can't see a name that comes from children reliably either. The JSDoc and the
   README say it instead; Stomme's icons being `aria-hidden` by default means an
   unlabelled IconButton is nameless, which axe and similar tools catch.
-- **A ghost IconButton's margin prop replaces its offset**, as on a ghost
+- **Superseded by [0011](0011-margin-overrides.md).** **A ghost IconButton's
+  margin prop replaces its offset**, as on a ghost
   Button (0008). Radix adds margin props to the offset through
   `--margin-*-override` variables. 0008 deferred that "until a second component
   needs it"; IconButton is the second, but the change reaches every margin
@@ -52,8 +54,10 @@ behaviour. 0008 built BaseButton for this.
 
 ## Consequences
 
-- A margin prop on a ghost IconButton (or Button) drops the negative offset on
-  that side; to keep alignment, write the offset into the margin by hand.
+- (Superseded by [0011](0011-margin-overrides.md), where margin props add to
+  the offset.) A margin prop on a ghost IconButton (or Button) drops the
+  negative offset on that side; to keep alignment, write the offset into the
+  margin by hand.
 - `utilities.css` grows by one scoped `size` set at six breakpoints, about
   7 kB raw.
 - New buttons (a toggle, a segmented control's items) start from BaseButton the

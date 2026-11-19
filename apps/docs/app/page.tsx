@@ -403,6 +403,25 @@ export default function Home() {
             <Pencil1Icon /> Ghost, size 3
           </Button>
         </Flex>
+
+        <Caption>
+          Margin props add to that offset: with <Code>mt=&quot;4&quot;</Code>, a ghost button&apos;s
+          label sits where a soft button&apos;s edge does
+        </Caption>
+        <Flex direction="column" align="start" className={styles.outline}>
+          <Text size="2">Text at the edge of the box</Text>
+          <Flex gap="5" align="start">
+            <Button variant="ghost" mt="4">
+              <Pencil1Icon /> Ghost
+            </Button>
+            <Button variant="soft" mt="4">
+              <Pencil1Icon /> Soft
+            </Button>
+            <IconButton variant="ghost" mt="4" aria-label="Close">
+              <Cross2Icon />
+            </IconButton>
+          </Flex>
+        </Flex>
       </Box>
 
       <Box render={<section id="icon-buttons" />} mb="8">

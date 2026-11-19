@@ -1,6 +1,7 @@
 # 0008. Button on Base UI, and icons generated from Radix Icons
 
-**Status:** Accepted (2026-11-19)
+**Status:** Accepted (2026-11-19). The ghost-margin bullet is superseded by
+[0011](0011-margin-overrides.md).
 
 ## Context
 
@@ -58,7 +59,9 @@ came along. Buttons usually carry icons, and the set has to grow over time.
     both the plain and the high-contrast variant.
   - The touch-screen press outline gives way to the focus ring and to a
     disabled button, which Radix got from source order alone.
-  - A ghost button's negative margins are plain component CSS. In Radix a margin
+  - **Superseded by [0011](0011-margin-overrides.md):** margin props now add
+    to the offset, as in Radix.
+    A ghost button's negative margins are plain component CSS. In Radix a margin
     prop on a ghost button is added to the offset (`mt="2"` is
     `space-2 − padding`), through `--margin-*-override` variables that every
     margin utility reads. Stomme's margin utilities set `margin` directly, so a

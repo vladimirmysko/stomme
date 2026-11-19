@@ -67,9 +67,31 @@ function rules(defs: PropDef[], breakpoint: Breakpoint): Map<string, string> {
     }
     if (existing === undefined) result.set(selector, declarations);
   };
-  const same = (def: PropDef, value: string) =>
-    declare(Object.fromEntries(def.properties.map((property) => [property, value])));
+  const each = (def: PropDef, declaration: (property: string) => [string, string]) =>
+    declare(Object.fromEntries(def.properties.map(declaration)));
   for (const def of defs) {
+    if (def.override && def.rules) {
+      throw new Error(`The ${def.className} definition has both override and rules`);
+    }
+    const direct = (value: string) => !def.override || def.override.direct.includes(value);
+    // `value` for each property, or for its custom property when it can be overridden.
+    const set = (value: string, overridable: boolean) =>
+      each(def, (property) => [overridable ? `--${property}` : property, value]);
+
+    if (def.override) {
+      // One rule reads the custom properties for every class that sets them.
+      // It sits with the def's other rules, so shorthands still come first.
+      const selectors = def.values
+        .filter((value) => !direct(value))
+        .map((value) => utilitySelector(def, breakpoint, value));
+      if (def.arbitrary) selectors.push(utilitySelector(def, breakpoint));
+      if (selectors.length > 0) {
+        add(
+          selectors.join(', '),
+          each(def, (property) => [property, `var(--${property}-override, var(--${property}))`]),
+        );
+      }
+    }
     for (const value of def.values) {
       const selector = utilitySelector(def, breakpoint, value);
       if (def.rules) {
@@ -77,11 +99,14 @@ function rules(defs: PropDef[], breakpoint: Breakpoint): Map<string, string> {
           add(pattern.replaceAll('&', selector), declare(declarations));
         }
       } else {
-        add(selector, same(def, def.token ? def.token(value) : value));
+        add(selector, set(def.token ? def.token(value) : value, !direct(value)));
       }
     }
     if (def.arbitrary) {
-      add(utilitySelector(def, breakpoint), same(def, `var(${utilityProperty(def, breakpoint)})`));
+      add(
+        utilitySelector(def, breakpoint),
+        set(`var(${utilityProperty(def, breakpoint)})`, def.override !== undefined),
+      );
     }
   }
   return result;
@@ -93,8 +118,9 @@ function declare(declarations: Readonly<Record<string, string>>): string {
     .join(' ');
 }
 
-export async function generateUtilities(): Promise<string> {
-  const defs = await collectPropDefs();
+/** The stylesheet for `only` the given definitions, or for every one in the package. */
+export async function generateUtilities(only?: PropDef[]): Promise<string> {
+  const defs = only ?? (await collectPropDefs());
   const indent = (depth: number) => '  '.repeat(depth);
   const block = (breakpoint: Breakpoint, depth: number) =>
     [...rules(defs, breakpoint)]

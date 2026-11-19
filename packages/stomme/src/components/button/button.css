@@ -11,10 +11,30 @@
   /*
    * A ghost button is padded only so its hover fill has room, and pulls that
    * padding back with negative margins: at rest its label lines up with the
-   * content around it. A margin prop replaces the offset on its side.
+   * content around it. A margin prop adds to the offset (`mt="2"` is
+   * space-2 minus the padding), through the overrides the margin utilities
+   * read (docs/decisions/0011-margin-overrides.md). `--margin-*` start at zero
+   * here so they aren't inherited; a margin utility, in a later layer, wins.
    */
   .st-Button:where(.st-variant-ghost) {
-    margin: calc(-1 * var(--button-ghost-padding-y)) calc(-1 * var(--button-ghost-padding-x));
+    --margin-top: 0px;
+    --margin-right: 0px;
+    --margin-bottom: 0px;
+    --margin-left: 0px;
+    --margin-top-override: calc(var(--margin-top) - var(--button-ghost-padding-y));
+    --margin-right-override: calc(var(--margin-right) - var(--button-ghost-padding-x));
+    --margin-bottom-override: calc(var(--margin-bottom) - var(--button-ghost-padding-y));
+    --margin-left-override: calc(var(--margin-left) - var(--button-ghost-padding-x));
+    margin: var(--margin-top-override) var(--margin-right-override) var(--margin-bottom-override)
+      var(--margin-left-override);
     padding: var(--button-ghost-padding-y) var(--button-ghost-padding-x);
+  }
+
+  /* The overrides are for the button itself, not for margins inside it. */
+  :where(.st-Button.st-variant-ghost) > * {
+    --margin-top-override: initial;
+    --margin-right-override: initial;
+    --margin-bottom-override: initial;
+    --margin-left-override: initial;
   }
 }

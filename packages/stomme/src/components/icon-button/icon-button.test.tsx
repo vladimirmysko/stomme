@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { Cross2Icon, MagnifyingGlassIcon } from '../../icons';
+import { addStyles, margins } from '../../test/styles';
 import { buttonSizes } from '../base-button/base-button.props';
 import { buttonPropDefs } from '../button/button.props';
 import { IconButton } from './icon-button';
@@ -111,5 +112,48 @@ describe('IconButton sizes', () => {
     expect(
       buttonSizes.map((size) => declarations(buttonPropDefs, size)?.['--base-button-icon-size']),
     ).toEqual([16, 16, 18, 20].map((px) => `calc(${px}px * var(--scaling))`));
+  });
+});
+
+describe('IconButton margins', () => {
+  let removeStyles: () => void;
+  beforeAll(() => {
+    removeStyles = addStyles();
+  });
+  afterAll(() => {
+    removeStyles();
+  });
+
+  const button = (props: React.ComponentProps<typeof IconButton>) => {
+    render(
+      <div className="stomme">
+        <IconButton aria-label="Search" {...props}>
+          <MagnifyingGlassIcon />
+        </IconButton>
+      </div>,
+    );
+    return screen.getByRole('button');
+  };
+
+  // Size 2: the ghost padding is 1.5 × space-1 (6px) on every side.
+  it('pulls a ghost icon button back by its padding', () => {
+    expect(margins(button({ variant: 'ghost' }))).toBe('-6px -6px -6px -6px');
+  });
+
+  it('adds margin props to the offset, longhands over shorthands', () => {
+    expect(margins(button({ variant: 'ghost', mt: '2' }))).toBe('2px -6px -6px -6px');
+    cleanup();
+    expect(margins(button({ variant: 'ghost', size: '3', m: '1', mr: '3', mb: '12px' }))).toBe(
+      // Size 3: space-2 (8px).
+      '-4px 4px 4px -4px',
+    );
+  });
+
+  it('replaces the offset with auto', () => {
+    expect(margins(button({ variant: 'ghost', ml: 'auto' }))).toBe('-6px -6px -6px auto');
+  });
+
+  it('sets the margin of the other variants as given', () => {
+    expect(margins(button({ variant: 'surface', mt: '2' }))).toBe('8px 0px 0px 0px');
   });
 });

@@ -8,11 +8,28 @@
   /*
    * A ghost icon button is padded only so its hover fill has room, and pulls
    * that padding back with negative margins: at rest its icon lines up with the
-   * content around it. A margin prop replaces the offset on its side, as on a
-   * ghost Button (docs/decisions/0008-button-and-icons.md).
+   * content around it. A margin prop adds to the offset, as on a ghost Button
+   * (docs/decisions/0011-margin-overrides.md).
    */
   .st-IconButton:where(.st-variant-ghost) {
-    margin: calc(-1 * var(--icon-button-ghost-padding));
+    --margin-top: 0px;
+    --margin-right: 0px;
+    --margin-bottom: 0px;
+    --margin-left: 0px;
+    --margin-top-override: calc(var(--margin-top) - var(--icon-button-ghost-padding));
+    --margin-right-override: calc(var(--margin-right) - var(--icon-button-ghost-padding));
+    --margin-bottom-override: calc(var(--margin-bottom) - var(--icon-button-ghost-padding));
+    --margin-left-override: calc(var(--margin-left) - var(--icon-button-ghost-padding));
+    margin: var(--margin-top-override) var(--margin-right-override) var(--margin-bottom-override)
+      var(--margin-left-override);
     padding: var(--icon-button-ghost-padding);
+  }
+
+  /* The overrides are for the button itself, not for margins inside it. */
+  :where(.st-IconButton.st-variant-ghost) > * {
+    --margin-top-override: initial;
+    --margin-right-override: initial;
+    --margin-bottom-override: initial;
+    --margin-left-override: initial;
   }
 }

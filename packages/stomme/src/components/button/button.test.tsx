@@ -1,8 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { BookmarkIcon } from '../../icons';
+import { addStyles, margins } from '../../test/styles';
+import { Box } from '../box';
 import { Button } from './button';
 
 afterEach(cleanup);
@@ -138,5 +140,112 @@ describe('Button', () => {
     );
     fireEvent.click(screen.getByRole('button'));
     expect(onSubmit).toHaveBeenCalledOnce();
+  });
+});
+
+// jsdom's window is 1024px wide, so `md` applies and `lg` doesn't.
+describe('Button margins', () => {
+  let removeStyles: () => void;
+  beforeAll(() => {
+    removeStyles = addStyles();
+  });
+  afterAll(() => {
+    removeStyles();
+  });
+
+  // Size 2: the ghost padding is space-1 (4px) by space-2 (8px).
+  const button = (element: React.ReactElement) => {
+    render(<div className="stomme">{element}</div>);
+    return screen.getByRole('button');
+  };
+
+  it('pulls a ghost button back by its padding', () => {
+    expect(margins(button(<Button variant="ghost">Save</Button>))).toBe('-4px -8px -4px -8px');
+  });
+
+  it('adds a margin prop on a ghost button to the offset', () => {
+    expect(
+      margins(
+        button(
+          <Button variant="ghost" mt="2">
+            Save
+          </Button>,
+        ),
+      ),
+    ).toBe('4px -8px -4px -8px');
+  });
+
+  it('lets a longhand win over a shorthand, each added to the offset', () => {
+    expect(
+      margins(
+        button(
+          <Button variant="ghost" m="3" mx="1" ml="-2">
+            Save
+          </Button>,
+        ),
+      ),
+    ).toBe('8px -4px 8px -16px');
+  });
+
+  it('adds arbitrary and responsive values too', () => {
+    expect(
+      margins(
+        button(
+          <Button variant="ghost" size="4" mt="10px" mb={{ initial: '1', md: '5' }}>
+            Save
+          </Button>,
+        ),
+      ),
+      // Size 4: space-2 (8px) by space-4 (16px).
+    ).toBe('2px -16px 16px -16px');
+  });
+
+  it('replaces the offset with auto, which nothing can be added to', () => {
+    expect(
+      margins(
+        button(
+          <Button variant="ghost" ml={{ initial: '2', md: 'auto' }} mr="auto">
+            Save
+          </Button>,
+        ),
+      ),
+    ).toBe('-4px auto -4px auto');
+  });
+
+  it('keeps the offset when an ancestor has a margin', () => {
+    render(
+      <Box className="stomme" mt="5" mx="2">
+        <Button variant="ghost">Save</Button>
+      </Box>,
+    );
+    expect(margins(screen.getByRole('button'))).toBe('-4px -8px -4px -8px');
+  });
+
+  it("doesn't change margins inside a ghost button", () => {
+    render(
+      <div className="stomme">
+        <Button variant="ghost" mt="1">
+          <Box mt="2" data-testid="direct">
+            <Box ml="3" data-testid="nested" />
+          </Box>
+        </Button>
+      </div>,
+    );
+    expect(margins(screen.getByTestId('direct'))).toBe('8px 0px 0px 0px');
+    expect(margins(screen.getByTestId('nested'))).toBe('0px 0px 0px 12px');
+  });
+
+  it('sets the margin of the other variants as given', () => {
+    expect(margins(button(<Button>Save</Button>))).toBe('0px 0px 0px 0px');
+    cleanup();
+    expect(
+      margins(
+        button(
+          <Button variant="soft" my="2" mb="-1">
+            Save
+          </Button>,
+        ),
+      ),
+    ).toBe('8px 0px -4px 0px');
   });
 });

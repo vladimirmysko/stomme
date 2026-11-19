@@ -76,6 +76,9 @@ import { BookmarkIcon } from 'stomme/icons';
 </Button>;
 ```
 
+A `ghost` button is pulled back by its padding, so at rest its label lines up
+with the content around it; margin props add to that offset, as in Radix Themes.
+
 Inside a Button, icons grow with its `size` (16px to 20px) unless given a
 `width` or `height`. Icons are hidden from screen readers unless given an
 `aria-label`. To add more,

@@ -28,6 +28,15 @@ export interface PropDef<Value extends string = string, Arbitrary extends boolea
   rules?(value: Value): Readonly<Record<string, Readonly<Record<string, string>>>>;
   /** Rewrites any other value before it is set. */
   parse?(value: string): string;
+  /**
+   * Sets each property through a custom property a component can adjust, as
+   * Radix Themes' margins do: `mt="2"` sets `--margin-top`, and `margin-top`
+   * reads `var(--margin-top-override, var(--margin-top))`. A ghost Button
+   * defines the override to add its negative offset. Values in `direct` set
+   * the properties themselves and can't be adjusted (`auto`). Not combined
+   * with `rules`. See docs/decisions/0011-margin-overrides.md.
+   */
+  override?: { direct: readonly Value[] };
   /** Limits the classes to one component, as `<scope>:where(.<class>)`. */
   scope?: string;
 }
