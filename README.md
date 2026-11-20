@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -123,6 +123,33 @@ import { MagnifyingGlassIcon } from 'stomme/icons';
   <Field.Description>We never share it</Field.Description>
   <Field.Error match="typeMismatch">That doesn't look like an email address</Field.Error>
 </Field.Root>;
+```
+
+### Alert dialogs
+
+`AlertDialog` is Base UI's AlertDialog with the parts and look of
+[Radix Themes' AlertDialog](https://www.radix-ui.com/themes/docs/components/alert-dialog).
+`AlertDialog.Content` takes `size` (`"1"` to `"4"`, responsive), `align`
+(`start`, `center`) and the width and height props (`maxWidth` is 600px unless
+set). It can't be dismissed with a click outside, and focuses `Cancel` when it
+opens. Give the buttons their look with `render`:
+
+```tsx
+import { AlertDialog, Button, Flex } from 'stomme';
+
+<AlertDialog.Root>
+  <AlertDialog.Trigger render={<Button color="red" />}>Revoke access</AlertDialog.Trigger>
+  <AlertDialog.Content maxWidth="450px">
+    <AlertDialog.Title>Revoke access</AlertDialog.Title>
+    <AlertDialog.Description size="2">Existing sessions will be expired.</AlertDialog.Description>
+    <Flex gap="3" mt="4" justify="end">
+      <AlertDialog.Cancel render={<Button variant="soft" color="gray" />}>
+        Cancel
+      </AlertDialog.Cancel>
+      <AlertDialog.Action render={<Button color="red" />}>Revoke access</AlertDialog.Action>
+    </Flex>
+  </AlertDialog.Content>
+</AlertDialog.Root>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

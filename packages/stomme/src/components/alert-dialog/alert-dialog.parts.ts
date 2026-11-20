@@ -1,0 +1,18 @@
+export {
+  AlertDialogAction as Action,
+  AlertDialogCancel as Cancel,
+  AlertDialogContent as Content,
+  AlertDialogDescription as Description,
+  AlertDialogRoot as Root,
+  AlertDialogTitle as Title,
+  AlertDialogTrigger as Trigger,
+  createAlertDialogHandle as createHandle,
+  type AlertDialogActionProps as ActionProps,
+  type AlertDialogCancelProps as CancelProps,
+  type AlertDialogContentProps as ContentProps,
+  type AlertDialogDescriptionProps as DescriptionProps,
+  type AlertDialogHandle as Handle,
+  type AlertDialogRootProps as RootProps,
+  type AlertDialogTitleProps as TitleProps,
+  type AlertDialogTriggerProps as TriggerProps,
+} from './alert-dialog';

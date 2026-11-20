@@ -21,3 +21,4 @@ what we gave up.
 | [0010](0010-icon-button.md)                   | IconButton on BaseButton                                           |
 | [0011](0011-margin-overrides.md)              | Margin props through override variables                            |
 | [0012](0012-docs-site-layout.md)              | Docs site: one page per component in a sidebar shell               |
+| [0013](0013-alert-dialog.md)                  | AlertDialog on a shared BaseDialog                                 |

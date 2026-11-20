@@ -44,6 +44,7 @@ export const navigation: NavGroup[] = [
       { title: 'Button', href: '/components/button' },
       { title: 'Icon Button', href: '/components/icon-button' },
       { title: 'Field', href: '/components/field' },
+      { title: 'Alert Dialog', href: '/components/alert-dialog' },
       { title: 'Spinner', href: '/components/spinner' },
     ],
   },

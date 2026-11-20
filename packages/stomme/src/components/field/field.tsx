@@ -6,31 +6,14 @@ import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
 import { classNames } from '../../helpers/class-names';
-import {
-  mergeClassName,
-  mergeStyle,
-  type StateClassName,
-  type StateStyle,
-} from '../../helpers/state-props';
+import { mergeClassName, mergeStyle } from '../../helpers/state-props';
+import { typographyPartProps, type TypographyPartOwnProps } from '../../helpers/typography-part';
 import type { Responsive } from '../../props/breakpoints';
 import { extractProps } from '../../props/extract-props';
 import { gapPropDefs } from '../../props/gap.props';
 import { paddingPropDefs } from '../../props/layout.props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
 import type { PropsOf } from '../../props/prop-def';
-import {
-  leadingTrimPropDefs,
-  textAlignPropDefs,
-  textWrapPropDefs,
-  weightPropDefs,
-  type LeadingTrimProps,
-  type TextAlignProps,
-  type TextColorProps,
-  type TextWrapProps,
-  type TruncateProps,
-  type WeightProps,
-} from '../../props/typography.props';
-import { textPropDefs } from '../text/text.props';
 import type { ThemeRadius } from '../theme/theme.props';
 import {
   fieldControlPropDefs,
@@ -81,63 +64,19 @@ export function FieldRoot(props: FieldRootProps): React.ReactElement {
 
 // Label, Description and Error: text in the type scale, like Text.
 
-const textPartPropDefs = {
-  ...textPropDefs,
-  ...weightPropDefs,
-  ...textAlignPropDefs,
-  ...leadingTrimPropDefs,
-  ...textWrapPropDefs,
-  ...marginPropDefs,
-};
-
-type TextPartOwnProps = PropsOf<typeof textPropDefs> &
-  WeightProps &
-  TextAlignProps &
-  LeadingTrimProps &
-  TextWrapProps &
-  MarginProps &
-  TruncateProps &
-  TextColorProps;
-
-interface TextPartProps<State> extends TextPartOwnProps {
-  className?: StateClassName<State>;
-  style?: StateStyle<State>;
-}
-
-/** Text's classes for a Base UI part, keeping its `className` and `style` functions. */
-function textPartProps<State, Props extends TextPartProps<State>>(
-  props: Props,
-  componentClassName: string,
-) {
-  const { className, style, color, highContrast, truncate, ...rest } = props;
-  const own = extractProps(
-    { ...rest, className: undefined, style: undefined, 'data-accent-color': color },
-    textPartPropDefs,
-    classNames(
-      'st-Text',
-      componentClassName,
-      highContrast && 'st-high-contrast',
-      truncate && 'st-truncate',
-    ),
-  );
-  return {
-    ...own,
-    className: mergeClassName(own.className, className),
-    style: mergeStyle(own.style, style),
-  };
-}
-
 export interface FieldLabelProps
-  extends Omit<BaseField.Label.Props, keyof TextPartOwnProps>, TextPartOwnProps {}
+  extends Omit<BaseField.Label.Props, keyof TypographyPartOwnProps>, TypographyPartOwnProps {}
 
 /** The control's label: a `label` at size 2, medium weight. */
 export function FieldLabel(props: FieldLabelProps): React.ReactElement {
   const { size = '2', weight = 'medium', ...rest } = props;
-  return <BaseField.Label {...textPartProps({ ...rest, size, weight }, 'st-FieldLabel')} />;
+  return (
+    <BaseField.Label {...typographyPartProps({ ...rest, size, weight }, 'text', 'st-FieldLabel')} />
+  );
 }
 
 export interface FieldDescriptionProps
-  extends Omit<BaseField.Description.Props, keyof TextPartOwnProps>, TextPartOwnProps {}
+  extends Omit<BaseField.Description.Props, keyof TypographyPartOwnProps>, TypographyPartOwnProps {}
 
 /**
  * A hint about the control, which Base UI links to it with
@@ -145,11 +84,15 @@ export interface FieldDescriptionProps
  */
 export function FieldDescription(props: FieldDescriptionProps): React.ReactElement {
   const { size = '2', ...rest } = props;
-  return <BaseField.Description {...textPartProps({ ...rest, size }, 'st-FieldDescription')} />;
+  return (
+    <BaseField.Description
+      {...typographyPartProps({ ...rest, size }, 'text', 'st-FieldDescription')}
+    />
+  );
 }
 
 export interface FieldErrorProps
-  extends Omit<BaseField.Error.Props, keyof TextPartOwnProps>, TextPartOwnProps {}
+  extends Omit<BaseField.Error.Props, keyof TypographyPartOwnProps>, TypographyPartOwnProps {}
 
 /**
  * A message shown when the control fails validation (`match` picks which
@@ -157,7 +100,9 @@ export interface FieldErrorProps
  */
 export function FieldError(props: FieldErrorProps): React.ReactElement {
   const { size = '2', color = 'red', ...rest } = props;
-  return <BaseField.Error {...textPartProps({ ...rest, size, color }, 'st-FieldError')} />;
+  return (
+    <BaseField.Error {...typographyPartProps({ ...rest, size, color }, 'text', 'st-FieldError')} />
+  );
 }
 
 // Control

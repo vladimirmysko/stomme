@@ -23,6 +23,14 @@ export function useThemeContext(): ThemeContextValue {
   return context;
 }
 
+/**
+ * Settings of the nearest Theme, or `null` outside of one. Internal: portalled
+ * popups use it to carry the Theme into the portal.
+ */
+export function useOptionalThemeContext(): ThemeContextValue | null {
+  return React.useContext(ThemeContext);
+}
+
 export interface ThemeProps extends useRender.ComponentProps<'div'>, Partial<ThemeOptions> {
   /**
    * Paint `--color-background` behind the Theme. Defaults to `true` for the root
