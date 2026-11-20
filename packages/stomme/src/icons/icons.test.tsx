@@ -3,6 +3,7 @@ import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { iconInsets } from '../../scripts/icon-bounds';
 import { componentName, existingIcons, parseIcon, radixShapes } from '../../scripts/icons';
 import * as icons from './index';
 
@@ -27,6 +28,26 @@ describe('icons', () => {
     const { svg, shapes } = parseIcon(renderToStaticMarkup(<Component />));
     expect(svg).toMatchObject({ width: '15', height: '15', viewBox: '0 0 15 15' });
     expect(shapes).toEqual(radixShapes(name));
+  });
+
+  it.each(names)('%s carries the empty space beside its drawing', (name) => {
+    const Component = components[componentName(name)];
+    if (Component === undefined) throw new Error(`No export for ${name}`);
+    const { container } = render(<Component />);
+    const style = container.querySelector('svg')?.style;
+    const { left, right } = iconInsets(radixShapes(name));
+    expect(style?.getPropertyValue('--icon-inset-left')).toBe(String(left));
+    expect(style?.getPropertyValue('--icon-inset-right')).toBe(String(right));
+  });
+
+  it('merges its own style over the insets', () => {
+    const { container } = render(
+      <icons.PlusIcon style={{ color: 'red', '--icon-inset-left': 0 } as React.CSSProperties} />,
+    );
+    const style = container.querySelector('svg')?.style;
+    expect(style?.color).toBe('red');
+    expect(style?.getPropertyValue('--icon-inset-left')).toBe('0');
+    expect(style?.getPropertyValue('--icon-inset-right')).toBe('2.25');
   });
 
   it('is decorative unless it has a label', () => {

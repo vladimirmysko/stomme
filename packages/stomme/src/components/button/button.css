@@ -37,4 +37,35 @@
     --margin-bottom-override: initial;
     --margin-left-override: initial;
   }
+
+  /*
+   * Optical alignment. An icon's frame is wider than its drawing: Radix Icons
+   * leave 0 to 6 of their 15 units empty beside it. A Stomme icon at the start
+   * or end of the content is pulled into the padding by the empty space on
+   * that side (`--icon-inset-left` / `-right`, set by each icon), so the
+   * padding is measured to the drawing (docs/decisions/0014-optical-icon-alignment.md).
+   * The button shrinks by as much. The drawing isn't mirrored in right-to-left
+   * text, so there the start is its right side. Which edge holds an element
+   * comes from Button, since CSS can't see text nodes; a loading button's
+   * content is one level down.
+   */
+  .st-Button :where(.st-Icon) {
+    --button-icon-inset-start: var(--icon-inset-left, 0);
+    --button-icon-inset-end: var(--icon-inset-right, 0);
+  }
+
+  .st-Button :where(.st-Icon:dir(rtl)) {
+    --button-icon-inset-start: var(--icon-inset-right, 0);
+    --button-icon-inset-end: var(--icon-inset-left, 0);
+  }
+
+  .st-Button:where(.st-starts-with-element) > :where(.st-Icon:first-child),
+  .st-Button:where(.st-starts-with-element) > .st-BaseButtonContent > :where(.st-Icon:first-child) {
+    margin-inline-start: calc(var(--base-button-icon-size) * var(--button-icon-inset-start) / -15);
+  }
+
+  .st-Button:where(.st-ends-with-element) > :where(.st-Icon:last-child),
+  .st-Button:where(.st-ends-with-element) > .st-BaseButtonContent > :where(.st-Icon:last-child) {
+    margin-inline-end: calc(var(--base-button-icon-size) * var(--button-icon-inset-end) / -15);
+  }
 }

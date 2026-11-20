@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { BookmarkIcon } from '../../icons';
+import { ArrowRightIcon, BookmarkIcon, ChevronRightIcon, PlusIcon } from '../../icons';
 import { addStyles, margins } from '../../test/styles';
 import { Box } from '../box';
 import { Button } from './button';
@@ -247,5 +247,89 @@ describe('Button margins', () => {
         ),
       ),
     ).toBe('8px 0px -4px 0px');
+  });
+});
+
+// Size 2 icons are 16px, so a grid unit is 16 / 15 px.
+describe('Button optical alignment', () => {
+  let removeStyles: () => void;
+  beforeAll(() => {
+    removeStyles = addStyles();
+  });
+  afterAll(() => {
+    removeStyles();
+  });
+
+  const icons = (element: React.ReactElement) => {
+    render(<div className="stomme">{element}</div>);
+    const button = screen.getByRole('button');
+    return { button, svgs: [...button.querySelectorAll('svg')].map(margins) };
+  };
+
+  it('pulls a leading icon into the padding by the empty space on its left', () => {
+    const { button, svgs } = icons(
+      <Button>
+        <BookmarkIcon /> Save
+      </Button>,
+    );
+    expect(button.className).toContain('st-starts-with-element');
+    // Bookmark leaves 3 of 15 units empty: 3.2px.
+    expect(svgs).toEqual(['0px 0px 0px -3.2px']);
+  });
+
+  it('pulls a trailing icon in on its right', () => {
+    const { svgs } = icons(
+      <Button size="4">
+        Next <ChevronRightIcon />
+      </Button>,
+    );
+    // Size 4 icons are 20px; chevron-right leaves 4.25 units on the right.
+    expect(svgs).toEqual(['0px -5.66667px 0px 0px']);
+  });
+
+  it('aligns icons at both ends, each by its own side', () => {
+    const { svgs } = icons(
+      <Button variant="ghost">
+        <PlusIcon /> Add <ArrowRightIcon />
+      </Button>,
+    );
+    expect(svgs).toEqual(['0px 0px 0px -2.4px', '0px -2.13333px 0px 0px']);
+  });
+
+  it('keeps the alignment while loading, so the size holds', () => {
+    const { svgs } = icons(
+      <Button loading>
+        <BookmarkIcon /> Save
+      </Button>,
+    );
+    expect(svgs[0]).toBe('0px 0px 0px -3.2px');
+  });
+
+  it('measures from the right in right-to-left text', () => {
+    const { svgs } = icons(
+      <Button dir="rtl">
+        <ChevronRightIcon /> Next
+      </Button>,
+    );
+    // The start is the right: chevron-right leaves 4.25 units there.
+    expect(svgs).toEqual(['0px -4.53333px 0px 0px']);
+  });
+
+  it('leaves an icon alone without other content, or with its own size', () => {
+    expect(
+      icons(
+        <Button>
+          <PlusIcon />
+        </Button>,
+      ).svgs,
+    ).toEqual(['0px 0px 0px 0px']);
+    cleanup();
+    expect(
+      icons(
+        <Button>
+          <PlusIcon width="15" /> Add
+        </Button>,
+      ).svgs,
+    ).toEqual(['0px 0px 0px 0px']);
   });
 });

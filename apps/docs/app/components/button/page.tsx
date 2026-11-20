@@ -13,7 +13,14 @@ import {
   Text,
   themeRadii,
 } from 'stomme';
-import { ArrowRightIcon, BookmarkIcon, Cross2Icon, Pencil1Icon } from 'stomme/icons';
+import {
+  ArrowRightIcon,
+  BookmarkIcon,
+  ChevronRightIcon,
+  Cross2Icon,
+  Pencil1Icon,
+  PlusIcon,
+} from 'stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { exampleStyles, Label } from '../../_components/examples';
@@ -29,6 +36,7 @@ const toc = [
   { id: 'disabled', title: 'Disabled' },
   { id: 'loading', title: 'Loading' },
   { id: 'ghost-alignment', title: 'Ghost alignment' },
+  { id: 'icon-alignment', title: 'Icon alignment' },
 ] as const;
 
 export default function ButtonPage() {
@@ -193,6 +201,27 @@ import { Button } from 'stomme';
               </IconButton>
             </Flex>
           </Box>
+        </Demo>
+      </Section>
+
+      <Section {...toc[7]}>
+        <P>
+          An icon&apos;s frame is wider than its drawing. A Stomme icon at the start or end of a
+          Button is pulled into the padding by the empty space on that side, which each icon knows
+          from its drawing, so the padding is measured to what you see. A chevron leaves a lot of
+          room; a gear almost none. Icons with their own <Code>width</Code> or <Code>height</Code>,
+          and SVGs from other sets, keep their frame.
+        </P>
+        <Demo>
+          <Button variant="soft">
+            <PlusIcon /> Add
+          </Button>
+          <Button variant="soft">
+            Next <ChevronRightIcon />
+          </Button>
+          <Button variant="surface" size="3">
+            <Pencil1Icon /> Edit <ChevronRightIcon />
+          </Button>
         </Demo>
       </Section>
     </DocsPage>

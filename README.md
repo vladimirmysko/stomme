@@ -80,7 +80,9 @@ A `ghost` button is pulled back by its padding, so at rest its label lines up
 with the content around it; margin props add to that offset, as in Radix Themes.
 
 Inside a Button, icons grow with its `size` (16px to 20px) unless given a
-`width` or `height`. Icons are hidden from screen readers unless given an
+`width` or `height`, and an icon at either end is aligned optically: the
+padding on its side is measured to the drawing, not to the icon's 15-unit
+frame. Icons are hidden from screen readers unless given an
 `aria-label`. To add more,
 run `bun run icons <name…>` in `packages/stomme` with their Radix names
 (`bun run icons arrow-up cross-1`).

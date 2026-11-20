@@ -6,7 +6,9 @@
  *
  * Each Radix icon is rendered to markup and its shapes are written out as JSX,
  * so `stomme/icons` has no runtime dependency on @radix-ui/react-icons and the
- * icons stay plain function components that render on the server. The files
+ * icons stay plain function components that render on the server. Each icon
+ * also gets the empty space beside its drawing (scripts/icon-bounds.ts), which
+ * buttons use for optical alignment. The files
  * are committed; src/icons/icons.test.tsx checks them against Radix.
  * See docs/decisions/0008-button-and-icons.md.
  */
@@ -18,6 +20,8 @@ import { join } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
+import { iconInsets } from './icon-bounds';
 
 export const iconsDir: string = join(import.meta.dirname, '../src/icons');
 
@@ -101,7 +105,9 @@ const jsxAttribute = (name: string) =>
   name.replace(/-([a-z])/g, (_, char: string) => char.toUpperCase());
 
 function iconSource(radixName: string): string {
-  const shapes = radixShapes(radixName)
+  const radix = radixShapes(radixName);
+  const { left, right } = iconInsets(radix);
+  const shapes = radix
     .map(({ tag, attributes }) => {
       const props = attributes.map(([name, value]) => `${jsxAttribute(name)}="${value}"`);
       return `<${tag} ${props.join(' ')} />`;
@@ -114,7 +120,7 @@ import { Icon, type IconProps } from './icon';
 
 /** \`${radixName}\` from Radix Icons. */
 export function ${componentName(radixName)}(props: IconProps): React.ReactElement {
-  return <Icon {...props}>${shapes}</Icon>;
+  return <Icon {...props} insets={{ left: ${left}, right: ${right} }}>${shapes}</Icon>;
 }
 `;
 }
