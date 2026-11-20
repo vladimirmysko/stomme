@@ -1,0 +1,340 @@
+/*
+ * The docs shell: a centred container with the navigation on the left, the
+ * page in the middle and its "On this page" list on the right. Widths follow
+ * Stomme's breakpoints: the sidebar from sm (768px), the list from lg (1280px).
+ */
+
+.shell {
+  --sidebar-width: 220px;
+  --header-height: 56px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    --sidebar-width: 240px;
+    column-gap: var(--space-9);
+    padding-inline: var(--space-7);
+  }
+}
+
+/* Sidebar */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--gray-a5);
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    padding-bottom: var(--space-8);
+    border-bottom: none;
+    background-color: transparent;
+    /*
+     * overflow-y: auto clips sideways too, so leave a gutter for what reaches
+     * past the text: the links' fill (space-2), the ghost toggle's (up to
+     * space-2) and focus rings. The negative margin keeps the text in place.
+     */
+    margin-inline: calc(-1 * var(--space-3));
+    padding-inline: var(--space-3);
+  }
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--header-height);
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .sidebarHeader {
+    height: auto;
+    padding: var(--space-7) 0 var(--space-6);
+  }
+}
+
+.sidebarActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.wordmark {
+  font-size: var(--font-size-5);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--gray-12);
+  text-decoration: none;
+  border-radius: var(--radius-1);
+}
+
+.wordmark:focus-visible {
+  outline: 2px solid var(--focus-8);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .menuButton {
+    display: none;
+  }
+}
+
+.nav {
+  display: none;
+}
+
+.nav[data-open] {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-4) var(--space-6);
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--gray-a5);
+  box-shadow: var(--shadow-4);
+}
+
+@media (min-width: 768px) {
+  .nav,
+  .nav[data-open] {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background-color: transparent;
+    border-bottom: none;
+    box-shadow: none;
+  }
+}
+
+.navGroup + .navGroup {
+  margin-top: var(--space-5);
+}
+
+.navHeading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-2);
+  color: var(--gray-10);
+}
+
+.navList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: block;
+  /* The label lines up with the wordmark and the headings; the fill reaches past it. */
+  margin-inline: calc(-1 * var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-2);
+  font-size: var(--font-size-2);
+  line-height: var(--line-height-2);
+  color: var(--gray-12);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .navLink:hover {
+    background-color: var(--gray-a3);
+  }
+}
+
+.navLink[aria-current='page'] {
+  background-color: var(--gray-a4);
+  font-weight: var(--font-weight-medium);
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--focus-8);
+  outline-offset: -2px;
+}
+
+/* Appearance toggle: CSS picks the icon, as the theme is unknown on the server. */
+
+.iconForDark {
+  display: none;
+}
+
+:global(.dark) .iconForDark {
+  display: block;
+}
+
+:global(.dark) .iconForLight {
+  display: none;
+}
+
+/* Page */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+@media (min-width: 1280px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    column-gap: var(--space-9);
+  }
+}
+
+.article {
+  min-width: 0;
+  padding: var(--space-6) var(--space-4) var(--space-9);
+}
+
+@media (min-width: 768px) {
+  .article {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+}
+
+.pageHeader {
+  margin-bottom: var(--space-8);
+}
+
+.section + .section {
+  margin-top: var(--space-8);
+}
+
+.sectionHeading {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+@media (min-width: 768px) {
+  .sectionHeading {
+    scroll-margin-top: var(--space-6);
+  }
+}
+
+/* On this page */
+
+.toc {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .toc {
+    display: block;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100dvh;
+    overflow-y: auto;
+    padding: var(--space-8) 0;
+  }
+}
+
+.tocHeading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-2);
+  color: var(--gray-10);
+}
+
+.tocList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocLink {
+  display: block;
+  padding-block: var(--space-1);
+  font-size: var(--font-size-2);
+  line-height: var(--line-height-2);
+  color: var(--gray-11);
+  text-decoration: none;
+  border-radius: var(--radius-1);
+}
+
+@media (hover: hover) {
+  .tocLink:hover {
+    color: var(--gray-12);
+  }
+}
+
+.tocLink:focus-visible {
+  outline: 2px solid var(--focus-8);
+}
+
+/* Examples and code */
+
+.demo {
+  margin-block: var(--space-4) var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--gray-a5);
+  border-radius: var(--radius-4);
+}
+
+.demo[data-layout='center'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 160px;
+}
+
+@media (max-width: 519px) {
+  .demo {
+    padding: var(--space-4);
+  }
+}
+
+.codeBlock {
+  margin: var(--space-4) 0 var(--space-6);
+  border: 1px solid var(--gray-a5);
+  border-radius: var(--radius-4);
+  background-color: var(--gray-a2);
+  overflow: hidden;
+}
+
+.codeBlockTitle {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--gray-a5);
+  font-size: var(--font-size-2);
+  line-height: var(--line-height-2);
+  color: var(--gray-11);
+}
+
+.codeBlockPre {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-family: var(--code-font-family);
+  font-size: var(--font-size-2);
+  line-height: 1.6;
+  color: var(--gray-12);
+}

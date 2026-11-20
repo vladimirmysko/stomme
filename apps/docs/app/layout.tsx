@@ -3,10 +3,12 @@ import { ThemeProvider } from 'next-themes';
 import { Theme } from 'stomme';
 import 'stomme/styles.css';
 
+import styles from './_components/docs.module.css';
+import { Sidebar } from './_components/sidebar';
 import './global.css';
 
 export const metadata: Metadata = {
-  title: 'Stomme',
+  title: { default: 'Stomme', template: '%s · Stomme' },
   description: 'A themeable design system built on Base UI and Radix Colors.',
 };
 
@@ -16,7 +18,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" disableTransitionOnChange>
-          <Theme accentColor="indigo">{children}</Theme>
+          <Theme accentColor="blue">
+            <div className={styles.shell}>
+              <Sidebar />
+              <main>{children}</main>
+            </div>
+          </Theme>
         </ThemeProvider>
       </body>
     </html>

@@ -16,6 +16,7 @@ export { DownloadIcon } from './download';
 export { ExclamationTriangleIcon } from './exclamation-triangle';
 export { ExternalLinkIcon } from './external-link';
 export { GearIcon } from './gear';
+export { HamburgerMenuIcon } from './hamburger-menu';
 export { HeartIcon } from './heart';
 export { HeartFilledIcon } from './heart-filled';
 export { InfoCircledIcon } from './info-circled';

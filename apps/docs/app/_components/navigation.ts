@@ -1,0 +1,50 @@
+export interface NavItem {
+  title: string;
+  href: string;
+}
+
+export interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
+/** The sidebar, in order. Every page of the docs is listed here once. */
+export const navigation: NavGroup[] = [
+  {
+    title: 'Overview',
+    items: [
+      { title: 'Quick start', href: '/' },
+      { title: 'Theming', href: '/theming' },
+      { title: 'Colours', href: '/colors' },
+    ],
+  },
+  {
+    title: 'Layout',
+    items: [
+      { title: 'Box', href: '/components/box' },
+      { title: 'Flex', href: '/components/flex' },
+      { title: 'Grid', href: '/components/grid' },
+      { title: 'Container', href: '/components/container' },
+    ],
+  },
+  {
+    title: 'Typography',
+    items: [
+      { title: 'Text', href: '/components/text' },
+      { title: 'Heading', href: '/components/heading' },
+      { title: 'Code', href: '/components/code' },
+      { title: 'Link', href: '/components/link' },
+      { title: 'Kbd', href: '/components/kbd' },
+      { title: 'Blockquote', href: '/components/blockquote' },
+    ],
+  },
+  {
+    title: 'Components',
+    items: [
+      { title: 'Button', href: '/components/button' },
+      { title: 'Icon Button', href: '/components/icon-button' },
+      { title: 'Field', href: '/components/field' },
+      { title: 'Spinner', href: '/components/spinner' },
+    ],
+  },
+];

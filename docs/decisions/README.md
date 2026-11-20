@@ -20,3 +20,4 @@ what we gave up.
 | [0009](0009-field.md)                         | Field: Base UI's Field with Radix Themes' TextField as the control |
 | [0010](0010-icon-button.md)                   | IconButton on BaseButton                                           |
 | [0011](0011-margin-overrides.md)              | Margin props through override variables                            |
+| [0012](0012-docs-site-layout.md)              | Docs site: one page per component in a sidebar shell               |
