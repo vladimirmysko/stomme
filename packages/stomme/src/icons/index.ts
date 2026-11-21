@@ -23,6 +23,7 @@ export { InfoCircledIcon } from './info-circled';
 export { MagnifyingGlassIcon } from './magnifying-glass';
 export { MoonIcon } from './moon';
 export { Pencil1Icon } from './pencil-1';
+export { PersonIcon } from './person';
 export { PlusIcon } from './plus';
 export { ReloadIcon } from './reload';
 export { Share1Icon } from './share-1';

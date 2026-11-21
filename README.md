@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -180,6 +180,24 @@ import { Table } from 'stomme';
     </Table.Row>
   </Table.Body>
 </Table.Root>;
+```
+
+### Avatars
+
+`Avatar` is Base UI's Avatar with the props and look of
+[Radix Themes' Avatar](https://www.radix-ui.com/themes/docs/components/avatar):
+`size` (`"1"` to `"9"`, responsive), `variant` (`soft`, `solid`), `color`,
+`highContrast`, `radius` and a required `fallback`, shown when there is no image
+or it fails to load. Image attributes go to the `img`; `ref`, `render` and the
+rest go to the root. `loading="lazy"` loads the image in place, hidden until it
+has loaded.
+
+```tsx
+import { Avatar } from 'stomme';
+import { PersonIcon } from 'stomme/icons';
+
+<Avatar src={user.photo} alt={user.name} fallback={user.initials} />;
+<Avatar fallback={<PersonIcon />} variant="solid" />;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

@@ -20,6 +20,7 @@
 @import '../components/base-button/base-button.css';
 @import '../components/button/button.css';
 @import '../components/icon-button/icon-button.css';
+@import '../components/avatar/avatar.css';
 @import '../components/field/field.css';
 @import '../components/base-dialog/base-dialog.css';
 @import '../components/scroll-area/scroll-area.css';

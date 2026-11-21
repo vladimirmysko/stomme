@@ -24,3 +24,4 @@ what we gave up.
 | [0013](0013-alert-dialog.md)                  | AlertDialog on a shared BaseDialog                                 |
 | [0014](0014-optical-icon-alignment.md)        | Optical alignment of icons in Button                               |
 | [0015](0015-table.md)                         | Table on Base UI's ScrollArea                                      |
+| [0016](0016-avatar.md)                        | Avatar on Base UI's Avatar                                         |

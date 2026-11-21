@@ -1,0 +1,102 @@
+/*
+ * Ported from Radix Themes' Avatar. Sizes come from the size utilities
+ * (avatar.props.ts), which set `--avatar-size`, the fallback font sizes, the
+ * radius and the letter spacing on the root.
+ */
+@layer stomme.components {
+  /* An avatar rendered as a link or button starts from no browser styles. */
+  :where(.st-Avatar):where(a, button) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-Avatar {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    vertical-align: middle;
+    user-select: none;
+  }
+
+  .st-Avatar:where(:any-link, button):where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: 2px;
+  }
+
+  /* Over the fallback rather than beside it: a lazy image (Base UI's
+     `keepMounted`) is in the DOM while the fallback still shows. */
+  .st-AvatarImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
+  /* A lazy image that hasn't loaded, or failed: Base UI hides it from screen
+     readers (also before hydration, when no data attribute says why). It stays
+     laid out, so the browser still loads it when it nears the viewport. */
+  .st-AvatarImage:where([aria-hidden='true']) {
+    opacity: 0;
+  }
+
+  .st-AvatarFallback {
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    font-family: var(--default-font-family);
+    font-style: normal;
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .st-AvatarFallback:where(.st-one-letter) {
+    font-size: var(--avatar-fallback-one-letter-font-size);
+  }
+
+  .st-AvatarFallback:where(.st-two-letters) {
+    font-size: var(--avatar-fallback-two-letters-font-size);
+  }
+
+  /* A Stomme icon without its own `width` or `height` grows with the avatar:
+     half its size, at least 15px (the icons' own grid). */
+  .st-AvatarFallback :where(.st-Icon) {
+    flex-shrink: 0;
+    width: max(calc(15px * var(--scaling)), calc(var(--avatar-size) / 2));
+    height: max(calc(15px * var(--scaling)), calc(var(--avatar-size) / 2));
+  }
+
+  /* Solid */
+
+  .st-Avatar:where(.st-variant-solid) :where(.st-AvatarFallback) {
+    background-color: var(--accent-9);
+    color: var(--accent-contrast);
+  }
+
+  .st-Avatar:where(.st-variant-solid.st-high-contrast) :where(.st-AvatarFallback) {
+    background-color: var(--accent-12);
+    color: var(--accent-1);
+  }
+
+  /* Soft */
+
+  .st-Avatar:where(.st-variant-soft) :where(.st-AvatarFallback) {
+    background-color: var(--accent-a3);
+    color: var(--accent-a11);
+  }
+
+  .st-Avatar:where(.st-variant-soft.st-high-contrast) :where(.st-AvatarFallback) {
+    color: var(--accent-12);
+  }
+}
