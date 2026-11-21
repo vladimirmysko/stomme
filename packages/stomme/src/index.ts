@@ -16,6 +16,7 @@ export * from './components/link';
 export * from './components/quote';
 export * from './components/spinner';
 export * from './components/strong';
+export * from './components/table';
 export * from './components/text';
 export * from './components/theme';
 export * from './components/visually-hidden';

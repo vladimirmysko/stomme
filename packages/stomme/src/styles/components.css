@@ -22,3 +22,5 @@
 @import '../components/icon-button/icon-button.css';
 @import '../components/field/field.css';
 @import '../components/base-dialog/base-dialog.css';
+@import '../components/scroll-area/scroll-area.css';
+@import '../components/table/table.css';

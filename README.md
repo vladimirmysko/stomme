@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -152,6 +152,34 @@ import { AlertDialog, Button, Flex } from 'stomme';
     </Flex>
   </AlertDialog.Content>
 </AlertDialog.Root>;
+```
+
+### Tables
+
+`Table` is [Radix Themes' Table](https://www.radix-ui.com/themes/docs/components/table):
+`Table.Root` takes `size` (`"1"` to `"3"`, responsive), `variant` (`ghost`,
+`surface`), `layout` (`auto`, `fixed`) and `trim` (`start`, `end`, `both`,
+responsive), which drops the padding outside the edge columns; rows take
+`align`, cells `justify`, the width props and the padding props. A table wider than its container scrolls
+sideways in Base UI's ScrollArea. Only `Table.Root` is a client component.
+
+```tsx
+import { Table } from 'stomme';
+
+<Table.Root variant="surface" aria-label="People">
+  <Table.Header>
+    <Table.Row>
+      <Table.ColumnHeaderCell>Full name</Table.ColumnHeaderCell>
+      <Table.ColumnHeaderCell>Email</Table.ColumnHeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.RowHeaderCell>Danilo Sousa</Table.RowHeaderCell>
+      <Table.Cell>danilo@example.com</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table.Root>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

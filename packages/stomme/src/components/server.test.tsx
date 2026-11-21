@@ -14,12 +14,21 @@ import { Link } from './link/link';
 import { Quote } from './quote/quote';
 import { Spinner } from './spinner/spinner';
 import { Strong } from './strong/strong';
+import {
+  TableBody,
+  TableCell,
+  TableColumnHeaderCell,
+  TableHeader,
+  TableRow,
+  TableRowHeaderCell,
+} from './table/table';
 import { Text } from './text/text';
 import { VisuallyHidden } from './visually-hidden/visually-hidden';
 import * as icons from '../icons';
 
 /*
- * The layout, typography and static components (Spinner, VisuallyHidden, icons) have no 'use client' and must stay
+ * The layout, typography and static components (Spinner, VisuallyHidden, icons,
+ * the parts of Table inside the table) have no 'use client' and must stay
  * server components. Calling one as a plain function, outside any React
  * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none. See docs/decisions/0006-layout-components.md.
@@ -62,6 +71,19 @@ describe('components on the server', () => {
     for (const Icon of Object.values(icons)) {
       expect(Icon({}).type).toBeTypeOf('function');
     }
+  });
+
+  it('renders the parts of Table inside the table without hooks', () => {
+    expect(TableHeader({}).type).toBe('thead');
+    expect(TableBody({}).type).toBe('tbody');
+    expect((TableRow({ align: 'center' }).props as { className: string }).className).toBe(
+      'st-TableRow st-r-va-center',
+    );
+    expect((TableCell({ p: '2' }).props as { className: string }).className).toBe(
+      'st-TableCell st-r-p-2',
+    );
+    expect((TableColumnHeaderCell({}).props as { scope: string }).scope).toBe('col');
+    expect((TableRowHeaderCell({}).props as { scope: string }).scope).toBe('row');
   });
 
   it('renders the default element', () => {

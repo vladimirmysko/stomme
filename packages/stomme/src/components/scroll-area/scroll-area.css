@@ -1,0 +1,97 @@
+/*
+ * Radix Themes' ScrollArea on Base UI's parts. Base UI positions the
+ * scrollbars (absolutely, inside the root) and sizes the thumbs; this sets
+ * their look and Radix's "hover" visibility: shown while the pointer is over
+ * the area (`data-hovering`) or it scrolls (`data-scrolling`), hidden at once
+ * when it leaves. Sizes come from the size utilities as
+ * `--scrollarea-scrollbar-*` properties. See docs/decisions/0015-table.md.
+ */
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+
+@layer stomme.components {
+  .st-ScrollAreaRoot {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+  }
+
+  .st-ScrollAreaViewport {
+    width: 100%;
+    height: 100%;
+    outline: none;
+  }
+
+  .st-ScrollAreaViewport:where(:focus-visible) + :where(.st-ScrollAreaViewportFocusRing) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    outline: 2px solid var(--focus-8);
+    outline-offset: -2px;
+  }
+
+  /* Stops Chrome's two-finger back/forward swipe while there is something to scroll sideways. */
+  .st-ScrollAreaViewport:where([data-has-overflow-x]) {
+    overscroll-behavior-x: contain;
+  }
+
+  .st-ScrollAreaScrollbar {
+    display: flex;
+    background-color: var(--gray-a3);
+    border-radius: var(--scrollarea-scrollbar-border-radius);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease-out;
+  }
+
+  .st-ScrollAreaScrollbar:where([data-hovering], [data-scrolling]) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* The margins keep the bar off the edges. Set the variables to move it, as in Radix. */
+  .st-ScrollAreaScrollbar:where([data-orientation='horizontal']) {
+    flex-direction: row;
+    height: var(--scrollarea-scrollbar-size);
+    margin-top: var(--scrollarea-scrollbar-horizontal-margin-top, var(--space-1));
+    margin-bottom: var(--scrollarea-scrollbar-horizontal-margin-bottom, var(--space-1));
+    margin-inline-start: var(--scrollarea-scrollbar-horizontal-margin-left, var(--space-1));
+    margin-inline-end: var(--scrollarea-scrollbar-horizontal-margin-right, var(--space-1));
+  }
+
+  .st-ScrollAreaScrollbar:where([data-orientation='vertical']) {
+    flex-direction: column;
+    width: var(--scrollarea-scrollbar-size);
+    margin-top: var(--scrollarea-scrollbar-vertical-margin-top, var(--space-1));
+    margin-bottom: var(--scrollarea-scrollbar-vertical-margin-bottom, var(--space-1));
+    margin-inline-start: var(--scrollarea-scrollbar-vertical-margin-left, var(--space-1));
+    margin-inline-end: var(--scrollarea-scrollbar-vertical-margin-right, var(--space-1));
+  }
+
+  .st-ScrollAreaThumb {
+    position: relative;
+    background-color: var(--gray-a8);
+    border-radius: inherit;
+    transition: background-color 100ms;
+  }
+
+  /* A larger target than the thin bar, at least 16px each way. */
+  .st-ScrollAreaThumb::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    min-width: var(--space-4);
+    min-height: var(--space-4);
+  }
+
+  @media (hover: hover) {
+    .st-ScrollAreaThumb:where(:hover) {
+      background-color: var(--gray-a9);
+    }
+  }
+}

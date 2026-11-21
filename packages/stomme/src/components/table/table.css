@@ -1,0 +1,108 @@
+/*
+ * Radix Themes' Table. Sizes come from the size utilities as `--table-*`
+ * properties on the root. Rows draw their rules and fills through each cell's
+ * `box-shadow` and `background-color`, from `--table-row-box-shadow` and
+ * `--table-row-background-color`, so a variant or a section restyles its rows
+ * by setting the variables. See docs/decisions/0015-table.md.
+ */
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+
+@layer stomme.components {
+  .st-TableRootTable {
+    --table-row-background-color: transparent;
+    --table-row-box-shadow: inset 0 -1px var(--gray-a5);
+
+    box-sizing: border-box;
+    width: 100%;
+    /* Makes `height: 100%` work on content inside cells. */
+    height: 0;
+    font-size: var(--table-font-size);
+    line-height: var(--table-line-height);
+    text-align: start;
+    vertical-align: top;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border-radius: calc(var(--table-border-radius) - 1px);
+  }
+
+  .st-TableHeader,
+  .st-TableBody {
+    vertical-align: inherit;
+  }
+
+  .st-TableRow {
+    vertical-align: inherit;
+    color: var(--gray-12);
+  }
+
+  .st-TableCell {
+    box-sizing: border-box;
+    /* A cell's height works as its minimum. */
+    height: var(--table-cell-min-height);
+    padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+    /* Browsers centre a `th` unless the table's alignment is something other
+       than `start`, which is the table's alignment here. */
+    text-align: inherit;
+    vertical-align: inherit;
+    background-color: var(--table-row-background-color);
+    box-shadow: var(--table-row-box-shadow);
+  }
+
+  /*
+   * The outer padding of the edge columns, which `trim` sets to zero. Set
+   * `--table-cell-padding-start` / `-end` on a Table.Root for any other value.
+   * Padding props on a cell still win: they are utilities.
+   */
+  .st-TableRoot {
+    --table-cell-padding-start: initial;
+    --table-cell-padding-end: initial;
+  }
+
+  .st-TableCell:where(:first-child) {
+    padding-inline-start: var(--table-cell-padding-start, var(--table-cell-padding-x));
+  }
+
+  .st-TableCell:where(:last-child) {
+    padding-inline-end: var(--table-cell-padding-end, var(--table-cell-padding-x));
+  }
+
+  .st-TableColumnHeaderCell {
+    font-weight: bold;
+  }
+
+  .st-TableRowHeaderCell {
+    font-weight: normal;
+  }
+
+  /* surface: a translucent panel in a frame, the header filled. */
+
+  .st-TableRoot:where(.st-variant-surface) {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in oklab, var(--gray-a5), var(--gray-6));
+    border-radius: var(--table-border-radius);
+    background-color: var(--color-panel);
+    background-clip: padding-box;
+    backdrop-filter: var(--backdrop-filter-panel);
+  }
+
+  .st-TableRoot:where(.st-variant-surface) :where(.st-TableRootTable) {
+    overflow: hidden;
+  }
+
+  .st-TableRoot:where(.st-variant-surface) :where(.st-TableHeader) {
+    --table-row-background-color: var(--gray-a2);
+  }
+
+  /* The frame closes the table; a rule under the last row would double it. */
+  .st-TableRoot:where(.st-variant-surface) :where(.st-TableBody) :where(.st-TableRow:last-child) {
+    --table-row-box-shadow: none;
+  }
+
+  /* ghost: the horizontal scrollbar runs the table's full width, edge to edge with its rules. */
+
+  .st-TableRoot:where(.st-variant-ghost) {
+    --scrollarea-scrollbar-horizontal-margin-left: 0px;
+    --scrollarea-scrollbar-horizontal-margin-right: 0px;
+  }
+}
