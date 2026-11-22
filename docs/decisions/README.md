@@ -27,3 +27,4 @@ what we gave up.
 | [0016](0016-avatar.md)                        | Avatar on Base UI's Avatar                                         |
 | [0017](0017-badge.md)                         | Badge on `useRender`                                               |
 | [0018](0018-callout.md)                       | Callout on `useRender`, sized without context                      |
+| [0019](0019-checkbox.md)                      | Checkbox, CheckboxGroup and CheckboxCards on Base UI's Checkbox    |

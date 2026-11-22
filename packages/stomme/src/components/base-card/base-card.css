@@ -1,0 +1,42 @@
+/*
+ * Ported from Radix Themes' BaseCard, for CheckboxCards and the cards to come
+ * (Card, RadioCards). The component sets `--base-card-padding-*`,
+ * `--base-card-border-radius` and `--base-card-border-width`; the padding is
+ * logical (`inline-start` / `inline-end`), where Radix's is left and right.
+ * The shadows are tokens in tokens/base.css.
+ */
+@layer stomme.components {
+  .st-BaseCard {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    overflow: hidden;
+    /* A new stacking context, so the background (`::before`, `z-index: -1`)
+       goes under the content but not under the card's siblings. */
+    contain: paint;
+    border-radius: var(--base-card-border-radius);
+    padding-block: var(--base-card-padding-top) var(--base-card-padding-bottom);
+    padding-inline: var(--base-card-padding-inline-start) var(--base-card-padding-inline-end);
+    /* Don't inherit typographic properties */
+    font-family: var(--default-font-family);
+    font-weight: var(--font-weight-normal);
+    font-style: normal;
+    text-align: start;
+  }
+
+  /* `::before` is the background, `::after` the border over the content. Both
+     sit inside the border width. */
+  .st-BaseCard::before,
+  .st-BaseCard::after {
+    content: '';
+    position: absolute;
+    inset: var(--base-card-border-width);
+    border-radius: calc(var(--base-card-border-radius) - var(--base-card-border-width));
+    pointer-events: none;
+    transition: inherit;
+  }
+
+  .st-BaseCard::before {
+    z-index: -1;
+  }
+}

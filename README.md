@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -236,6 +236,35 @@ import { InfoCircledIcon } from 'stomme/icons';
   </Callout.Icon>
   <Callout.Text>Access denied.</Callout.Text>
 </Callout.Root>;
+```
+
+### Checkboxes
+
+`Checkbox`, `CheckboxGroup` and `CheckboxCards` have the parts, props and look of
+Radix Themes' [Checkbox](https://www.radix-ui.com/themes/docs/components/checkbox),
+[Checkbox Group](https://www.radix-ui.com/themes/docs/components/checkbox-group) and
+[Checkbox Cards](https://www.radix-ui.com/themes/docs/components/checkbox-cards), on
+Base UI's Checkbox and CheckboxGroup: `size` (`"1"` to `"3"`, responsive),
+`variant`, `color` and `highContrast`, set on the group roots for every item.
+State follows Base UI: `checked` and `indeterminate` are separate props, and a
+group's `value` lists the `value`s of its ticked items.
+
+```tsx
+import { Checkbox, CheckboxCards, CheckboxGroup, Text } from 'stomme';
+
+<Text render={<label />} size="2">
+  <Checkbox defaultChecked /> Agree to terms
+</Text>;
+
+<CheckboxGroup.Root name="fruit" defaultValue={['apple']} aria-label="Fruit">
+  <CheckboxGroup.Item value="apple">Apple</CheckboxGroup.Item>
+  <CheckboxGroup.Item value="pear">Pear</CheckboxGroup.Item>
+</CheckboxGroup.Root>;
+
+<CheckboxCards.Root columns="2" defaultValue={['keyboard']} aria-label="Accessories">
+  <CheckboxCards.Item value="keyboard">Keyboard</CheckboxCards.Item>
+  <CheckboxCards.Item value="mouse">Mouse</CheckboxCards.Item>
+</CheckboxCards.Root>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

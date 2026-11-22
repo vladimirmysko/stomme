@@ -1,0 +1,195 @@
+/*
+ * Ported from Radix Themes' BaseCheckbox, shared by Checkbox, CheckboxGroup and
+ * CheckboxCards. Radix's `data-state` and `:disabled` become Base UI's
+ * `data-checked`, `data-unchecked`, `data-indeterminate` and `data-disabled`.
+ * Sizes come from the size utilities (base-checkbox.props.ts), which set
+ * `--checkbox-size`, `--checkbox-indicator-size` and `--checkbox-border-radius`.
+ */
+@layer stomme.components {
+  /* A checkbox rendered as a `button` (Base UI's `nativeButton`) starts from no
+     browser styles. */
+  :where(.st-BaseCheckbox):where(button) {
+    all: unset;
+  }
+
+  .st-BaseCheckbox {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    /* As tall as the surrounding line of text when it is in a Text, so it lines
+       up with the first line; as tall as the box otherwise. */
+    height: var(--line-height, var(--checkbox-size));
+    vertical-align: top;
+    cursor: var(--cursor-checkbox);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-BaseCheckbox::before {
+    content: '';
+    display: block;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    border-radius: var(--checkbox-border-radius);
+  }
+
+  .st-BaseCheckboxIndicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--checkbox-indicator-size);
+    height: var(--checkbox-indicator-size);
+    /* Required for subpixel alignment in Safari */
+    transform: translate(-50%, -50%);
+  }
+
+  .st-BaseCheckboxIndicator > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Surface */
+
+  .st-BaseCheckbox:where(.st-variant-surface):where([data-unchecked])::before {
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--gray-a7);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-surface):where([data-checked], [data-indeterminate])::before {
+    background-color: var(--accent-indicator);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-surface):where([data-checked], [data-indeterminate])
+    :where(.st-BaseCheckboxIndicator) {
+    color: var(--accent-contrast);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-surface.st-high-contrast):where(
+      [data-checked],
+      [data-indeterminate]
+    )::before {
+    background-color: var(--accent-12);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-surface.st-high-contrast):where(
+      [data-checked],
+      [data-indeterminate]
+    )
+    :where(.st-BaseCheckboxIndicator) {
+    color: var(--accent-1);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-surface):where([data-disabled])::before {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--gray-a6);
+  }
+
+  /* Classic */
+
+  .st-BaseCheckbox:where(.st-variant-classic):where([data-unchecked])::before {
+    background-color: var(--color-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--gray-a3),
+      var(--shadow-1);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-classic):where([data-checked], [data-indeterminate])::before {
+    background-color: var(--accent-indicator);
+    background-image: linear-gradient(to bottom, var(--white-a3), transparent, var(--black-a1));
+    box-shadow:
+      inset 0 0.5px 0.5px var(--white-a4),
+      inset 0 -0.5px 0.5px var(--black-a4);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-classic):where([data-checked], [data-indeterminate])
+    :where(.st-BaseCheckboxIndicator) {
+    color: var(--accent-contrast);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-classic.st-high-contrast):where(
+      [data-checked],
+      [data-indeterminate]
+    )::before {
+    background-color: var(--accent-12);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-classic.st-high-contrast):where(
+      [data-checked],
+      [data-indeterminate]
+    )
+    :where(.st-BaseCheckboxIndicator) {
+    color: var(--accent-1);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-classic):where([data-disabled])::before {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: var(--shadow-1);
+  }
+
+  /* Soft */
+
+  .st-BaseCheckbox:where(.st-variant-soft)::before {
+    background-color: var(--accent-a5);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-soft):where([data-checked], [data-indeterminate])
+    :where(.st-BaseCheckboxIndicator) {
+    color: var(--accent-a11);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-soft.st-high-contrast):where(
+      [data-checked],
+      [data-indeterminate]
+    )
+    :where(.st-BaseCheckboxIndicator) {
+    color: var(--accent-12);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-soft):where([data-disabled])::before {
+    background-color: transparent;
+  }
+
+  /* Invalid, in a Field: red, as Field.Control is (docs/decisions/0009-field.md).
+     Radix Themes has no invalid state. */
+
+  .st-BaseCheckbox:where([data-invalid]:not([data-disabled], [data-readonly])) {
+    --checkbox-focus-color: var(--red-8);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-surface):where(
+      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
+    )::before {
+    box-shadow: inset 0 0 0 1px var(--red-a8);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-classic):where(
+      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
+    )::before {
+    box-shadow:
+      inset 0 0 0 1px var(--red-a8),
+      var(--shadow-1);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-soft):where(
+      [data-invalid]:not([data-disabled], [data-readonly])
+    )::before {
+    background-color: var(--red-a5);
+  }
+
+  .st-BaseCheckbox:where(.st-variant-soft):where(
+      [data-invalid]:not([data-disabled], [data-readonly])
+    )
+    :where(.st-BaseCheckboxIndicator) {
+    color: var(--red-a11);
+  }
+
+  /* Disabled: a gray check mark in every variant */
+
+  .st-BaseCheckbox:where([data-disabled]) :where(.st-BaseCheckboxIndicator) {
+    color: var(--gray-a8);
+  }
+}

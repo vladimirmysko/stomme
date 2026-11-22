@@ -1,0 +1,15 @@
+/* Ported from Radix Themes' Checkbox; the box itself is in base-checkbox.css. */
+@layer stomme.components {
+  .st-Checkbox:where(:focus-visible)::before {
+    outline: 2px solid var(--checkbox-focus-color, var(--focus-8));
+    outline-offset: 2px;
+  }
+
+  .st-Checkbox:where([data-disabled]) {
+    cursor: var(--cursor-disabled);
+  }
+
+  .st-Checkbox:where([data-disabled])::before {
+    background-color: var(--gray-a3);
+  }
+}

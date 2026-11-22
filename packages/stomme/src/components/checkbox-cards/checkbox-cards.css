@@ -1,0 +1,129 @@
+/*
+ * Ported from Radix Themes' CheckboxCards. The card is a BaseCard
+ * (base-card.css), the checkbox a BaseCheckbox (base-checkbox.css). Sizes
+ * come from the root's size utilities (checkbox-cards.props.ts). The
+ * checkbox sits at the inline end, so it flips in right-to-left text, where
+ * Radix pins it to the right.
+ */
+@layer stomme.components {
+  .st-CheckboxCardsRoot {
+    line-height: var(--line-height);
+    letter-spacing: var(--letter-spacing);
+    cursor: default;
+  }
+
+  .st-CheckboxCardsItem {
+    --base-card-padding-top: var(--checkbox-cards-item-padding-block);
+    --base-card-padding-bottom: var(--checkbox-cards-item-padding-block);
+    --base-card-padding-inline-start: var(--checkbox-cards-item-padding-inline);
+    /* Room for the checkbox, with the same space on both of its sides. */
+    --base-card-padding-inline-end: calc(
+      var(--checkbox-cards-item-padding-inline) * 2 + var(--checkbox-cards-item-checkbox-size)
+    );
+    --base-card-border-radius: var(--checkbox-cards-item-border-radius);
+    --base-card-border-width: var(--checkbox-cards-item-border-width);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: var(--cursor-button);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-CheckboxCardsItem:where(:has(:focus-visible)) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -1px;
+  }
+
+  .st-CheckboxCardsItem:where(:has(:focus-visible))::after {
+    outline: inherit;
+  }
+
+  /* A press anywhere goes to the label, and from it to the checkbox; images
+     can't be dragged by accident. */
+  .st-CheckboxCardsItem > * {
+    pointer-events: none;
+  }
+
+  /* Don't squish icons */
+  .st-CheckboxCardsItem > :where(svg) {
+    flex-shrink: 0;
+  }
+
+  .st-CheckboxCardsCheckbox {
+    position: absolute;
+    inset-inline-end: var(--checkbox-cards-item-padding-inline);
+  }
+
+  /* Surface */
+
+  .st-CheckboxCardsRoot:where(.st-variant-surface) :where(.st-CheckboxCardsItem) {
+    --checkbox-cards-item-border-width: 1px;
+  }
+
+  .st-CheckboxCardsRoot:where(.st-variant-surface) :where(.st-CheckboxCardsItem)::before {
+    background-color: var(--color-surface);
+  }
+
+  .st-CheckboxCardsRoot:where(.st-variant-surface) :where(.st-CheckboxCardsItem)::after {
+    box-shadow: var(--base-card-surface-box-shadow);
+  }
+
+  @media (hover: hover) {
+    .st-CheckboxCardsRoot:where(.st-variant-surface)
+      :where(.st-CheckboxCardsItem:not(:has([data-disabled])):hover)::after {
+      box-shadow: var(--base-card-surface-hover-box-shadow);
+    }
+  }
+
+  /* Classic */
+
+  .st-CheckboxCardsRoot:where(.st-variant-classic) :where(.st-CheckboxCardsItem) {
+    --checkbox-cards-item-border-width: 1px;
+    box-shadow: var(--base-card-classic-box-shadow-outer);
+    transition: box-shadow 120ms;
+  }
+
+  .st-CheckboxCardsRoot:where(.st-variant-classic) :where(.st-CheckboxCardsItem)::before {
+    background-color: var(--color-surface);
+  }
+
+  .st-CheckboxCardsRoot:where(.st-variant-classic) :where(.st-CheckboxCardsItem)::after {
+    box-shadow: var(--base-card-classic-box-shadow-inner);
+  }
+
+  @media (hover: hover) {
+    .st-CheckboxCardsRoot:where(.st-variant-classic)
+      :where(.st-CheckboxCardsItem:not(:has([data-disabled])):hover) {
+      box-shadow: var(--base-card-classic-hover-box-shadow-outer);
+      transition-duration: 40ms;
+    }
+
+    .st-CheckboxCardsRoot:where(.st-variant-classic)
+      :where(.st-CheckboxCardsItem:not(:has([data-disabled])):hover)::after {
+      box-shadow: var(--base-card-classic-hover-box-shadow-inner);
+    }
+  }
+
+  /* A tap highlight that follows the card's shape */
+  @media (pointer: coarse) {
+    .st-CheckboxCardsItem:where(:active:not(:focus-visible))::before {
+      background-image: linear-gradient(var(--gray-a4), var(--gray-a4));
+    }
+  }
+
+  /* Disabled */
+
+  .st-CheckboxCardsItem:where(:has([data-disabled])) {
+    color: var(--gray-a9);
+    cursor: var(--cursor-disabled);
+  }
+
+  .st-CheckboxCardsItem:where(:has([data-disabled]))::before {
+    background-image: linear-gradient(var(--gray-a2), var(--gray-a2));
+  }
+
+  .st-CheckboxCardsItem:where(:has([data-disabled]))::selection {
+    background-color: var(--gray-a5);
+  }
+}

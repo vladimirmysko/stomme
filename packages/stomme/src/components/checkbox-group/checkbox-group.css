@@ -1,0 +1,33 @@
+/* Ported from Radix Themes' CheckboxGroup; the boxes are in base-checkbox.css. */
+@layer stomme.components {
+  .st-CheckboxGroupRoot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .st-CheckboxGroupItem {
+    display: flex;
+    gap: 0.5em;
+    /* Whitespace beside the text isn't part of the label. */
+    width: fit-content;
+  }
+
+  .st-CheckboxGroupItemCheckbox:where(:focus-visible)::before {
+    outline: 2px solid var(--checkbox-focus-color, var(--focus-8));
+    outline-offset: 2px;
+  }
+
+  .st-CheckboxGroupItemCheckbox:where([data-disabled]) {
+    cursor: var(--cursor-disabled);
+  }
+
+  .st-CheckboxGroupItemCheckbox:where([data-disabled])::before {
+    background-color: var(--gray-a3);
+  }
+
+  .st-CheckboxGroupItemInner {
+    /* Lets long labels truncate. */
+    min-width: 0;
+  }
+}
