@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { Badge } from './badge/badge';
 import { Blockquote } from './blockquote/blockquote';
+import { CalloutIcon, CalloutRoot, CalloutText } from './callout/callout';
 import { Box } from './box/box';
 import { Code } from './code/code';
 import { Container } from './container/container';
@@ -29,7 +30,7 @@ import * as icons from '../icons';
 
 /*
  * The layout, typography and static components (Spinner, VisuallyHidden, icons,
- * the parts of Table inside the table) have no 'use client' and must stay
+ * Callout, the parts of Table inside the table) have no 'use client' and must stay
  * server components. Calling one as a plain function, outside any React
  * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none. See docs/decisions/0006-layout-components.md.
@@ -86,6 +87,18 @@ describe('components on the server', () => {
     );
     expect((TableColumnHeaderCell({}).props as { scope: string }).scope).toBe('col');
     expect((TableRowHeaderCell({}).props as { scope: string }).scope).toBe('row');
+  });
+
+  it('renders the parts of Callout without hooks', () => {
+    expect((CalloutRoot({ mt: '3' }).props as { className: string }).className).toBe(
+      'st-CalloutRoot st-variant-soft st-r-size-2 st-r-mt-3',
+    );
+    expect(CalloutIcon({}).type).toBe('div');
+    // Callout.Text renders a Text; calling that one checks it too.
+    const text = CalloutText({ children: 'x' });
+    const leaf = (text.type as (props: object) => React.ReactElement)(text.props as object);
+    expect(leaf.type).toBe('p');
+    expect((leaf.props as { className: string }).className).toBe('st-Text st-CalloutText');
   });
 
   it('renders the default element', () => {

@@ -22,6 +22,7 @@
 @import '../components/icon-button/icon-button.css';
 @import '../components/avatar/avatar.css';
 @import '../components/badge/badge.css';
+@import '../components/callout/callout.css';
 @import '../components/field/field.css';
 @import '../components/base-dialog/base-dialog.css';
 @import '../components/scroll-area/scroll-area.css';

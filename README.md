@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -215,6 +215,27 @@ import { Badge } from 'stomme';
 <Badge render={<a href="/inbox" />} variant="surface">
   3 unread
 </Badge>;
+```
+
+### Callouts
+
+`Callout` has the parts, props and look of
+[Radix Themes' Callout](https://www.radix-ui.com/themes/docs/components/callout):
+`Callout.Root` takes `size` (`"1"` to `"3"`, responsive), `variant` (`soft`,
+`surface`, `outline`), `color` and `highContrast`; `Callout.Text` takes every
+Text prop and is sized by the root unless given its own `size`. Base UI has no
+callout, so every part is built on `useRender` and runs on the server.
+
+```tsx
+import { Callout } from 'stomme';
+import { InfoCircledIcon } from 'stomme/icons';
+
+<Callout.Root color="red" role="alert">
+  <Callout.Icon>
+    <InfoCircledIcon />
+  </Callout.Icon>
+  <Callout.Text>Access denied.</Callout.Text>
+</Callout.Root>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

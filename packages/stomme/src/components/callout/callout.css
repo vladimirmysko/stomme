@@ -1,0 +1,60 @@
+/*
+ * Ported from Radix Themes' Callout. Sizes come from the size utilities
+ * (callout.props.ts), which set the gaps, padding and radius, and the
+ * `--callout-*` properties read below.
+ */
+@layer stomme.components {
+  .st-CalloutRoot {
+    display: grid;
+    align-items: flex-start;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    /* `start` rather than Radix's `left`, so the text follows right-to-left. */
+    text-align: start;
+    color: var(--accent-a11);
+  }
+
+  .st-CalloutRoot:where(.st-high-contrast) {
+    color: var(--accent-12);
+  }
+
+  .st-CalloutIcon {
+    display: flex;
+    align-items: center;
+    grid-column-start: -2;
+    /* The first line's height, so the icon is centred on it. */
+    height: var(--callout-icon-height);
+  }
+
+  /* Anything that isn't the icon goes beside it. */
+  .st-CalloutRoot > :where(:not(.st-CalloutIcon)) {
+    grid-column-start: -1;
+  }
+
+  /*
+   * The root's text step. Text reads `--line-height` and `--letter-spacing`
+   * (text.css); a `size` on Callout.Text sets them in the utilities layer and
+   * wins. Outside a callout the properties are unset: the font size is
+   * inherited and the line height is the default, as for a Text without size.
+   */
+  .st-CalloutText {
+    font-size: var(--callout-text-font-size);
+    --line-height: var(--callout-text-line-height);
+    --letter-spacing: var(--callout-text-letter-spacing);
+  }
+
+  /* Variants */
+
+  .st-CalloutRoot:where(.st-variant-soft) {
+    background-color: var(--accent-a3);
+  }
+
+  .st-CalloutRoot:where(.st-variant-surface) {
+    background-color: var(--accent-a2);
+    box-shadow: inset 0 0 0 1px var(--accent-a6);
+  }
+
+  .st-CalloutRoot:where(.st-variant-outline) {
+    box-shadow: inset 0 0 0 1px var(--accent-a7);
+  }
+}
