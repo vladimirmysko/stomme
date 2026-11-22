@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -313,6 +313,25 @@ import { ScrollArea } from 'stomme';
 <ScrollArea type="always" scrollbars="vertical" style={{ height: 180 }}>
   <Article />
 </ScrollArea>;
+```
+
+### Segmented controls
+
+`SegmentedControl` has the parts, props and look of
+[Radix Themes' Segmented Control](https://www.radix-ui.com/themes/docs/components/segmented-control),
+on Base UI's ToggleGroup: `size` (`"1"` to `"3"`, responsive), `variant`
+(`surface`, `classic`), `radius`, `disabled` and the margin props. One item is
+always selected once one has been; pressing it again keeps it. The items are
+radios to assistive technology, and the selected one is the tab stop.
+
+```tsx
+import { SegmentedControl } from 'stomme';
+
+<SegmentedControl.Root defaultValue="inbox" aria-label="Mailbox">
+  <SegmentedControl.Item value="inbox">Inbox</SegmentedControl.Item>
+  <SegmentedControl.Item value="drafts">Drafts</SegmentedControl.Item>
+  <SegmentedControl.Item value="sent">Sent</SegmentedControl.Item>
+</SegmentedControl.Root>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

@@ -154,6 +154,13 @@
     --quote-font-weight: inherit;
     --quote-letter-spacing: -0.025em;
 
+    /* Tabs and segments (SegmentedControl): the selected label is medium, the
+       others regular, each with its own spacing. */
+    --tab-active-letter-spacing: -0.01em;
+    --tab-active-word-spacing: 0em;
+    --tab-inactive-letter-spacing: 0em;
+    --tab-inactive-word-spacing: 0em;
+
     /* Kbd: a key cap, lit from above */
     --kbd-box-shadow: var(
         --stomme-light,
@@ -326,6 +333,11 @@
         0 0 12px -3px var(--gray-a3),
         0 0 16px -9px var(--gray-a7)
       );
+
+    /* SegmentedControl: the indicator slides under the selected segment. */
+    --segmented-control-transition-duration: 100ms;
+    --segmented-control-indicator-background-color: var(--stomme-light, var(--color-background))
+      var(--stomme-dark, var(--gray-a3));
 
     /* Spinner */
     --spinner-animation-duration: 800ms;

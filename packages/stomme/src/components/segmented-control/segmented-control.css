@@ -1,0 +1,271 @@
+/*
+ * Ported from Radix Themes' SegmentedControl. Radix's `[data-state='on']` is
+ * Base UI's `[data-pressed]`, `[disabled]` is `[data-disabled]`. The indicator
+ * is the root's last child and follows the pressed item through `~`; it is
+ * placed with logical insets rather than Radix's `translateX`, so it also
+ * works right to left. Sizes are in segmented-control.props.ts; the tokens
+ * (`--segmented-control-*`, `--tab-*`) in tokens/base.css.
+ */
+@layer stomme.components {
+  .st-SegmentedControlRoot {
+    display: inline-grid;
+    vertical-align: top;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: stretch;
+    position: relative;
+    min-width: max-content;
+    border-radius: var(--segmented-control-border-radius);
+    color: var(--gray-12);
+    background-color: var(--color-surface);
+    background-image: linear-gradient(var(--gray-a3), var(--gray-a3));
+    font-family: var(--default-font-family);
+    font-style: normal;
+    text-align: center;
+    /* The separators and the indicator go below the items, but not below the root. */
+    isolation: isolate;
+  }
+
+  .st-SegmentedControlRoot:where([data-disabled]) {
+    color: var(--gray-a8);
+    background-color: var(--gray-3);
+  }
+
+  /* Items */
+
+  /* Starts from no browser styles. */
+  :where(.st-SegmentedControlItem) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-SegmentedControlItem {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    cursor: var(--cursor-button);
+    user-select: none;
+  }
+
+  .st-SegmentedControlItem:where([data-disabled]) {
+    cursor: var(--cursor-disabled);
+  }
+
+  .st-SegmentedControlItem:where(:first-child) {
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+
+  /* The last item: the indicator comes after it. */
+  .st-SegmentedControlItem:where(:nth-last-child(2)) {
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  .st-SegmentedControlItem:where(:focus-visible) {
+    border-radius: inherit;
+    outline: 2px solid var(--focus-8);
+    outline-offset: -1px;
+  }
+
+  .st-SegmentedControlItemLabel {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-inline: var(--segmented-control-item-padding-inline);
+    border-radius: inherit;
+  }
+
+  /* Each copy of the label lays out its icons and text: centred on one line and
+     spaced by the size's gap. Radix puts the gap on the label instead, where it
+     only separates the two copies, and leaves icons on the text's baseline. */
+  .st-SegmentedControlItemLabelActive,
+  .st-SegmentedControlItemLabelInactive {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--segmented-control-item-gap);
+  }
+
+  /* Icons keep their size. */
+  .st-SegmentedControlItemLabel :where(svg) {
+    flex-shrink: 0;
+  }
+
+  @media (hover: hover) {
+    :where(.st-SegmentedControlItem:not([data-pressed], [data-disabled]):hover)
+      .st-SegmentedControlItemLabel {
+      background-color: var(--gray-a2);
+    }
+  }
+
+  /* The label twice, medium and regular, one over the other: a segment is as
+     wide as its medium label, so it doesn't change width when selected. Only
+     the regular copy is hidden from assistive technology. */
+  .st-SegmentedControlItemLabelActive {
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tab-active-letter-spacing);
+    word-spacing: var(--tab-active-word-spacing);
+    opacity: 0;
+    transition: opacity calc(0.8 * var(--segmented-control-transition-duration)) ease-in;
+  }
+
+  .st-SegmentedControlItemLabelInactive {
+    position: absolute;
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--tab-inactive-letter-spacing);
+    word-spacing: var(--tab-inactive-word-spacing);
+    opacity: 1;
+    transition: opacity calc(0.8 * var(--segmented-control-transition-duration)) ease-out;
+  }
+
+  :where(.st-SegmentedControlItem[data-pressed]) .st-SegmentedControlItemLabelActive {
+    opacity: 1;
+    transition-timing-function: ease-out;
+  }
+
+  :where(.st-SegmentedControlItem[data-pressed]) .st-SegmentedControlItemLabelInactive {
+    opacity: 0;
+    transition-timing-function: ease-in;
+  }
+
+  /* Separators: a line at the start of each item, hidden beside the pressed or
+     focused item. Below the indicator, which must not be in a stacking context
+     of the item's. */
+  .st-SegmentedControlItemSeparator {
+    z-index: -1;
+    width: 1px;
+    margin-block: 3px;
+    margin-inline: -0.5px;
+    background-color: var(--gray-a4);
+    /* Slow to disappear and fast to appear, in step with the indicator. */
+    transition: opacity calc(0.8 * var(--segmented-control-transition-duration)) ease-out;
+  }
+
+  :where(.st-SegmentedControlItem:first-child) .st-SegmentedControlItemSeparator,
+  :where(.st-SegmentedControlItem:where([data-pressed], :focus-visible))
+    .st-SegmentedControlItemSeparator,
+  :where(.st-SegmentedControlItem:where([data-pressed], :focus-visible))
+    + *
+    .st-SegmentedControlItemSeparator {
+    opacity: 0;
+    transition-timing-function: ease-in;
+  }
+
+  /* No fade when the focus outline is what hides a separator. */
+  :where(.st-SegmentedControlRoot:has(:focus-visible)) .st-SegmentedControlItemSeparator {
+    transition-duration: 0ms;
+  }
+
+  /* Indicator */
+
+  .st-SegmentedControlIndicator {
+    display: none;
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    /* One item wide; the count and the index come from the rules below. */
+    inset-inline-start: calc(
+      100% * var(--segmented-control-indicator-index, 0) / var(--segmented-control-item-count, 1)
+    );
+    width: calc(100% / var(--segmented-control-item-count, 1));
+    pointer-events: none;
+    transition-property: inset-inline-start;
+    transition-duration: var(--segmented-control-transition-duration);
+    transition-timing-function: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  }
+
+  .st-SegmentedControlIndicator::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: max(0.5px, calc(var(--segmented-control-border-radius) - 1px));
+    background-color: var(--segmented-control-indicator-background-color);
+  }
+
+  :where(.st-SegmentedControlItem[data-pressed]) ~ .st-SegmentedControlIndicator {
+    display: block;
+  }
+
+  :where(.st-SegmentedControlItem[data-disabled]) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-background-color: var(--gray-a3);
+  }
+
+  :where(.st-SegmentedControlItem[data-disabled]) ~ .st-SegmentedControlIndicator::before {
+    inset: 0;
+    box-shadow: none;
+  }
+
+  /* Up to ten items, as in Radix. */
+  .st-SegmentedControlIndicator:where(:nth-child(3)) {
+    --segmented-control-item-count: 2;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(4)) {
+    --segmented-control-item-count: 3;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(5)) {
+    --segmented-control-item-count: 4;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(6)) {
+    --segmented-control-item-count: 5;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(7)) {
+    --segmented-control-item-count: 6;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(8)) {
+    --segmented-control-item-count: 7;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(9)) {
+    --segmented-control-item-count: 8;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(10)) {
+    --segmented-control-item-count: 9;
+  }
+  .st-SegmentedControlIndicator:where(:nth-child(11)) {
+    --segmented-control-item-count: 10;
+  }
+
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(2)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 1;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(3)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 2;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(4)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 3;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(5)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 4;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(6)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 5;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(7)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 6;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(8)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 7;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(9)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 8;
+  }
+  :where(.st-SegmentedControlItem[data-pressed]:nth-child(10)) ~ .st-SegmentedControlIndicator {
+    --segmented-control-indicator-index: 9;
+  }
+
+  /* Variants: the indicator's edge. */
+
+  .st-SegmentedControlRoot:where(.st-variant-surface)
+    :where(.st-SegmentedControlItem:not([data-disabled]))
+    ~ .st-SegmentedControlIndicator::before {
+    box-shadow: 0 0 0 1px var(--gray-a4);
+  }
+
+  .st-SegmentedControlRoot:where(.st-variant-classic)
+    :where(.st-SegmentedControlItem:not([data-disabled]))
+    ~ .st-SegmentedControlIndicator::before {
+    box-shadow: var(--shadow-2);
+  }
+}

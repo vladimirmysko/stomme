@@ -30,3 +30,4 @@ what we gave up.
 | [0019](0019-checkbox.md)                      | Checkbox, CheckboxGroup and CheckboxCards on Base UI's Checkbox    |
 | [0020](0020-radio.md)                         | Radio, RadioGroup and RadioCards on Base UI's Radio                |
 | [0021](0021-scroll-area.md)                   | A public ScrollArea on Base UI's ScrollArea                        |
+| [0022](0022-segmented-control.md)             | SegmentedControl on Base UI's ToggleGroup                          |
