@@ -31,3 +31,4 @@ what we gave up.
 | [0020](0020-radio.md)                         | Radio, RadioGroup and RadioCards on Base UI's Radio                |
 | [0021](0021-scroll-area.md)                   | A public ScrollArea on Base UI's ScrollArea                        |
 | [0022](0022-segmented-control.md)             | SegmentedControl on Base UI's ToggleGroup                          |
+| [0023](0023-separator.md)                     | Separator on Base UI's Separator                                   |

@@ -1,0 +1,10 @@
+/*
+ * Ported from Radix Themes' Separator. The width and height come from the
+ * orientation and size utilities (separator.props.ts).
+ */
+@layer stomme.components {
+  .st-Separator {
+    display: block;
+    background-color: var(--accent-a6);
+  }
+}

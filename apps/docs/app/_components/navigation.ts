@@ -56,6 +56,7 @@ export const navigation: NavGroup[] = [
       { title: 'Radio Group', href: '/components/radio-group' },
       { title: 'Scroll Area', href: '/components/scroll-area' },
       { title: 'Segmented Control', href: '/components/segmented-control' },
+      { title: 'Separator', href: '/components/separator' },
       { title: 'Spinner', href: '/components/spinner' },
       { title: 'Table', href: '/components/table' },
     ],

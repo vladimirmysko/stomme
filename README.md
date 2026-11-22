@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -332,6 +332,22 @@ import { SegmentedControl } from 'stomme';
   <SegmentedControl.Item value="drafts">Drafts</SegmentedControl.Item>
   <SegmentedControl.Item value="sent">Sent</SegmentedControl.Item>
 </SegmentedControl.Root>;
+```
+
+### Separators
+
+`Separator` is Base UI's Separator with the props and look of
+[Radix Themes' Separator](https://www.radix-ui.com/themes/docs/components/separator):
+`orientation` (`horizontal`, `vertical`; responsive), `size` (`"1"` to `"3"`
+are 16px to 64px long, `"4"` fills the container; responsive), `color` (`gray`
+by default) and the margin props. It is decorative by default;
+`decorative={false}` makes it a `separator` to assistive technology.
+
+```tsx
+import { Separator } from 'stomme';
+
+<Separator my="3" size="4" />;
+<Separator orientation="vertical" decorative={false} />;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

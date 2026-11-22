@@ -25,6 +25,7 @@ export * from './components/radio-cards';
 export * from './components/radio-group';
 export * from './components/scroll-area';
 export * from './components/segmented-control';
+export * from './components/separator';
 export * from './components/spinner';
 export * from './components/strong';
 export * from './components/table';
