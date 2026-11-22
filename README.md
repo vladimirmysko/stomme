@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -295,6 +295,24 @@ import { Radio, RadioCards, RadioGroup, Text } from 'stomme';
   <RadioCards.Item value="8">8-core CPU</RadioCards.Item>
   <RadioCards.Item value="16">16-core CPU</RadioCards.Item>
 </RadioCards.Root>;
+```
+
+### Scroll areas
+
+`ScrollArea` is Base UI's ScrollArea with the props and look of
+[Radix Themes' Scroll Area](https://www.radix-ui.com/themes/docs/components/scroll-area):
+`size` (`"1"` to `"3"`, responsive), `radius`, `scrollbars` (`vertical`,
+`horizontal`, `both`), `type` (`hover`, `scroll`, `auto`, `always`) and
+`scrollHideDelay`. It keeps native scrolling and draws thin bars over the
+content. `className`, `style`, `render` and the margins go to the root; `ref`
+and the rest go to the viewport, the element that scrolls.
+
+```tsx
+import { ScrollArea } from 'stomme';
+
+<ScrollArea type="always" scrollbars="vertical" style={{ height: 180 }}>
+  <Article />
+</ScrollArea>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

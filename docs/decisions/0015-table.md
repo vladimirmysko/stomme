@@ -28,7 +28,7 @@ primitive.
   namespace (`table.parts.ts`) re-exports both modules without a directive, as
   Field's does (0009), so `Table.Root` works from a server component and the
   rows inside it render on the server.
-- **ScrollArea on Base UI**, internal for now: `components/scroll-area/`
+- **ScrollArea on Base UI**, internal for now (made public by 0021): `components/scroll-area/`
   renders Base UI's Root, Viewport, Content, both Scrollbars with Thumbs, and
   Corner, with Radix's CSS (`.st-ScrollArea*`) and a scoped `size` for the bar
   thickness. It isn't exported. A public ScrollArea needs Radix's `type`,

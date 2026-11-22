@@ -6,6 +6,9 @@ export type ScrollAreaSize = (typeof scrollAreaSizes)[number];
 export const scrollAreaScrollbars = ['vertical', 'horizontal', 'both'] as const;
 export type ScrollAreaScrollbars = (typeof scrollAreaScrollbars)[number];
 
+export const scrollAreaTypes = ['auto', 'always', 'scroll', 'hover'] as const;
+export type ScrollAreaType = (typeof scrollAreaTypes)[number];
+
 const scrollbarThickness: Record<ScrollAreaSize, string> = {
   '1': 'var(--space-1)',
   '2': 'var(--space-2)',
@@ -29,7 +32,15 @@ export const scrollAreaScrollbarPropDefs: { size: PropDef<ScrollAreaSize, false>
   },
 };
 
-export const scrollAreaDefaults: { size: ScrollAreaSize; scrollbars: ScrollAreaScrollbars } = {
+export const scrollAreaDefaults: {
+  size: ScrollAreaSize;
+  scrollbars: ScrollAreaScrollbars;
+  type: ScrollAreaType;
+  /** Milliseconds, per type, as in Radix Themes: `scroll` uses the primitive's 600, the others 0. */
+  scrollHideDelay: Record<ScrollAreaType, number>;
+} = {
   size: '1',
   scrollbars: 'both',
+  type: 'hover',
+  scrollHideDelay: { auto: 0, always: 0, scroll: 600, hover: 0 },
 };
