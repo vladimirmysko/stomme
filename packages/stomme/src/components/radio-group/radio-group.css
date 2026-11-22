@@ -1,0 +1,20 @@
+/* Ported from Radix Themes' RadioGroup; the radios are in base-radio.css. */
+@layer stomme.components {
+  .st-RadioGroupRoot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .st-RadioGroupItem {
+    display: flex;
+    gap: 0.5em;
+    /* Whitespace beside the text isn't part of the label. */
+    width: fit-content;
+  }
+
+  .st-RadioGroupItemInner {
+    /* Lets long labels truncate. */
+    min-width: 0;
+  }
+}

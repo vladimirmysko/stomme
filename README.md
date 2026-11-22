@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -265,6 +265,36 @@ import { Checkbox, CheckboxCards, CheckboxGroup, Text } from 'stomme';
   <CheckboxCards.Item value="keyboard">Keyboard</CheckboxCards.Item>
   <CheckboxCards.Item value="mouse">Mouse</CheckboxCards.Item>
 </CheckboxCards.Root>;
+```
+
+### Radios
+
+`Radio`, `RadioGroup` and `RadioCards` have the parts, props and look of Radix
+Themes' [Radio](https://www.radix-ui.com/themes/docs/components/radio),
+[Radio Group](https://www.radix-ui.com/themes/docs/components/radio-group) and
+[Radio Cards](https://www.radix-ui.com/themes/docs/components/radio-cards), on
+Base UI's Radio and RadioGroup: `size` (`"1"` to `"3"`, responsive), `variant`,
+`color` and `highContrast`. A group's `value` is the checked radio's `value`,
+and a `Radio` must be inside a `RadioGroup.Root`, which holds it.
+
+```tsx
+import { Radio, RadioCards, RadioGroup, Text } from 'stomme';
+
+<RadioGroup.Root name="density" defaultValue="default" aria-label="Density">
+  <RadioGroup.Item value="default">Default</RadioGroup.Item>
+  <RadioGroup.Item value="compact">Compact</RadioGroup.Item>
+</RadioGroup.Root>;
+
+<RadioGroup.Root defaultValue="1" aria-label="Plan">
+  <Text render={<label />} size="2">
+    <Radio value="1" /> Free
+  </Text>
+</RadioGroup.Root>;
+
+<RadioCards.Root columns="2" defaultValue="8" aria-label="Processor">
+  <RadioCards.Item value="8">8-core CPU</RadioCards.Item>
+  <RadioCards.Item value="16">16-core CPU</RadioCards.Item>
+</RadioCards.Root>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

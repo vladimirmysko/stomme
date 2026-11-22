@@ -1,0 +1,186 @@
+/*
+ * Ported from Radix Themes' BaseRadio, shared by Radio and RadioGroup. The
+ * circle is the root's `::before`, the dot its `::after`, shown while checked;
+ * there is no indicator element. Radix's `:checked`, `data-state` and
+ * `:disabled` become Base UI's `data-checked`, `data-unchecked` and
+ * `data-disabled`. Sizes come from the size utilities (base-radio.props.ts),
+ * which set `--radio-size`.
+ */
+@layer stomme.components {
+  /* A radio rendered as a `button` (Base UI's `nativeButton`) starts from no
+     browser styles. */
+  :where(.st-BaseRadio):where(button) {
+    all: unset;
+  }
+
+  .st-BaseRadio {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    /* As tall as the surrounding line of text when it is in a Text, so it lines
+       up with the first line; as tall as the circle otherwise. */
+    height: var(--line-height, var(--radio-size));
+    vertical-align: top;
+    cursor: var(--cursor-radio);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-BaseRadio::before {
+    content: '';
+    display: block;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    border-radius: 100%;
+  }
+
+  .st-BaseRadio::after {
+    position: absolute;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    border-radius: 100%;
+    pointer-events: none;
+    /* Scaled rather than sized, for exact subpixel positioning. */
+    transform: scale(0.4);
+  }
+
+  .st-BaseRadio:where([data-checked])::after {
+    content: '';
+  }
+
+  .st-BaseRadio:where(:focus-visible)::before {
+    outline: 2px solid var(--radio-focus-color, var(--focus-8));
+    outline-offset: 2px;
+  }
+
+  .st-BaseRadio:where([data-disabled]) {
+    cursor: var(--cursor-disabled);
+  }
+
+  /* Surface */
+
+  .st-BaseRadio:where(.st-variant-surface):where([data-unchecked])::before {
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--gray-a7);
+  }
+
+  .st-BaseRadio:where(.st-variant-surface):where([data-checked])::before {
+    background-color: var(--accent-indicator);
+  }
+
+  .st-BaseRadio:where(.st-variant-surface)::after {
+    background-color: var(--accent-contrast);
+  }
+
+  .st-BaseRadio:where(.st-variant-surface.st-high-contrast):where([data-checked])::before {
+    background-color: var(--accent-12);
+  }
+
+  .st-BaseRadio:where(.st-variant-surface.st-high-contrast)::after {
+    background-color: var(--accent-1);
+  }
+
+  .st-BaseRadio:where(.st-variant-surface):where([data-disabled])::before {
+    background-color: var(--gray-a3);
+    box-shadow: inset 0 0 0 1px var(--gray-a6);
+  }
+
+  /* Classic */
+
+  .st-BaseRadio:where(.st-variant-classic):where([data-unchecked])::before {
+    background-color: var(--color-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--gray-7),
+      var(--shadow-1);
+  }
+
+  .st-BaseRadio:where(.st-variant-classic):where([data-checked])::before {
+    background-color: var(--accent-indicator);
+    background-image: linear-gradient(to bottom, var(--white-a3), transparent, var(--black-a3));
+    box-shadow:
+      inset 0 0.5px 0.5px var(--white-a4),
+      inset 0 -0.5px 0.5px var(--black-a4);
+  }
+
+  .st-BaseRadio:where(.st-variant-classic)::after {
+    background-color: var(--accent-contrast);
+  }
+
+  .st-BaseRadio:where(.st-variant-classic.st-high-contrast):where([data-checked])::before {
+    background-color: var(--accent-12);
+  }
+
+  .st-BaseRadio:where(.st-variant-classic.st-high-contrast)::after {
+    background-color: var(--accent-1);
+  }
+
+  .st-BaseRadio:where(.st-variant-classic):where([data-disabled])::before {
+    background-color: var(--gray-a3);
+    background-image: none;
+    box-shadow: var(--shadow-1);
+  }
+
+  /* Soft */
+
+  .st-BaseRadio:where(.st-variant-soft) {
+    /* A gray ring when the accent is gray. */
+    --radio-focus-color: var(--accent-a8);
+  }
+
+  .st-BaseRadio:where(.st-variant-soft)::before {
+    background-color: var(--accent-a4);
+  }
+
+  .st-BaseRadio:where(.st-variant-soft)::after {
+    background-color: var(--accent-a11);
+  }
+
+  .st-BaseRadio:where(.st-variant-soft.st-high-contrast)::after {
+    background-color: var(--accent-12);
+  }
+
+  .st-BaseRadio:where(.st-variant-soft):where([data-disabled])::before {
+    background-color: var(--gray-a3);
+  }
+
+  /* Invalid, in a Field: red, as Field.Control and Checkbox are
+     (docs/decisions/0009-field.md). Radix Themes has no invalid state. */
+
+  .st-BaseRadio:where([data-invalid]:not([data-disabled], [data-readonly])) {
+    --radio-focus-color: var(--red-8);
+  }
+
+  .st-BaseRadio:where(.st-variant-surface):where(
+      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
+    )::before {
+    box-shadow: inset 0 0 0 1px var(--red-a8);
+  }
+
+  .st-BaseRadio:where(.st-variant-classic):where(
+      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
+    )::before {
+    box-shadow:
+      inset 0 0 0 1px var(--red-a8),
+      var(--shadow-1);
+  }
+
+  .st-BaseRadio:where(.st-variant-soft):where(
+      [data-invalid]:not([data-disabled], [data-readonly])
+    )::before {
+    background-color: var(--red-a4);
+  }
+
+  .st-BaseRadio:where(.st-variant-soft):where(
+      [data-invalid]:not([data-disabled], [data-readonly])
+    )::after {
+    background-color: var(--red-a11);
+  }
+
+  /* Disabled: a gray dot in every variant */
+
+  .st-BaseRadio:where([data-disabled])::after {
+    background-color: var(--gray-a8);
+  }
+}
