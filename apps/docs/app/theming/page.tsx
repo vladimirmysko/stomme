@@ -1,6 +1,19 @@
 import type { Metadata } from 'next';
 import NextLink from 'next/link';
-import { Button, Code, Flex, Grid, Link, Strong, Theme, themeRadii, themeScalings } from 'stomme';
+import {
+  Button,
+  Code,
+  Flex,
+  Grid,
+  Link,
+  Strong,
+  Switch,
+  Text,
+  Theme,
+  themeRadii,
+  themeScalings,
+} from 'stomme';
+import { ArrowLeftIcon, ArrowRightIcon } from 'stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../_components/docs-page';
 import { exampleStyles, Label } from '../_components/examples';
@@ -13,6 +26,7 @@ const toc = [
   { id: 'scaling', title: 'Scaling' },
   { id: 'appearance', title: 'Appearance' },
   { id: 'nested-themes', title: 'Nested themes' },
+  { id: 'direction', title: 'Direction' },
 ] as const;
 
 export default function Theming() {
@@ -120,6 +134,41 @@ import { ThemeProvider } from 'next-themes';
               <span className={exampleStyles.solid}>amber 9 with contrast text</span>
             </Theme>
           </Grid>
+        </Demo>
+      </Section>
+
+      <Section {...toc[5]}>
+        <P>
+          Stomme follows the nearest <Code>dir</Code> attribute, on <Code>&lt;html&gt;</Code> or any
+          element inside: Button measures an icon&apos;s optical inset from the right and Switch
+          fills from the right. <Code>dir</Code> on a Theme sets the attribute and Base UI&apos;s{' '}
+          <Code>DirectionProvider</Code> too, so arrow keys follow; a nested Theme inherits it. For
+          a right-to-left app, set both.
+        </P>
+        <CodeBlock title="app/layout.tsx">{`
+<html lang="ar" dir="rtl">
+  <body>
+    <Theme dir="rtl">{children}</Theme>
+  </body>
+</html>
+`}</CodeBlock>
+        <Demo>
+          {(['ltr', 'rtl'] as const).map((dir) => (
+            <Theme key={dir} dir={dir}>
+              <Flex align="center" gap="3">
+                <Button variant="soft">
+                  {dir === 'ltr' ? <ArrowLeftIcon /> : <ArrowRightIcon />}
+                  {dir === 'ltr' ? 'Back' : 'رجوع'}
+                </Button>
+                <Text render={<label />} size="2">
+                  <Flex render={<span />} gap="2">
+                    <Switch defaultChecked />
+                    {dir === 'ltr' ? 'Sync' : 'مزامنة'}
+                  </Flex>
+                </Text>
+              </Flex>
+            </Theme>
+          ))}
         </Demo>
       </Section>
     </DocsPage>

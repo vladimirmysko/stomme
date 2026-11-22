@@ -145,3 +145,31 @@ describe('Switch sizes', () => {
     expect(widths).toEqual(['14px', '18px', '22px']);
   });
 });
+
+describe('Switch direction', () => {
+  let removeStyles: () => void;
+  beforeAll(() => {
+    removeStyles = addStyles();
+  });
+  afterAll(() => {
+    removeStyles();
+  });
+
+  it('is mirrored under the nearest dir="rtl", and not otherwise', () => {
+    render(
+      <div className="stomme">
+        <Switch aria-label="Default" />
+        <div dir="rtl">
+          <Switch aria-label="Right to left" />
+          <div dir="ltr">
+            <Switch aria-label="Left to right" />
+          </div>
+        </div>
+      </div>,
+    );
+    const scale = (name: string) => getComputedStyle(screen.getByRole('switch', { name })).scale;
+    expect(scale('Default')).toBe('1');
+    expect(scale('Right to left')).toBe('-1 1');
+    expect(scale('Left to right')).toBe('1');
+  });
+});

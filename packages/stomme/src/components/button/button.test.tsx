@@ -315,6 +315,28 @@ describe('Button optical alignment', () => {
     expect(svgs).toEqual(['0px -4.53333px 0px 0px']);
   });
 
+  it('follows the nearest dir, the end reading the left inset in right-to-left text', () => {
+    render(
+      <div className="stomme" dir="rtl">
+        <Button>
+          Next <ChevronRightIcon />
+        </Button>
+        <div dir="ltr">
+          <Button>
+            Next <ChevronRightIcon />
+          </Button>
+        </div>
+      </div>,
+    );
+    const svgs = screen.getAllByRole('button').map((button) => {
+      const svg = button.querySelector('svg');
+      if (!svg) throw new Error('expected an icon');
+      return margins(svg);
+    });
+    // Chevron-right leaves 6 units on the left, 4.25 on the right.
+    expect(svgs).toEqual(['0px 0px 0px -6.4px', '0px -4.53333px 0px 0px']);
+  });
+
   it('leaves an icon alone without other content, or with its own size', () => {
     expect(
       icons(

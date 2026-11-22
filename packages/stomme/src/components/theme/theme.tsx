@@ -1,15 +1,18 @@
 'use client';
 
+import { DirectionProvider, useDirection } from '@base-ui/react/direction-provider';
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
 import { getNaturalGray, type GrayColor } from '../../colors';
 import { classNames } from '../../helpers/class-names';
-import { themeDefaults, type ThemeOptions } from './theme.props';
+import { themeDefaults, type ThemeDirection, type ThemeOptions } from './theme.props';
 
 export interface ThemeContextValue extends ThemeOptions {
   /** The gray actually in use, with `auto` resolved. */
   resolvedGrayColor: GrayColor;
+  /** The direction set by this Theme or the nearest one above that sets one. */
+  dir: ThemeDirection | undefined;
 }
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
@@ -31,7 +34,16 @@ export function useOptionalThemeContext(): ThemeContextValue | null {
   return React.useContext(ThemeContext);
 }
 
-export interface ThemeProps extends useRender.ComponentProps<'div'>, Partial<ThemeOptions> {
+export interface ThemeProps
+  extends Omit<useRender.ComponentProps<'div'>, 'dir'>, Partial<ThemeOptions> {
+  /**
+   * Text direction of everything inside: sets `dir` on the Theme's element,
+   * which mirrors Stomme's direction-dependent styles, and Base UI's
+   * `DirectionProvider`, which mirrors arrow-key navigation and the like. A
+   * nested Theme inherits it. Unset, CSS follows the nearest `dir` attribute
+   * and Base UI the nearest `DirectionProvider` (left to right by default).
+   */
+  dir?: ThemeDirection | undefined;
   /**
    * Paint `--color-background` behind the Theme. Defaults to `true` for the root
    * Theme and for a nested Theme that sets its own appearance.
@@ -47,6 +59,7 @@ export interface ThemeProps extends useRender.ComponentProps<'div'>, Partial<The
 export function Theme(props: ThemeProps): React.ReactElement {
   const parent = React.useContext(ThemeContext);
   const isRoot = parent === null;
+  const outerDirection = useDirection();
   const inherited = parent ?? themeDefaults;
 
   const {
@@ -59,6 +72,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
     scaling = inherited.scaling,
     panelBackground = inherited.panelBackground,
     hasBackground = isRoot || appearance !== 'inherit',
+    dir,
     className,
     ...elementProps
   } = props;
@@ -75,6 +89,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
       radius,
       scaling,
       panelBackground,
+      dir: dir ?? parent?.dir,
     }),
     [
       appearance,
@@ -85,6 +100,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
       radius,
       scaling,
       panelBackground,
+      dir,
     ],
   );
 
@@ -93,6 +109,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
     ref,
     props: {
       ...elementProps,
+      dir,
       className: classNames('stomme', appearance !== 'inherit' && appearance, className),
       // The tokens hang off these attributes, so they always win over user props.
       'data-is-root-theme': isRoot ? 'true' : 'false',
@@ -105,5 +122,10 @@ export function Theme(props: ThemeProps): React.ReactElement {
     },
   });
 
-  return <ThemeContext.Provider value={context}>{element}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={context}>
+      {/* Always rendered, so setting `dir` later doesn't remount the subtree. */}
+      <DirectionProvider direction={dir ?? outerDirection}>{element}</DirectionProvider>
+    </ThemeContext.Provider>
+  );
 }

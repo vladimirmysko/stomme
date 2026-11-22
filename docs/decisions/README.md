@@ -33,3 +33,4 @@ what we gave up.
 | [0022](0022-segmented-control.md)             | SegmentedControl on Base UI's ToggleGroup                          |
 | [0023](0023-separator.md)                     | Separator on Base UI's Separator                                   |
 | [0024](0024-switch.md)                        | Switch on Base UI's Switch                                         |
+| [0025](0025-text-direction.md)                | Text direction from `dir`, through one inherited number            |

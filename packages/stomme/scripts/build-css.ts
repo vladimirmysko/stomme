@@ -1,24 +1,13 @@
 import { Glob } from 'bun';
-import { bundleAsync, type Targets } from 'lightningcss';
+import { bundleAsync } from 'lightningcss';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+
+import { targets } from './css-targets';
 
 const root = join(import.meta.dir, '..');
 const srcDir = join(root, 'src/styles');
 const outDir = join(root, 'dist');
-
-/**
- * Oldest browsers the CSS supports: the baseline for `color-mix()`, which the
- * tokens rely on (cascade layers are older). Lightning CSS lowers anything newer,
- * such as nesting.
- */
-const targets: Targets = {
-  chrome: 111 << 16,
-  edge: 111 << 16,
-  firefox: 113 << 16,
-  safari: (16 << 16) | (2 << 8),
-  ios_saf: (16 << 16) | (2 << 8),
-};
 
 /** Public CSS entry points, relative to src/styles. Each maps to the same path in dist. */
 async function entries(): Promise<string[]> {

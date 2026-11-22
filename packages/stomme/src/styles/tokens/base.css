@@ -32,6 +32,24 @@
     --stomme-dark: initial;
   }
 
+  /*
+   * Text direction, for the few rules that differ in right-to-left text:
+   * `--stomme-rtl` is 1 under the nearest `dir="rtl"` and 0 under the nearest
+   * `dir="ltr"`. Unlike the appearance switches it is a number, read as
+   * `var(--stomme-rtl, 0)`, so it defaults to left-to-right where nothing sets
+   * it and works in `calc()`. Custom properties inherit, so the nearest `dir`
+   * wins, which a `[dir="rtl"] .x` selector can't express. `:dir()` would, but
+   * Lightning CSS lowers it to a list of `:lang()`s for browsers without it,
+   * ours and Next.js's included. See docs/decisions/0025-text-direction.md.
+   */
+  :where([dir='ltr' i]) {
+    --stomme-rtl: 0;
+  }
+
+  :where([dir='rtl' i]) {
+    --stomme-rtl: 1;
+  }
+
   :where(.stomme) {
     /* Scaling */
     --scaling: 1;

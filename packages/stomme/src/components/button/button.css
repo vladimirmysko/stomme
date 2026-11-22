@@ -45,18 +45,23 @@
    * that side (`--icon-inset-left` / `-right`, set by each icon), so the
    * padding is measured to the drawing (docs/decisions/0014-optical-icon-alignment.md).
    * The button shrinks by as much. The drawing isn't mirrored in right-to-left
-   * text, so there the start is its right side. Which edge holds an element
+   * text, so there the start is its right side: `--stomme-rtl` (0 or 1, from
+   * the nearest `dir`) picks the side, since `:dir()` doesn't survive bundlers
+   * (docs/decisions/0025-text-direction.md). Which edge holds an element
    * comes from Button, since CSS can't see text nodes; a loading button's
    * content is one level down.
    */
   .st-Button :where(.st-Icon) {
-    --button-icon-inset-start: var(--icon-inset-left, 0);
-    --button-icon-inset-end: var(--icon-inset-right, 0);
-  }
-
-  .st-Button :where(.st-Icon:dir(rtl)) {
-    --button-icon-inset-start: var(--icon-inset-right, 0);
-    --button-icon-inset-end: var(--icon-inset-left, 0);
+    --button-icon-inset-left: var(--icon-inset-left, 0);
+    --button-icon-inset-right: var(--icon-inset-right, 0);
+    --button-icon-inset-start: calc(
+      var(--button-icon-inset-left) +
+        (var(--button-icon-inset-right) - var(--button-icon-inset-left)) * var(--stomme-rtl, 0)
+    );
+    --button-icon-inset-end: calc(
+      var(--button-icon-inset-right) +
+        (var(--button-icon-inset-left) - var(--button-icon-inset-right)) * var(--stomme-rtl, 0)
+    );
   }
 
   .st-Button:where(.st-starts-with-element) > :where(.st-Icon:first-child),

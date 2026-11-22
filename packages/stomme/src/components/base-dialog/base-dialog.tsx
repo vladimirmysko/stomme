@@ -78,9 +78,11 @@ export function BaseDialogContent(
     <BaseUIDialog.Portal container={container} keepMounted={keepMounted}>
       {/* The portal leaves the Theme's element behind; this one brings its
           tokens back. A nested Theme only sets the appearance class when told
-          to, so it gets the resolved appearance of the Theme around it. */}
+          to, so it gets the resolved appearance of the Theme around it, and the
+          direction a Theme set, which the portal's new parent doesn't have. */}
       <Theme
         appearance={theme?.appearance ?? 'inherit'}
+        dir={theme?.dir}
         hasBackground={false}
         className="st-BaseDialogTheme"
       >

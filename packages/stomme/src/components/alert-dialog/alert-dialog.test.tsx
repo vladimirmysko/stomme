@@ -117,6 +117,24 @@ describe('AlertDialog', () => {
     expect(theme?.getAttribute('data-is-root-theme')).toBe('false');
   });
 
+  it("carries a Theme's direction into the portal, and leaves it to the page otherwise", () => {
+    render(
+      <Theme dir="rtl">
+        <Theme>
+          <Example />
+        </Theme>
+      </Theme>,
+    );
+    expect(open().closest('.stomme')?.getAttribute('dir')).toBe('rtl');
+    cleanup();
+    render(
+      <Theme>
+        <Example />
+      </Theme>,
+    );
+    expect(open().closest('.stomme')?.hasAttribute('dir')).toBe(false);
+  });
+
   it('leaves the appearance to the page when the Theme inherits it', () => {
     render(
       <Theme>

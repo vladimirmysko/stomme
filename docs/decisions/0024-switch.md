@@ -52,18 +52,15 @@ look.
   when disabled or read-only, where Radix's disabled `button` doesn't. The
   disabled rules already override the pressed ones; `:active` rules also carry
   `:not([data-readonly])`, so a read-only switch doesn't look pressable.
-- **Left to right only, as in Radix.** Radix positions the thumb with `left`
-  and `translateX` and fills the track from the left, so in RTL text a switch
-  that is on has its thumb at the end and its fill at the start. Mirroring it
-  needs to know the direction in CSS, and `:dir(rtl)` can't be relied on:
-  Lightning CSS lowers it to a list of `:lang(ar)`, `:lang(he)`, … for any
-  target without `:dir()` (Chrome before 120, Safari before 16.4), which our
-  baseline (0002) and Next.js's default targets both include. The lowered rule
-  ignores `dir="rtl"` and matches Arabic text set `dir="ltr"`. The same lowering
-  already affects Button's `:dir(rtl)` icon inset (0014). Mirroring waits for a
-  direction story for the whole library (an attribute or Base UI's
-  DirectionProvider); then the root can take `scale: -1 1`, which flips the
-  gradient, the thumb's start and travel and its side shadow at once.
+- **Mirrored in right-to-left text**, where Radix isn't. Radix positions the
+  thumb with `left` and `translateX` and fills the track from the left, so in
+  RTL text a switch that is on would have its thumb at the end and its fill at
+  the start. The first version shipped that way, because `:dir(rtl)` can't be
+  relied on (Lightning CSS lowers it to a list of `:lang()`s for our targets
+  and Next.js's). With the direction known through `--stomme-rtl` (0025), the
+  root takes `scale: calc(1 - 2 * var(--stomme-rtl, 0)) 1`: one flip turns the
+  gradient, the thumb's start and travel and its side shadow around, and the
+  rules keep Radix's left-to-right geometry.
 - **Invalid is red**, as for Checkbox and `Field.Control` (0009, 0019): in a
   failing `Field`, an unchecked surface or classic track gets a `red-a8`
   border, a soft one a `red-a5` fill, and the focus ring turns `red-8`. Only an
@@ -78,6 +75,7 @@ look.
 - A `span` gets no `:active` from the keyboard, so Space doesn't show the
   pressed look that a mouse press does. Rendering a `button` with
   `nativeButton` brings it back, as for Radix.
-- In right-to-left text the switch reads as on from the left, as in Radix.
+- The root always has a `scale` (`1` when left to right), which makes it a
+  stacking context. A user `scale` on a Switch replaces the mirroring.
 - `utilities.css` grows by one scoped `size` set of three values at six
   breakpoints.

@@ -36,7 +36,9 @@ chevron-right is 6 units from the left edge and 4.25 from the right.
   `margin-inline-start` / `-end` of `icon size × inset / 15`. A negative margin
   on the icon is the same as less padding on that side, and leaves the padding
   itself (and the ghost variant's offset, 0011) alone. In right-to-left text the
-  drawing isn't mirrored, so the start reads the right inset (`:dir(rtl)`).
+  drawing isn't mirrored, so the start reads the right inset. The first version
+  asked `:dir(rtl)`, which bundlers lower to a list of `:lang()`s; it now reads
+  `--stomme-rtl` from the nearest `dir` attribute (0025).
 - **Which end holds an element is decided in React**, by `edgeElements`
   (`helpers/edge-elements.ts`): CSS can't, since `:first-child` skips text
   nodes and in `<Icon /> Save` the icon is both first and last element. It
