@@ -58,6 +58,7 @@ export const navigation: NavGroup[] = [
       { title: 'Segmented Control', href: '/components/segmented-control' },
       { title: 'Separator', href: '/components/separator' },
       { title: 'Spinner', href: '/components/spinner' },
+      { title: 'Switch', href: '/components/switch' },
       { title: 'Table', href: '/components/table' },
     ],
   },

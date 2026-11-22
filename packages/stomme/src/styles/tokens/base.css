@@ -339,6 +339,19 @@
     --segmented-control-indicator-background-color: var(--stomme-light, var(--color-background))
       var(--stomme-dark, var(--gray-a3));
 
+    /* Switch: a disabled switch blends into the background; a checked one
+       darkens (light) or brightens (dark) while pressed. */
+    --switch-disabled-blend-mode: var(--stomme-light, multiply) var(--stomme-dark, screen);
+    --switch-high-contrast-checked-color-overlay: var(--stomme-light, var(--black-a8))
+      var(--stomme-dark, transparent);
+    --switch-high-contrast-checked-active-before-filter: var(
+        --stomme-light,
+        contrast(0.82) saturate(1.2) brightness(1.16)
+      )
+      var(--stomme-dark, brightness(1.08));
+    --switch-surface-checked-active-filter: var(--stomme-light, brightness(0.92) saturate(1.1))
+      var(--stomme-dark, brightness(1.08));
+
     /* Spinner */
     --spinner-animation-duration: 800ms;
     --spinner-opacity: 0.65;

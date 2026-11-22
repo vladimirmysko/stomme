@@ -32,3 +32,4 @@ what we gave up.
 | [0021](0021-scroll-area.md)                   | A public ScrollArea on Base UI's ScrollArea                        |
 | [0022](0022-segmented-control.md)             | SegmentedControl on Base UI's ToggleGroup                          |
 | [0023](0023-separator.md)                     | Separator on Base UI's Separator                                   |
+| [0024](0024-switch.md)                        | Switch on Base UI's Switch                                         |

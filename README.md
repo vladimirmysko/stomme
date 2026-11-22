@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -348,6 +348,23 @@ import { Separator } from 'stomme';
 
 <Separator my="3" size="4" />;
 <Separator orientation="vertical" decorative={false} />;
+```
+
+### Switches
+
+`Switch` is Base UI's Switch with the props and look of
+[Radix Themes' Switch](https://www.radix-ui.com/themes/docs/components/switch):
+`size` (`"1"` to `"3"`, 16px to 24px tall; responsive), `variant` (`surface`,
+`classic`, `soft`), `color`, `highContrast`, `radius` and the margin props.
+State follows Base UI (`checked`, `defaultChecked`, `onCheckedChange`); a hidden
+input beside it submits `value` under `name`.
+
+```tsx
+import { Switch, Text } from 'stomme';
+
+<Text render={<label />} size="2">
+  <Switch defaultChecked /> Sync settings
+</Text>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use
