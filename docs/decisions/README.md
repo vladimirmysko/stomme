@@ -25,3 +25,4 @@ what we gave up.
 | [0014](0014-optical-icon-alignment.md)        | Optical alignment of icons in Button                               |
 | [0015](0015-table.md)                         | Table on Base UI's ScrollArea                                      |
 | [0016](0016-avatar.md)                        | Avatar on Base UI's Avatar                                         |
+| [0017](0017-badge.md)                         | Badge on `useRender`                                               |

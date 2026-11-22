@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
+import { Badge } from './badge/badge';
 import { Blockquote } from './blockquote/blockquote';
 import { Box } from './box/box';
 import { Code } from './code/code';
@@ -45,6 +46,7 @@ describe('components on the server', () => {
     ['Code', Code],
     ['Kbd', Kbd],
     ['Link', Link],
+    ['Badge', Badge],
   ] as const)('%s renders without hooks', (_name, Component) => {
     expect(typeof document).toBe('undefined');
     const element = Component({ mt: '3', children: 'x' });

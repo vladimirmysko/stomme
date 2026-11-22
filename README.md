@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -198,6 +198,23 @@ import { PersonIcon } from 'stomme/icons';
 
 <Avatar src={user.photo} alt={user.name} fallback={user.initials} />;
 <Avatar fallback={<PersonIcon />} variant="solid" />;
+```
+
+### Badges
+
+`Badge` has the props and look of
+[Radix Themes' Badge](https://www.radix-ui.com/themes/docs/components/badge):
+`size` (`"1"` to `"3"`, responsive), `variant` (`soft`, `solid`, `surface`,
+`outline`), `color`, `highContrast` and `radius`. Base UI has no badge, so it is
+built on `useRender` and runs on the server; compose it with `render`.
+
+```tsx
+import { Badge } from 'stomme';
+
+<Badge color="green">Complete</Badge>;
+<Badge render={<a href="/inbox" />} variant="surface">
+  3 unread
+</Badge>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use
