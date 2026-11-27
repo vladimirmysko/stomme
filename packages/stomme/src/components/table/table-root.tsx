@@ -1,9 +1,10 @@
 'use client';
 
-import { useRender } from '@base-ui/react/use-render';
+import { renderElement } from '@ui-sdk/react/primitive';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
+import type { ElementProps } from '../../helpers/element-props';
 import type { Responsive } from '../../props/breakpoints';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
@@ -42,7 +43,7 @@ type TableRootOwnProps = MarginProps & {
 };
 
 export interface TableRootProps
-  extends Omit<useRender.ComponentProps<'div'>, keyof TableRootOwnProps>, TableRootOwnProps {}
+  extends Omit<ElementProps<'div'>, keyof TableRootOwnProps>, TableRootOwnProps {}
 
 /**
  * A `table` in a frame that scrolls sideways when the table is wider than it.
@@ -53,7 +54,6 @@ export interface TableRootProps
 export function TableRoot(props: TableRootProps): React.ReactElement {
   const {
     render,
-    ref,
     children,
     size = tableDefaults.size,
     variant = tableDefaults.variant,
@@ -68,10 +68,9 @@ export function TableRoot(props: TableRootProps): React.ReactElement {
     tableLayoutPropDefs,
     'st-TableRootTable',
   );
-  return useRender({
-    render,
-    ref,
-    props: extractProps(
+  return renderElement(
+    'div',
+    extractProps(
       {
         ...rest,
         size,
@@ -91,5 +90,6 @@ export function TableRoot(props: TableRootProps): React.ReactElement {
       rootPropDefs,
       classNames('st-TableRoot', `st-variant-${variant}`),
     ),
-  });
+    render,
+  );
 }

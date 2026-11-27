@@ -1,7 +1,8 @@
-import { useRender } from '@base-ui/react/use-render';
+import { renderElement } from '@ui-sdk/react/primitive';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
+import type { ElementProps } from '../../helpers/element-props';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
 import type { PropsOf } from '../../props/prop-def';
@@ -15,16 +16,14 @@ type KbdOwnProps = PropsOf<typeof kbdPropDefs> &
     variant?: KbdVariant | undefined;
   };
 
-export interface KbdProps
-  extends Omit<useRender.ComponentProps<'kbd'>, keyof KbdOwnProps>, KbdOwnProps {}
+export interface KbdProps extends Omit<ElementProps<'kbd'>, keyof KbdOwnProps>, KbdOwnProps {}
 
 /** A keyboard key or shortcut. Without `size` it scales with the surrounding text. */
 export function Kbd(props: KbdProps): React.ReactElement {
-  const { render, ref, variant = kbdDefaults.variant, ...rest } = props;
-  return useRender({
-    defaultTagName: 'kbd',
+  const { render, variant = kbdDefaults.variant, ...rest } = props;
+  return renderElement(
+    'kbd',
+    extractProps(rest, propDefs, classNames('st-Kbd', `st-variant-${variant}`)),
     render,
-    ref,
-    props: extractProps(rest, propDefs, classNames('st-Kbd', `st-variant-${variant}`)),
-  });
+  );
 }

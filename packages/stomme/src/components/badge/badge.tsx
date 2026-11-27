@@ -1,8 +1,9 @@
-import { useRender } from '@base-ui/react/use-render';
+import { renderElement } from '@ui-sdk/react/primitive';
 import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
 import { classNames } from '../../helpers/class-names';
+import type { ElementProps } from '../../helpers/element-props';
 import type { Responsive } from '../../props/breakpoints';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
@@ -25,13 +26,12 @@ type BadgeOwnProps = MarginProps & {
 };
 
 export interface BadgeProps
-  extends Omit<useRender.ComponentProps<'span'>, keyof BadgeOwnProps>, BadgeOwnProps {}
+  extends Omit<ElementProps<'span'>, keyof BadgeOwnProps>, BadgeOwnProps {}
 
 /** A short label for a status, a category or a count. */
 export function Badge(props: BadgeProps): React.ReactElement {
   const {
     render,
-    ref,
     size = badgeDefaults.size,
     variant = badgeDefaults.variant,
     color,
@@ -39,14 +39,13 @@ export function Badge(props: BadgeProps): React.ReactElement {
     radius,
     ...rest
   } = props;
-  return useRender({
-    defaultTagName: 'span',
-    render,
-    ref,
-    props: extractProps(
+  return renderElement(
+    'span',
+    extractProps(
       { ...rest, size, 'data-accent-color': color, 'data-radius': radius },
       propDefs,
       classNames('st-Badge', `st-variant-${variant}`, highContrast && 'st-high-contrast'),
     ),
-  });
+    render,
+  );
 }

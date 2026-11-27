@@ -1,7 +1,8 @@
-import { useRender } from '@base-ui/react/use-render';
+import { renderElement } from '@ui-sdk/react/primitive';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
+import type { ElementProps } from '../../helpers/element-props';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
 import type { PropsOf } from '../../props/prop-def';
@@ -27,25 +28,14 @@ type CodeOwnProps = PropsOf<typeof codePropDefs> &
     variant?: CodeVariant | undefined;
   };
 
-export interface CodeProps
-  extends Omit<useRender.ComponentProps<'code'>, keyof CodeOwnProps>, CodeOwnProps {}
+export interface CodeProps extends Omit<ElementProps<'code'>, keyof CodeOwnProps>, CodeOwnProps {}
 
 /** Inline code, tinted with the accent colour. */
 export function Code(props: CodeProps): React.ReactElement {
-  const {
-    render,
-    ref,
-    color,
-    highContrast,
-    truncate,
-    variant = codeDefaults.variant,
-    ...rest
-  } = props;
-  return useRender({
-    defaultTagName: 'code',
-    render,
-    ref,
-    props: extractProps(
+  const { render, color, highContrast, truncate, variant = codeDefaults.variant, ...rest } = props;
+  return renderElement(
+    'code',
+    extractProps(
       // An empty attribute keeps the Theme's accent; ghost code without a
       // colour has none and takes the colour of the text around it.
       { ...rest, 'data-accent-color': variant === 'ghost' ? color : (color ?? '') },
@@ -57,5 +47,6 @@ export function Code(props: CodeProps): React.ReactElement {
         truncate && 'st-truncate',
       ),
     ),
-  });
+    render,
+  );
 }

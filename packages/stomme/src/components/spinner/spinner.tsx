@@ -1,6 +1,7 @@
-import { useRender } from '@base-ui/react/use-render';
+import { renderElement } from '@ui-sdk/react/primitive';
 import type * as React from 'react';
 
+import type { ElementProps } from '../../helpers/element-props';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
 import type { PropsOf } from '../../props/prop-def';
@@ -18,7 +19,7 @@ type SpinnerOwnProps = PropsOf<typeof spinnerPropDefs> &
   };
 
 export interface SpinnerProps
-  extends Omit<useRender.ComponentProps<'span'>, keyof SpinnerOwnProps>, SpinnerOwnProps {}
+  extends Omit<ElementProps<'span'>, keyof SpinnerOwnProps>, SpinnerOwnProps {}
 
 const leaves = Array.from({ length: 8 }, (_, i) => <span key={i} className="st-SpinnerLeaf" />);
 
@@ -43,13 +44,12 @@ export function Spinner(props: SpinnerProps): React.ReactElement {
 }
 
 function SpinnerLeaves(props: Omit<SpinnerProps, 'loading' | 'children'>): React.ReactElement {
-  const { render, ref, size = spinnerDefaults.size, ...rest } = props;
-  // No 'use client': on the server `useRender` runs no hooks. See
+  const { render, size = spinnerDefaults.size, ...rest } = props;
+  // No 'use client': `renderElement` runs no hooks. See
   // docs/decisions/0006-layout-components.md.
-  return useRender({
-    defaultTagName: 'span',
+  return renderElement(
+    'span',
+    { ...extractProps({ ...rest, size }, propDefs, 'st-Spinner'), children: leaves },
     render,
-    ref,
-    props: { ...extractProps({ ...rest, size }, propDefs, 'st-Spinner'), children: leaves },
-  });
+  );
 }
