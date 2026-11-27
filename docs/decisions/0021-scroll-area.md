@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-22)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** on ui-sdk's ScrollArea, which handles `type` and `scrollHideDelay` itself.
+
 ## Context
 
 0015 built an internal ScrollArea for Table: Base UI's Root, Viewport,

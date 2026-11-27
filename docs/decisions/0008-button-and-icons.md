@@ -3,6 +3,8 @@
 **Status:** Accepted (2026-11-19). The ghost-margin bullet is superseded by
 [0011](0011-margin-overrides.md).
 
+**Superseded in part by [0026](0026-ui-sdk.md):** Button is on ui-sdk's Button, and `nativeButton` is gone.
+
 ## Context
 
 Button is the first component with behaviour, so the first built on a Base UI

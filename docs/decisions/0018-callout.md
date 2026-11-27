@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-22)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** Callout renders through `renderElement` instead of `useRender`.
+
 ## Context
 
 Radix Themes 3.3's Callout has three parts. `Callout.Root` is a `div` with

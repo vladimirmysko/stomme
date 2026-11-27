@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-19)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** component states are styled from ui-sdk's data attributes, and the `ui-sdk` layer comes first in the layer order.
+
 ## Context
 
 Customisation has to work like Radix Themes: tokens as CSS variables, settings

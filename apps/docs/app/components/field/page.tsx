@@ -3,6 +3,7 @@ import { Code, Field, fieldSizes, fieldVariants, Flex, Grid, IconButton, Kbd } f
 import { BookmarkIcon, Cross2Icon, DotsHorizontalIcon, MagnifyingGlassIcon } from 'stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
+import { FieldValidationDemo } from '../../_components/field-validation-demo';
 
 export const metadata: Metadata = { title: 'Field' };
 
@@ -19,7 +20,7 @@ export default function FieldPage() {
   return (
     <DocsPage
       title="Field"
-      description="A text input with its label, description and errors. Base UI's Field, with Radix Themes' TextField as the control."
+      description="A text input with its label, description and errors. ui-sdk's Field, with Radix Themes' TextField as the control."
       toc={toc}
     >
       <Demo>
@@ -187,11 +188,13 @@ import { Field } from 'stomme';
       <Section {...toc[4]}>
         <P>
           <Code>Field.Root</Code> ties the label, description and errors to the control. Each{' '}
-          <Code>Field.Error</Code> shows for the validity state it <Code>match</Code>es. These
-          validate on blur: type an invalid address, or type and clear the name.
+          <Code>Field.Error</Code> shows for the validity state it <Code>match</Code>es. Validation
+          is the browser&rsquo;s own (<Code>required</Code>, <Code>type</Code>, <Code>pattern</Code>
+          , …): errors show once a submit finds the field invalid, and update as the value changes.
+          Press Save with the fields empty, or with an invalid address.
         </P>
         <CodeBlock>{`
-<Field.Root validationMode="onBlur">
+<Field.Root>
   <Field.Label>Email</Field.Label>
   <Field.Control type="email" required />
   <Field.Error match="valueMissing">Please enter an email address</Field.Error>
@@ -199,22 +202,7 @@ import { Field } from 'stomme';
 </Field.Root>
 `}</CodeBlock>
         <Demo layout="stretch">
-          <Grid columns={{ initial: '1', sm: '2' }} gap="5">
-            <Field.Root validationMode="onBlur">
-              <Field.Label>Name</Field.Label>
-              <Field.Control required placeholder="Ada Lovelace" />
-              <Field.Description>Visible on your profile</Field.Description>
-              <Field.Error match="valueMissing">Please enter your name</Field.Error>
-            </Field.Root>
-            <Field.Root validationMode="onBlur">
-              <Field.Label>Email</Field.Label>
-              <Field.Control type="email" required placeholder="ada@example.com" />
-              <Field.Error match="valueMissing">Please enter an email address</Field.Error>
-              <Field.Error match="typeMismatch">
-                That doesn&apos;t look like an email address
-              </Field.Error>
-            </Field.Root>
-          </Grid>
+          <FieldValidationDemo />
         </Demo>
         <P>
           <Code>invalid</Code> on <Code>Field.Root</Code> marks the field invalid from outside, for

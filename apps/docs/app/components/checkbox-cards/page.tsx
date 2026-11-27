@@ -66,7 +66,7 @@ import { CheckboxCards } from 'stomme';
 </CheckboxCards.Root>
 `}</CodeBlock>
       <P>
-        Built on Base UI&rsquo;s CheckboxGroup, laid out as a Grid. The root&rsquo;s{' '}
+        Built on ui-sdk&rsquo;s CheckboxGroup, laid out as a Grid. The root&rsquo;s{' '}
         <Code>value</Code> (or <Code>defaultValue</Code>) lists the <Code>value</Code>s of the
         ticked cards; with a <Code>name</Code>, each ticked card submits its value under it. Each
         card is a <Code>label</Code> with its children and a checkbox at the end, so a press

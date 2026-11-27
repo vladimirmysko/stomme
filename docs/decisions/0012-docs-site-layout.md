@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-20)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** the docs describe components built on ui-sdk.
+
 ## Context
 
 Until now `apps/docs` was one long page exercising every component, which was

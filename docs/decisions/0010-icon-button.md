@@ -3,6 +3,8 @@
 **Status:** Accepted (2026-11-19). The ghost-margin bullet and consequence are
 superseded by [0011](0011-margin-overrides.md).
 
+**Superseded in part by [0026](0026-ui-sdk.md):** IconButton's BaseButton is on ui-sdk's Button.
+
 ## Context
 
 Radix Themes 3.3's IconButton is its BaseButton with one more class: the same

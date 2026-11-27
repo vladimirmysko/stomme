@@ -36,8 +36,8 @@ import { Badge } from 'stomme';
 <Badge color="green">Complete</Badge>
 `}</CodeBlock>
       <P>
-        A <Code>span</Code>. Base UI has no badge, so Badge is built on its <Code>useRender</Code>,
-        like the typography components, and runs on the server.
+        A <Code>span</Code>, rendered through ui-sdk&rsquo;s <Code>renderElement</Code>, like the
+        typography components, and runs on the server.
       </P>
 
       <Section {...toc[0]}>

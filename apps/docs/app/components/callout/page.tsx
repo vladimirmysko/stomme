@@ -45,8 +45,8 @@ import { InfoCircledIcon } from 'stomme/icons';
       <P>
         <Code>Callout.Root</Code> is a <Code>div</Code>, <Code>Callout.Icon</Code> a{' '}
         <Code>div</Code> centred on the first line of text and <Code>Callout.Text</Code> a Text
-        rendered as a <Code>p</Code>. Base UI has no callout, so every part is built on its{' '}
-        <Code>useRender</Code>, like the typography components, and runs on the server.
+        rendered as a <Code>p</Code>. Every part is a plain element rendered through ui-sdk&rsquo;s{' '}
+        <Code>renderElement</Code>, like the typography components, and runs on the server.
       </P>
 
       <Section {...toc[0]}>

@@ -50,13 +50,14 @@ import { SegmentedControl } from 'stomme';
 </SegmentedControl.Root>
 `}</CodeBlock>
       <P>
-        Built on Base UI&rsquo;s ToggleGroup. The root&rsquo;s <Code>value</Code> (or{' '}
-        <Code>defaultValue</Code>) is the selected item&rsquo;s <Code>value</Code>; pressing the
+        Built on ui-sdk&rsquo;s SegmentedControl, a radio group. The root&rsquo;s <Code>value</Code>{' '}
+        (or <Code>defaultValue</Code>) is the selected item&rsquo;s <Code>value</Code>; pressing the
         selected item again keeps it selected, so <Code>onValueChange</Code> is only called with a
-        new value. The root is one tab stop, which lands on the selected item, with arrow keys
-        between the items; Space or Enter selects. Each item is a <Code>button</Code> with{' '}
-        <Code>role=&quot;radio&quot;</Code>. Give the root an <Code>aria-label</Code> or{' '}
-        <Code>aria-labelledby</Code>. A control holds up to ten items, equally wide.
+        new value. The root is one tab stop, which lands on the selected item, with arrow keys that
+        select as they move between the items. With a <Code>name</Code>, a form submits the value.
+        Each item is a <Code>button</Code> with <Code>role=&quot;radio&quot;</Code>. Give the root
+        an <Code>aria-label</Code> or <Code>aria-labelledby</Code>. A control holds up to ten items,
+        equally wide.
       </P>
 
       <Section {...toc[0]}>

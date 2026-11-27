@@ -1,6 +1,6 @@
 # Stomme
 
-A themeable design system for React, built on [Base UI](https://base-ui.com) and
+A themeable design system for React, built on [ui-sdk](https://ui-sdk.dev) and
 [Radix Colors](https://www.radix-ui.com/colors), in the spirit of
 [Radix Themes](https://www.radix-ui.com/themes).
 
@@ -60,7 +60,7 @@ CSS value; margins and offsets also take negative steps and `auto`. Instead of
 
 ### Buttons and icons
 
-`Button` is Base UI's Button with the props and look of
+`Button` is ui-sdk's Button with the props and look of
 [Radix Themes' Button](https://www.radix-ui.com/themes/docs/components/button):
 `size` (`"1"` to `"4"`, responsive), `variant` (`classic`, `solid`, `soft`,
 `surface`, `outline`, `ghost`), `color`, `highContrast`, `radius` and `loading`.
@@ -103,7 +103,7 @@ import { Cross2Icon } from 'stomme/icons';
 
 ### Fields
 
-`Field` is Base UI's Field (labels, descriptions, validation) with
+`Field` is ui-sdk's Field (labels, descriptions, native validation) with
 [Radix Themes' TextField](https://www.radix-ui.com/themes/docs/components/text-field)
 as its control: `Field.Control` takes `size` (`"1"` to `"3"`, responsive),
 `variant` (`classic`, `surface`, `soft`), `color` and `radius`, and
@@ -115,7 +115,7 @@ on its own, like Radix's `TextField.Root`. `Field.Root` stacks its parts with a
 import { Field } from 'stomme';
 import { MagnifyingGlassIcon } from 'stomme/icons';
 
-<Field.Root validationMode="onBlur">
+<Field.Root>
   <Field.Label>Email</Field.Label>
   <Field.Control type="email" required placeholder="ada@example.com">
     <Field.Slot>
@@ -129,7 +129,7 @@ import { MagnifyingGlassIcon } from 'stomme/icons';
 
 ### Alert dialogs
 
-`AlertDialog` is Base UI's AlertDialog with the parts and look of
+`AlertDialog` is ui-sdk's AlertDialog with the parts and look of
 [Radix Themes' AlertDialog](https://www.radix-ui.com/themes/docs/components/alert-dialog).
 `AlertDialog.Content` takes `size` (`"1"` to `"4"`, responsive), `align`
 (`start`, `center`) and the width and height props (`maxWidth` is 600px unless
@@ -161,7 +161,7 @@ import { AlertDialog, Button, Flex } from 'stomme';
 `surface`), `layout` (`auto`, `fixed`) and `trim` (`start`, `end`, `both`,
 responsive), which drops the padding outside the edge columns; rows take
 `align`, cells `justify`, the width props and the padding props. A table wider than its container scrolls
-sideways in Base UI's ScrollArea. Only `Table.Root` is a client component.
+sideways in ui-sdk's ScrollArea. Only `Table.Root` is a client component.
 
 ```tsx
 import { Table } from 'stomme';
@@ -184,13 +184,13 @@ import { Table } from 'stomme';
 
 ### Avatars
 
-`Avatar` is Base UI's Avatar with the props and look of
+`Avatar` is ui-sdk's Avatar with the props and look of
 [Radix Themes' Avatar](https://www.radix-ui.com/themes/docs/components/avatar):
 `size` (`"1"` to `"9"`, responsive), `variant` (`soft`, `solid`), `color`,
 `highContrast`, `radius` and a required `fallback`, shown when there is no image
 or it fails to load. Image attributes go to the `img`; `ref`, `render` and the
-rest go to the root. `loading="lazy"` loads the image in place, hidden until it
-has loaded.
+rest go to the root. The image stays hidden until it has loaded; `loading="lazy"`
+waits until it nears the viewport.
 
 ```tsx
 import { Avatar } from 'stomme';
@@ -205,8 +205,8 @@ import { PersonIcon } from 'stomme/icons';
 `Badge` has the props and look of
 [Radix Themes' Badge](https://www.radix-ui.com/themes/docs/components/badge):
 `size` (`"1"` to `"3"`, responsive), `variant` (`soft`, `solid`, `surface`,
-`outline`), `color`, `highContrast` and `radius`. Base UI has no badge, so it is
-built on `useRender` and runs on the server; compose it with `render`.
+`outline`), `color`, `highContrast` and `radius`. It renders through ui-sdk's
+`renderElement` and runs on the server; compose it with `render`.
 
 ```tsx
 import { Badge } from 'stomme';
@@ -223,8 +223,8 @@ import { Badge } from 'stomme';
 [Radix Themes' Callout](https://www.radix-ui.com/themes/docs/components/callout):
 `Callout.Root` takes `size` (`"1"` to `"3"`, responsive), `variant` (`soft`,
 `surface`, `outline`), `color` and `highContrast`; `Callout.Text` takes every
-Text prop and is sized by the root unless given its own `size`. Base UI has no
-callout, so every part is built on `useRender` and runs on the server.
+Text prop and is sized by the root unless given its own `size`. Every part
+renders through ui-sdk's `renderElement` and runs on the server.
 
 ```tsx
 import { Callout } from 'stomme';
@@ -244,10 +244,10 @@ import { InfoCircledIcon } from 'stomme/icons';
 Radix Themes' [Checkbox](https://www.radix-ui.com/themes/docs/components/checkbox),
 [Checkbox Group](https://www.radix-ui.com/themes/docs/components/checkbox-group) and
 [Checkbox Cards](https://www.radix-ui.com/themes/docs/components/checkbox-cards), on
-Base UI's Checkbox and CheckboxGroup: `size` (`"1"` to `"3"`, responsive),
+ui-sdk's Checkbox and CheckboxGroup: `size` (`"1"` to `"3"`, responsive),
 `variant`, `color` and `highContrast`, set on the group roots for every item.
-State follows Base UI: `checked` and `indeterminate` are separate props, and a
-group's `value` lists the `value`s of its ticked items.
+State follows ui-sdk: `checked` is `true`, `false` or `"indeterminate"`, as in
+Radix, and a group's `value` lists the `value`s of its ticked items.
 
 ```tsx
 import { Checkbox, CheckboxCards, CheckboxGroup, Text } from 'stomme';
@@ -273,7 +273,7 @@ import { Checkbox, CheckboxCards, CheckboxGroup, Text } from 'stomme';
 Themes' [Radio](https://www.radix-ui.com/themes/docs/components/radio),
 [Radio Group](https://www.radix-ui.com/themes/docs/components/radio-group) and
 [Radio Cards](https://www.radix-ui.com/themes/docs/components/radio-cards), on
-Base UI's Radio and RadioGroup: `size` (`"1"` to `"3"`, responsive), `variant`,
+ui-sdk's Radio and RadioGroup: `size` (`"1"` to `"3"`, responsive), `variant`,
 `color` and `highContrast`. A group's `value` is the checked radio's `value`,
 and a `Radio` must be inside a `RadioGroup.Root`, which holds it.
 
@@ -299,7 +299,7 @@ import { Radio, RadioCards, RadioGroup, Text } from 'stomme';
 
 ### Scroll areas
 
-`ScrollArea` is Base UI's ScrollArea with the props and look of
+`ScrollArea` is ui-sdk's ScrollArea with the props and look of
 [Radix Themes' Scroll Area](https://www.radix-ui.com/themes/docs/components/scroll-area):
 `size` (`"1"` to `"3"`, responsive), `radius`, `scrollbars` (`vertical`,
 `horizontal`, `both`), `type` (`hover`, `scroll`, `auto`, `always`) and
@@ -319,10 +319,11 @@ import { ScrollArea } from 'stomme';
 
 `SegmentedControl` has the parts, props and look of
 [Radix Themes' Segmented Control](https://www.radix-ui.com/themes/docs/components/segmented-control),
-on Base UI's ToggleGroup: `size` (`"1"` to `"3"`, responsive), `variant`
-(`surface`, `classic`), `radius`, `disabled` and the margin props. One item is
-always selected once one has been; pressing it again keeps it. The items are
-radios to assistive technology, and the selected one is the tab stop.
+on ui-sdk's SegmentedControl: `size` (`"1"` to `"3"`, responsive), `variant`
+(`surface`, `classic`), `radius`, `disabled`, `name` and the margin props. One
+item is always selected once one has been; pressing it again keeps it. It is a
+radio group: the selected item is the tab stop, and arrow keys select as they
+move.
 
 ```tsx
 import { SegmentedControl } from 'stomme';
@@ -336,7 +337,7 @@ import { SegmentedControl } from 'stomme';
 
 ### Separators
 
-`Separator` is Base UI's Separator with the props and look of
+`Separator` is ui-sdk's Separator with the props and look of
 [Radix Themes' Separator](https://www.radix-ui.com/themes/docs/components/separator):
 `orientation` (`horizontal`, `vertical`; responsive), `size` (`"1"` to `"3"`
 are 16px to 64px long, `"4"` fills the container; responsive), `color` (`gray`
@@ -352,11 +353,11 @@ import { Separator } from 'stomme';
 
 ### Switches
 
-`Switch` is Base UI's Switch with the props and look of
+`Switch` is ui-sdk's Switch with the props and look of
 [Radix Themes' Switch](https://www.radix-ui.com/themes/docs/components/switch):
 `size` (`"1"` to `"3"`, 16px to 24px tall; responsive), `variant` (`surface`,
 `classic`, `soft`), `color`, `highContrast`, `radius` and the margin props.
-State follows Base UI (`checked`, `defaultChecked`, `onCheckedChange`); a hidden
+State follows ui-sdk (`checked`, `defaultChecked`, `onCheckedChange`); a hidden
 input beside it submits `value` under `name`.
 
 ```tsx

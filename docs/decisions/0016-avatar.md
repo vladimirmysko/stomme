@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-21)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** Avatar is on ui-sdk's Avatar, which renders the `img` from the server on.
+
 ## Context
 
 Radix Themes 3.3's Avatar is one component: `size` (1 to 9, responsive, `3` by

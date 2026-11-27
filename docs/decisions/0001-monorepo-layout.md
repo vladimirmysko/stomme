@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-19)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** Stomme is built on ui-sdk, not Base UI.
+
 ## Context
 
 Stomme is a design system on top of Base UI, in the spirit of Radix Themes. It

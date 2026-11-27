@@ -35,10 +35,9 @@ import { Checkbox } from 'stomme';
 <Checkbox defaultChecked />
 `}</CodeBlock>
       <P>
-        Built on Base UI&rsquo;s Checkbox. <Code>ref</Code>, <Code>render</Code> and every other
-        prop go to the root, a <Code>span</Code> with <Code>role=&quot;checkbox&quot;</Code>; Base
-        UI renders a hidden <Code>input</Code> beside it, which takes the <Code>id</Code> and is
-        submitted with forms.
+        Built on ui-sdk&rsquo;s Checkbox. <Code>ref</Code>, <Code>render</Code> and every other prop
+        go to the root, a <Code>button</Code> with <Code>role=&quot;checkbox&quot;</Code>; ui-sdk
+        renders a hidden <Code>input</Code> beside it, which is submitted with forms.
       </P>
 
       <Section {...toc[0]}>
@@ -136,13 +135,18 @@ import { Checkbox } from 'stomme';
 
       <Section {...toc[5]}>
         <P>
-          <Code>indeterminate</Code> shows a dash: neither ticked nor unticked, for a checkbox that
-          stands for several others when only some are ticked. A <Code>CheckboxGroup.Item</Code>{' '}
-          with <Code>parent</Code> sets it for you.
+          <Code>checked=&quot;indeterminate&quot;</Code> shows a dash: neither ticked nor unticked,
+          for a checkbox that stands for several others when only some are ticked. A{' '}
+          <Code>CheckboxGroup.Item</Code> with <Code>parent</Code> sets it for you.
         </P>
         <Demo>
           {checkboxVariants.map((variant) => (
-            <Checkbox key={variant} variant={variant} indeterminate aria-label={variant} />
+            <Checkbox
+              key={variant}
+              variant={variant}
+              checked="indeterminate"
+              aria-label={variant}
+            />
           ))}
         </Demo>
       </Section>

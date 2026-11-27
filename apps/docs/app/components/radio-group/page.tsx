@@ -38,7 +38,7 @@ import { RadioGroup } from 'stomme';
 </RadioGroup.Root>
 `}</CodeBlock>
       <P>
-        Built on Base UI&rsquo;s RadioGroup. The root is a <Code>div</Code> with{' '}
+        Built on ui-sdk&rsquo;s RadioGroup. The root is a <Code>div</Code> with{' '}
         <Code>role=&quot;radiogroup&quot;</Code>, a column of items, and one tab stop: arrow keys
         move between the radios and check them. Name it with <Code>aria-labelledby</Code>,{' '}
         <Code>aria-label</Code> or a <Code>Field.Label</Code>. Its <Code>value</Code> (or{' '}

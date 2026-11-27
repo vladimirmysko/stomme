@@ -1,7 +1,7 @@
 {
   "name": "stomme",
   "version": "0.0.0",
-  "description": "A themeable design system built on Base UI and Radix Colors.",
+  "description": "A themeable design system built on ui-sdk and Radix Colors.",
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -66,10 +66,10 @@ import { RadioCards } from 'stomme';
 </RadioCards.Root>
 `}</CodeBlock>
       <P>
-        Built on Base UI&rsquo;s RadioGroup, laid out as a Grid. The root&rsquo;s <Code>value</Code>{' '}
+        Built on ui-sdk&rsquo;s RadioGroup, laid out as a Grid. The root&rsquo;s <Code>value</Code>{' '}
         (or <Code>defaultValue</Code>) is the checked card&rsquo;s <Code>value</Code>; with a{' '}
         <Code>name</Code>, a form submits it. The root is one tab stop, with arrow keys between the
-        cards. Each card is the radio itself, a <Code>span</Code> with{' '}
+        cards. Each card is the radio itself, a <Code>button</Code> with{' '}
         <Code>role=&quot;radio&quot;</Code> holding its children and outlined while checked; every
         prop goes to it.
       </P>

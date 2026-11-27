@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-22)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** ui-sdk reads the direction from `dir`, so Theme no longer renders a `DirectionProvider`, and dialogs carry nothing into a portal.
+
 ## Context
 
 A few rules differ in right-to-left text: Button reads the other side of an

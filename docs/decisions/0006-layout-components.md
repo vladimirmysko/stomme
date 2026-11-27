@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-19)
 
+**Superseded in part by [0026](0026-ui-sdk.md):** the layout components render through ui-sdk's `renderElement`, which uses no hooks at all.
+
 ## Context
 
 Box, Flex, Grid and Container follow Radix Themes' API: layout props (`p`,

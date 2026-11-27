@@ -2,6 +2,8 @@
 
 **Status:** Accepted (2026-11-20).
 
+**Superseded in part by [0026](0026-ui-sdk.md):** Button is on ui-sdk's Button.
+
 ## Context
 
 Radix Icons are drawn on a 15 by 15 grid, and the drawing rarely fills it: of

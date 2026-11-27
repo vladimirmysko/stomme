@@ -39,7 +39,7 @@ import { CheckboxGroup } from 'stomme';
 </CheckboxGroup.Root>
 `}</CodeBlock>
       <P>
-        Built on Base UI&rsquo;s CheckboxGroup. The root is a <Code>div</Code> with{' '}
+        Built on ui-sdk&rsquo;s CheckboxGroup. The root is a <Code>div</Code> with{' '}
         <Code>role=&quot;group&quot;</Code>, a column of items; name it with{' '}
         <Code>aria-labelledby</Code>, <Code>aria-label</Code> or a <Code>Field.Label</Code>. Its{' '}
         <Code>value</Code> (or <Code>defaultValue</Code>) lists the <Code>value</Code>s of the
