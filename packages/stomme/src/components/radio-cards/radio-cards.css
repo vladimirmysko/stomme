@@ -1,6 +1,6 @@
 /*
  * Ported from Radix Themes' RadioCards. The card is a BaseCard (base-card.css)
- * and the radio itself: Base UI's `data-checked` and `data-disabled` stand in
+ * and the radio itself: ui-sdk's `data-checked` and `data-disabled` stand in
  * for Radix's `data-state` and `:disabled`. Sizes come from the root's size
  * utilities (radio-cards.props.ts).
  */
@@ -27,8 +27,8 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* A card rendered as a `button` (Base UI's `nativeButton`) starts from no
-     browser styles; BaseCard and the rules here set the rest. */
+  /* ui-sdk renders a `button`, which starts from no browser styles; BaseCard
+     and the rules here set the rest. */
   :where(.st-RadioCardsItem):where(button) {
     all: unset;
   }
@@ -108,10 +108,11 @@
   }
 
   /* Invalid, in a Field: a red border, as Field.Control and the checkboxes
-     have (docs/decisions/0009-field.md). Radix Themes has no invalid state. */
+     have (docs/decisions/0009-field.md). Radix Themes has no invalid state.
+     ui-sdk marks a group invalid but not its items, hence the ancestor. */
 
   .st-RadioCardsItem:where(
-      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
+      :is([data-invalid], [data-invalid] *)[data-unchecked]:not([data-disabled], [data-readonly])
     )::after {
     box-shadow: 0 0 0 1px var(--red-a8);
   }

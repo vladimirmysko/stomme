@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckboxGroup as BaseUICheckboxGroup } from '@base-ui/react/checkbox-group';
+import { CheckboxGroup as UICheckboxGroup } from '@ui-sdk/react/checkbox';
 import * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -18,7 +18,7 @@ import {
 import { Text } from '../text/text';
 
 /*
- * Base UI's CheckboxGroup with the parts, props and look of Radix Themes'.
+ * ui-sdk's CheckboxGroup with the parts, props and look of Radix Themes'.
  * The root's look reaches the items through context, as in Radix; the group is
  * a client component anyway. See docs/decisions/0019-checkbox.md.
  */
@@ -59,12 +59,12 @@ type CheckboxGroupRootOwnProps = MarginProps & {
 
 export interface CheckboxGroupRootProps
   extends
-    Omit<BaseUICheckboxGroup.Props, keyof CheckboxGroupRootOwnProps>,
+    Omit<React.ComponentProps<typeof UICheckboxGroup>, keyof CheckboxGroupRootOwnProps>,
     CheckboxGroupRootOwnProps {}
 
 /**
  * A set of checkboxes that share one value, the `value`s of the ticked ones:
- * a column of `CheckboxGroup.Item`s. Base UI's CheckboxGroup, a `div` with
+ * a column of `CheckboxGroup.Item`s. ui-sdk's CheckboxGroup, a `div` with
  * `role="group"`; label it with `aria-labelledby` or a `Field.Label`.
  */
 export function CheckboxGroupRoot(props: CheckboxGroupRootProps): React.ReactElement {
@@ -89,7 +89,7 @@ export function CheckboxGroupRoot(props: CheckboxGroupRootProps): React.ReactEle
   );
   return (
     <CheckboxGroupContext.Provider value={context}>
-      <BaseUICheckboxGroup
+      <UICheckboxGroup
         {...own}
         className={mergeClassName(own.className, className)}
         style={mergeStyle(own.style, style)}

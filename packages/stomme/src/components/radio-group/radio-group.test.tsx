@@ -7,7 +7,7 @@ import { RadioGroup } from '.';
 
 afterEach(cleanup);
 
-function Apples(props: RadioGroup.RootProps<string>) {
+function Apples(props: RadioGroup.RootProps) {
   return (
     <RadioGroup.Root aria-label="Apple" {...props}>
       <RadioGroup.Item value="fuji">Fuji</RadioGroup.Item>
@@ -91,8 +91,8 @@ describe('RadioGroup', () => {
     );
     const fuji = screen.getByRole('radio', { name: 'Fuji' });
     expect(ref.current).toBe(fuji);
-    // As in Base UI, the `id` is the hidden input's, so `<label htmlFor>` checks it.
-    expect(fuji.parentElement?.querySelector('input')?.id).toBe('fuji');
+    // The `id` is the radio's own, so `<label htmlFor>` checks it.
+    expect(fuji.id).toBe('fuji');
     expect(fuji.closest('label')?.className).toBe(
       'st-Text st-r-size-2 st-r-mt-2 st-RadioGroupItem mine',
     );

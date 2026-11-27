@@ -1,6 +1,6 @@
 'use client';
 
-import { Switch as BaseUISwitch } from '@base-ui/react/switch';
+import { Switch as UISwitch, SwitchThumb } from '@ui-sdk/react/switch';
 import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -20,7 +20,7 @@ import {
 const propDefs = { ...switchPropDefs, ...marginPropDefs };
 
 export type SwitchOwnProps = MarginProps & {
-  /** As in Base UI: an `HTMLElement`, since `render` may swap the `span` for another element. */
+  /** An `HTMLElement`, since `render` may swap the `button` for another element. */
   ref?: React.Ref<HTMLElement> | undefined;
   /** `1` to `3`, responsive: 16px, 20px or 24px tall. `2` by default. */
   size?: Responsive<SwitchSize> | undefined;
@@ -35,15 +35,17 @@ export type SwitchOwnProps = MarginProps & {
 };
 
 export interface SwitchProps
-  extends Omit<BaseUISwitch.Root.Props, keyof SwitchOwnProps | 'children'>, SwitchOwnProps {}
+  extends
+    Omit<React.ComponentProps<typeof UISwitch>, keyof SwitchOwnProps | 'children'>,
+    SwitchOwnProps {}
 
 /**
- * A switch: Base UI's Switch with the props and look of Radix Themes'. The
+ * A switch: ui-sdk's Switch with the props and look of Radix Themes'. The
  * track is the root's `::before`, the thumb slides along it. `ref`, `render`
- * and every other prop go to the root, a `span` with `role="switch"`; Base UI
- * renders a hidden `input` beside it for forms, which takes the `id`. Label it
- * by wrapping it in a `label` (a Text rendered as one lines it up with the
- * text), with `aria-label`, or with a `Field.Label`.
+ * and every other prop go to the root, a `button` with `role="switch"`; ui-sdk
+ * renders a hidden `input` beside it for forms. Label it by wrapping it in a
+ * `label` (a Text rendered as one lines it up with the text), with
+ * `aria-label`, or with a `Field.Label`.
  */
 export function Switch(props: SwitchProps): React.ReactElement {
   const {
@@ -68,13 +70,16 @@ export function Switch(props: SwitchProps): React.ReactElement {
     propDefs,
     classNames('st-SwitchRoot', `st-variant-${variant}`, highContrast && 'st-high-contrast'),
   );
+  const { ref, ...switchProps } = own;
   return (
-    <BaseUISwitch.Root
-      {...own}
+    <UISwitch
+      {...switchProps}
+      // ui-sdk types it for a `button`; through `render` it may be another element.
+      ref={ref as React.Ref<HTMLButtonElement> | undefined}
       className={mergeClassName(own.className, className)}
       style={mergeStyle(own.style, style)}
     >
-      <BaseUISwitch.Thumb className="st-SwitchThumb" />
-    </BaseUISwitch.Root>
+      <SwitchThumb className="st-SwitchThumb" />
+    </UISwitch>
   );
 }

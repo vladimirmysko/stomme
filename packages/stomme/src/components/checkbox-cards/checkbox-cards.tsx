@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckboxGroup as BaseUICheckboxGroup } from '@base-ui/react/checkbox-group';
+import { CheckboxGroup as UICheckboxGroup } from '@ui-sdk/react/checkbox';
 import * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -21,7 +21,7 @@ import {
 } from './checkbox-cards.props';
 
 /*
- * Base UI's CheckboxGroup laid out as a Grid of cards, with the parts, props
+ * ui-sdk's CheckboxGroup laid out as a Grid of cards, with the parts, props
  * and look of Radix Themes' CheckboxCards. See docs/decisions/0019-checkbox.md.
  */
 
@@ -61,11 +61,11 @@ type CheckboxCardsRootOwnProps = MarginProps &
 
 export interface CheckboxCardsRootProps
   extends
-    Omit<BaseUICheckboxGroup.Props, keyof CheckboxCardsRootOwnProps>,
+    Omit<React.ComponentProps<typeof UICheckboxGroup>, keyof CheckboxCardsRootOwnProps>,
     CheckboxCardsRootOwnProps {}
 
 /**
- * A set of checkboxes presented as cards: Base UI's CheckboxGroup, a `div` with
+ * A set of checkboxes presented as cards: ui-sdk's CheckboxGroup, a `div` with
  * `role="group"`, laid out as a Grid. `columns` (a track count or any
  * `grid-template-columns`) and `gap` are responsive; by default the cards are
  * at least 200px wide and `4` (16px) apart.
@@ -99,7 +99,7 @@ export function CheckboxCardsRoot(props: CheckboxCardsRootProps): React.ReactEle
   const context = React.useMemo(() => ({ size, highContrast, name }), [size, highContrast, name]);
   return (
     <CheckboxCardsContext.Provider value={context}>
-      <BaseUICheckboxGroup
+      <UICheckboxGroup
         {...own}
         className={mergeClassName(own.className, className)}
         style={mergeStyle(own.style, style)}

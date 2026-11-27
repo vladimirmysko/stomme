@@ -14,7 +14,7 @@ describe('Separator', () => {
     expect(separator.tagName).toBe('SPAN');
     expect(separator.className).toBe('st-Separator st-r-orientation-horizontal st-r-size-1');
     expect(separator.dataset.accentColor).toBe('gray');
-    expect(separator.hasAttribute('role')).toBe(false);
+    expect(separator.getAttribute('role')).toBe('none');
     expect(separator.hasAttribute('aria-orientation')).toBe(false);
     expect(separator.dataset.orientation).toBe('horizontal');
     expect(screen.queryByRole('separator')).toBeNull();

@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -67,7 +67,7 @@ describe('Field.Control', () => {
   it('calls onValueChange with the value', () => {
     const onValueChange = vi.fn();
     render(<Field.Control aria-label="Name" onValueChange={onValueChange} />);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Ada' } });
+    fireEvent.input(screen.getByRole('textbox'), { target: { value: 'Ada' } });
     expect(onValueChange).toHaveBeenCalledWith('Ada', expect.anything());
   });
 
@@ -230,43 +230,35 @@ describe('Field parts', () => {
     expect(input.hasAttribute('data-disabled')).toBe(true);
   });
 
-  it('validates on blur and shows the matching error', async () => {
+  it('validates on submit and shows the matching error', async () => {
     render(
-      <Field.Root validationMode="onBlur">
-        <Field.Label>Name</Field.Label>
-        <Field.Control required />
-        <Field.Error match="valueMissing">Please enter your name</Field.Error>
-      </Field.Root>,
+      <form>
+        <Field.Root>
+          <Field.Label>Name</Field.Label>
+          <Field.Control required />
+          <Field.Error match="valueMissing">Please enter your name</Field.Error>
+        </Field.Root>
+        <button type="submit">Save</button>
+      </form>,
     );
     const input = screen.getByRole('textbox');
     expect(screen.queryByText('Please enter your name')).toBeNull();
-    // Base UI skips a field left pristine, so type and clear it first. Real
-    // focus and blur, since React's onBlur listens to focusout.
-    act(() => {
-      input.focus();
-    });
-    fireEvent.change(input, { target: { value: 'Ada' } });
-    fireEvent.change(input, { target: { value: '' } });
-    act(() => {
-      input.blur();
-    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     const error = await screen.findByText('Please enter your name');
     expect(error.className).toContain('st-FieldError');
-    await waitFor(() => {
-      expect(input.hasAttribute('data-invalid')).toBe(true);
-    });
     expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.closest('.st-FieldRoot')?.hasAttribute('data-invalid')).toBe(true);
   });
 
-  it('exposes the validity through Field.Validity', () => {
+  it('shows an error that code decides through invalid', () => {
     render(
       <Field.Root invalid>
-        <Field.Control />
-        <Field.Validity>
-          {(validity) => <span>{validity.validity.valid === false ? 'invalid' : 'valid'}</span>}
-        </Field.Validity>
+        <Field.Label>Username</Field.Label>
+        <Field.Control defaultValue="ada" />
+        <Field.Error>That name is taken</Field.Error>
       </Field.Root>,
     );
-    expect(screen.getByText(/valid/)).toBeTruthy();
+    expect(screen.getByText('That name is taken').className).toContain('st-FieldError');
+    expect(screen.getByRole('textbox').getAttribute('aria-invalid')).toBe('true');
   });
 });

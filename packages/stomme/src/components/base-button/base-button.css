@@ -1,9 +1,9 @@
 /*
  * Styles every button shares: layout, the six variants and their states.
- * Ported from Radix Themes' BaseButton. Radix's `[data-state='open']` is Base
- * UI's `[data-popup-open]`, set on a button that opens a popup; `[data-disabled]`
- * is set by Base UI's Button on whatever element it renders. Tokens that differ
- * by appearance (`--base-button-*`) are in tokens/base.css.
+ * Ported from Radix Themes' BaseButton. Radix's `[data-state='open']` is
+ * ui-sdk's `[data-open]`, set on a trigger while its popup is open;
+ * `[data-disabled]` is set by ui-sdk's Button on whatever element it renders.
+ * Tokens that differ by appearance (`--base-button-*`) are in tokens/base.css.
  */
 @layer stomme.components {
   /* Starts from no browser styles, whatever element it renders. */
@@ -149,22 +149,22 @@
     }
   }
 
-  .st-BaseButton:where(.st-variant-classic):where([data-popup-open])::after {
+  .st-BaseButton:where(.st-variant-classic):where([data-open])::after {
     background-color: var(--accent-10);
     background-image: linear-gradient(var(--black-a2) -15%, transparent, var(--white-a3));
   }
 
-  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where([data-popup-open]) {
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where([data-open]) {
     filter: var(--base-button-classic-high-contrast-hover-filter);
   }
 
-  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where([data-popup-open])::after {
+  .st-BaseButton:where(.st-variant-classic.st-high-contrast):where([data-open])::after {
     background-color: var(--accent-12);
     background-image: linear-gradient(var(--black-a5), transparent, var(--white-a2));
   }
 
   /* Pressed: the bevel inverts and the label moves down. */
-  .st-BaseButton:where(.st-variant-classic):where(:active:not([data-popup-open], [data-disabled])) {
+  .st-BaseButton:where(.st-variant-classic):where(:active:not([data-open], [data-disabled])) {
     padding-top: var(--base-button-classic-active-padding-top);
     background-color: var(--accent-9);
     background-image: linear-gradient(var(--black-a1), transparent);
@@ -175,7 +175,7 @@
   }
 
   .st-BaseButton:where(.st-variant-classic):where(
-      :active:not([data-popup-open], [data-disabled])
+      :active:not([data-open], [data-disabled])
     )::after {
     background-color: inherit;
     background-image: linear-gradient(var(--black-a2), transparent, var(--white-a3));
@@ -183,7 +183,7 @@
   }
 
   .st-BaseButton:where(.st-variant-classic.st-high-contrast):where(
-      :active:not([data-popup-open], [data-disabled])
+      :active:not([data-open], [data-disabled])
     ) {
     background-color: var(--accent-12);
     box-shadow:
@@ -194,7 +194,7 @@
   }
 
   .st-BaseButton:where(.st-variant-classic.st-high-contrast):where(
-      :active:not([data-popup-open], [data-disabled])
+      :active:not([data-open], [data-disabled])
     )::after {
     background-image: linear-gradient(var(--black-a5), transparent, var(--white-a3));
   }
@@ -227,11 +227,11 @@
     }
   }
 
-  .st-BaseButton:where(.st-variant-solid):where([data-popup-open]) {
+  .st-BaseButton:where(.st-variant-solid):where([data-open]) {
     background-color: var(--accent-10);
   }
 
-  .st-BaseButton:where(.st-variant-solid):where(:active:not([data-popup-open])) {
+  .st-BaseButton:where(.st-variant-solid):where(:active:not([data-open])) {
     background-color: var(--accent-10);
     filter: var(--base-button-solid-active-filter);
   }
@@ -253,12 +253,12 @@
     }
   }
 
-  .st-BaseButton:where(.st-variant-solid.st-high-contrast):where([data-popup-open]) {
+  .st-BaseButton:where(.st-variant-solid.st-high-contrast):where([data-open]) {
     background-color: var(--accent-12);
     filter: var(--base-button-solid-high-contrast-hover-filter);
   }
 
-  .st-BaseButton:where(.st-variant-solid.st-high-contrast):where(:active:not([data-popup-open])) {
+  .st-BaseButton:where(.st-variant-solid.st-high-contrast):where(:active:not([data-open])) {
     background-color: var(--accent-12);
     filter: var(--base-button-solid-high-contrast-active-filter);
   }
@@ -274,7 +274,7 @@
      way to the focus ring and to a disabled button's lack of outline. */
   @media (pointer: coarse) {
     .st-BaseButton:where(.st-variant-classic, .st-variant-solid):where(
-        :active:not(:focus-visible, [data-popup-open], [data-disabled])
+        :active:not(:focus-visible, [data-open], [data-disabled])
       ) {
       outline: 0.5em solid var(--accent-a4);
       outline-offset: 0;
@@ -306,11 +306,11 @@
     }
   }
 
-  .st-BaseButton:where(.st-variant-soft):where([data-popup-open]) {
+  .st-BaseButton:where(.st-variant-soft):where([data-open]) {
     background-color: var(--accent-a4);
   }
 
-  .st-BaseButton:where(.st-variant-soft):where(:active:not([data-popup-open])) {
+  .st-BaseButton:where(.st-variant-soft):where(:active:not([data-open])) {
     background-color: var(--accent-a5);
   }
 
@@ -330,11 +330,11 @@
     outline-offset: -1px;
   }
 
-  .st-BaseButton:where(.st-variant-ghost):where([data-popup-open]) {
+  .st-BaseButton:where(.st-variant-ghost):where([data-open]) {
     background-color: var(--accent-a3);
   }
 
-  .st-BaseButton:where(.st-variant-ghost):where(:active:not([data-popup-open])) {
+  .st-BaseButton:where(.st-variant-ghost):where(:active:not([data-open])) {
     background-color: var(--accent-a4);
   }
 
@@ -356,11 +356,11 @@
     }
   }
 
-  .st-BaseButton:where(.st-variant-outline):where([data-popup-open]) {
+  .st-BaseButton:where(.st-variant-outline):where([data-open]) {
     background-color: var(--accent-a2);
   }
 
-  .st-BaseButton:where(.st-variant-outline):where(:active:not([data-popup-open])) {
+  .st-BaseButton:where(.st-variant-outline):where(:active:not([data-open])) {
     background-color: var(--accent-a3);
   }
 
@@ -396,11 +396,11 @@
     }
   }
 
-  .st-BaseButton:where(.st-variant-surface):where([data-popup-open]) {
+  .st-BaseButton:where(.st-variant-surface):where([data-open]) {
     box-shadow: inset 0 0 0 1px var(--accent-a8);
   }
 
-  .st-BaseButton:where(.st-variant-surface):where(:active:not([data-popup-open])) {
+  .st-BaseButton:where(.st-variant-surface):where(:active:not([data-open])) {
     background-color: var(--accent-a3);
     box-shadow: inset 0 0 0 1px var(--accent-a8);
   }

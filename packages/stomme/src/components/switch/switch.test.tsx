@@ -13,7 +13,7 @@ describe('Switch', () => {
   it('renders an unchecked surface size 2 switch with a thumb, and a hidden input beside it', () => {
     const { container } = render(<Switch aria-label="Wi-Fi" />);
     const control = screen.getByRole('switch', { name: 'Wi-Fi' });
-    expect(control.tagName).toBe('SPAN');
+    expect(control.tagName).toBe('BUTTON');
     expect(control.className).toBe('st-SwitchRoot st-variant-surface st-r-size-2');
     expect(control.getAttribute('aria-checked')).toBe('false');
     expect(control.hasAttribute('data-unchecked')).toBe(true);

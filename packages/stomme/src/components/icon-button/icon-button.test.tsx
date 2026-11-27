@@ -75,7 +75,7 @@ describe('IconButton', () => {
   it('forwards its ref and renders another element through render', () => {
     const ref = React.createRef<HTMLElement>();
     render(
-      <IconButton aria-label="Search" ref={ref} render={<span />} nativeButton={false}>
+      <IconButton aria-label="Search" ref={ref} render={<span />}>
         <MagnifyingGlassIcon />
       </IconButton>,
     );

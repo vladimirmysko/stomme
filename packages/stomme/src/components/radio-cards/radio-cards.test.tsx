@@ -7,7 +7,7 @@ import { RadioCards } from '.';
 
 afterEach(cleanup);
 
-function Specs(props: RadioCards.RootProps<string>) {
+function Specs(props: RadioCards.RootProps) {
   return (
     <RadioCards.Root aria-label="Specs" {...props}>
       <RadioCards.Item value="8">8-core CPU</RadioCards.Item>
@@ -27,7 +27,7 @@ describe('RadioCards', () => {
     );
     expect(group.style.getPropertyValue('--st-gtc')).toBe('repeat(auto-fit, minmax(160px, 1fr))');
     const card = screen.getByRole('radio', { name: '16-core CPU' });
-    expect(card.tagName).toBe('SPAN');
+    expect(card.tagName).toBe('BUTTON');
     expect(card.className).toBe('st-BaseCard st-RadioCardsItem');
     expect(card.getAttribute('aria-checked')).toBe('true');
     expect(card.hasAttribute('data-checked')).toBe(true);

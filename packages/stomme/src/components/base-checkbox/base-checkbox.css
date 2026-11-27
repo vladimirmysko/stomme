@@ -1,12 +1,12 @@
 /*
  * Ported from Radix Themes' BaseCheckbox, shared by Checkbox, CheckboxGroup and
- * CheckboxCards. Radix's `data-state` and `:disabled` become Base UI's
+ * CheckboxCards. Radix's `data-state` and `:disabled` become ui-sdk's
  * `data-checked`, `data-unchecked`, `data-indeterminate` and `data-disabled`.
  * Sizes come from the size utilities (base-checkbox.props.ts), which set
  * `--checkbox-size`, `--checkbox-indicator-size` and `--checkbox-border-radius`.
  */
 @layer stomme.components {
-  /* A checkbox rendered as a `button` (Base UI's `nativeButton`) starts from no
+  /* A checkbox rendered as a `button` starts from no
      browser styles. */
   :where(.st-BaseCheckbox):where(button) {
     all: unset;
@@ -154,20 +154,23 @@
   }
 
   /* Invalid, in a Field: red, as Field.Control is (docs/decisions/0009-field.md).
-     Radix Themes has no invalid state. */
+     Radix Themes has no invalid state.
+     ui-sdk marks a group invalid but not its items, hence the ancestor. */
 
-  .st-BaseCheckbox:where([data-invalid]:not([data-disabled], [data-readonly])) {
+  .st-BaseCheckbox:where(
+    :is([data-invalid], [data-invalid] *):not([data-disabled], [data-readonly])
+  ) {
     --checkbox-focus-color: var(--red-8);
   }
 
   .st-BaseCheckbox:where(.st-variant-surface):where(
-      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
+      :is([data-invalid], [data-invalid] *)[data-unchecked]:not([data-disabled], [data-readonly])
     )::before {
     box-shadow: inset 0 0 0 1px var(--red-a8);
   }
 
   .st-BaseCheckbox:where(.st-variant-classic):where(
-      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
+      :is([data-invalid], [data-invalid] *)[data-unchecked]:not([data-disabled], [data-readonly])
     )::before {
     box-shadow:
       inset 0 0 0 1px var(--red-a8),
@@ -175,13 +178,13 @@
   }
 
   .st-BaseCheckbox:where(.st-variant-soft):where(
-      [data-invalid]:not([data-disabled], [data-readonly])
+      :is([data-invalid], [data-invalid] *):not([data-disabled], [data-readonly])
     )::before {
     background-color: var(--red-a5);
   }
 
   .st-BaseCheckbox:where(.st-variant-soft):where(
-      [data-invalid]:not([data-disabled], [data-readonly])
+      :is([data-invalid], [data-invalid] *):not([data-disabled], [data-readonly])
     )
     :where(.st-BaseCheckboxIndicator) {
     color: var(--red-a11);

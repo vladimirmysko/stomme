@@ -1,7 +1,14 @@
 'use client';
 
-import { Avatar as BaseUIAvatar, type ImageLoadingStatus } from '@base-ui/react/avatar';
-import * as React from 'react';
+import {
+  Avatar as UIAvatar,
+  AvatarFallback,
+  AvatarImage,
+  type AvatarLoadingStatus,
+  type AvatarLoadingStatusChangeReason,
+} from '@ui-sdk/react/avatar';
+import type { ChangeDetails } from '@ui-sdk/core';
+import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
 import { classNames } from '../../helpers/class-names';
@@ -31,10 +38,7 @@ type AvatarImageProps = Pick<
   | 'decoding'
   | 'fetchPriority'
 > & {
-  /**
-   * `lazy` loads the image in place, when it nears the viewport, instead of
-   * preloading it. It stays hidden until it has loaded.
-   */
+  /** `lazy` loads the image when it nears the viewport. It stays hidden until it has loaded. */
   loading?: 'eager' | 'lazy' | undefined;
 };
 
@@ -55,16 +59,26 @@ type AvatarOwnProps = MarginProps &
      * letters are sized to fit) or an icon.
      */
     fallback: React.ReactNode;
-    /** Called as the image goes from `loading` to `loaded` or `error`. */
-    onLoadingStatusChange?: ((status: ImageLoadingStatus) => void) | undefined;
+    /**
+     * Called as the image goes from `loading` to `loaded` or `error`, with
+     * ui-sdk's details: why, and the image's `load` or `error` event.
+     */
+    onLoadingStatusChange?:
+      | ((
+          status: AvatarLoadingStatus,
+          details: ChangeDetails<AvatarLoadingStatusChangeReason>,
+        ) => void)
+      | undefined;
   };
 
 export interface AvatarProps
-  extends Omit<BaseUIAvatar.Root.Props, keyof AvatarOwnProps | 'children'>, AvatarOwnProps {}
+  extends
+    Omit<React.ComponentProps<typeof UIAvatar>, keyof AvatarOwnProps | 'children'>,
+    AvatarOwnProps {}
 
 /**
  * An image of a person or a thing, with initials or an icon in its place when
- * there is no image. Built on Base UI's Avatar. `ref`, `render` and every
+ * there is no image. Built on ui-sdk's Avatar. `ref`, `render` and every
  * other prop go to the root, a `span`; the image attributes (`src`, `alt`, …)
  * go to the `img`.
  */
@@ -90,9 +104,6 @@ export function Avatar(props: AvatarProps): React.ReactElement {
     fetchPriority,
     ...rest
   } = props;
-  // As in Radix: the fallback stays empty (a coloured placeholder) until the
-  // image has failed, so initials don't flash while it loads.
-  const [status, setStatus] = React.useState<ImageLoadingStatus>('idle');
   const own = extractProps(
     {
       ...rest,
@@ -109,21 +120,24 @@ export function Avatar(props: AvatarProps): React.ReactElement {
   const letters = typeof fallback === 'string' ? Array.from(fallback).length : 0;
 
   return (
-    <BaseUIAvatar.Root
+    <UIAvatar
       {...own}
       className={mergeClassName(own.className, className)}
       style={mergeStyle(own.style, style)}
+      onLoadingStatusChange={onLoadingStatusChange}
     >
-      <BaseUIAvatar.Fallback
+      <AvatarFallback
         className={classNames(
           'st-AvatarFallback',
           letters === 1 && 'st-one-letter',
           letters === 2 && 'st-two-letters',
         )}
       >
-        {status === 'error' ? fallback : null}
-      </BaseUIAvatar.Fallback>
-      <BaseUIAvatar.Image
+        {/* As in Radix: empty (a coloured placeholder) until the image has
+            failed, so initials don't flash while it loads. */}
+        {(state) => (state.loadingStatus === 'error' ? fallback : null)}
+      </AvatarFallback>
+      <AvatarImage
         className="st-AvatarImage"
         src={src}
         srcSet={srcSet}
@@ -134,13 +148,7 @@ export function Avatar(props: AvatarProps): React.ReactElement {
         loading={loading}
         decoding={decoding}
         fetchPriority={fetchPriority}
-        // A preloaded image ignores `loading`, so a lazy one loads in place.
-        keepMounted={loading === 'lazy'}
-        onLoadingStatusChange={(next) => {
-          setStatus(next);
-          onLoadingStatusChange?.(next);
-        }}
       />
-    </BaseUIAvatar.Root>
+    </UIAvatar>
   );
 }
