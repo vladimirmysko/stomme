@@ -1,5 +1,5 @@
 /* Styles of every component, in the `stomme.components` layer. */
-@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+@layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
 @import './helpers.css';
 @import '../components/box/box.css';

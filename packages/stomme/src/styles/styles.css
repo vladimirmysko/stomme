@@ -2,7 +2,7 @@
  * Everything the system ships, in cascade-layer order. Styles you write outside
  * a layer always win over these, with no `!important` and no specificity games.
  */
-@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+@layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
 @import './tokens.css';
 @import './components.css';
