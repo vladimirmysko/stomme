@@ -1,13 +1,10 @@
 /*
- * Radix Themes' ScrollArea on Base UI's parts. Base UI positions the
- * scrollbars (absolutely, inside the root) and sizes the thumbs; this sets
- * their look and when they show, by type (`st-type-*`): `hover` while the
- * pointer is over the area (`data-hovering`) or it scrolls (`data-scrolling`),
- * `scroll` while it scrolls or the pointer is on the bar, `auto` and `always`
- * whenever they are mounted. They fade out after
- * `--scrollarea-scroll-hide-delay`. Sizes come from the size utilities as
- * `--scrollarea-scrollbar-*` properties. See docs/decisions/0015-table.md and
- * 0021-scroll-area.md.
+ * Radix Themes' ScrollArea on ui-sdk's parts. ui-sdk positions the
+ * scrollbars (over the viewport's edges, inside the root), sizes the thumbs
+ * and shows and hides each bar and thumb with inline styles, by `type` and
+ * `scrollHideDelay`; this sets their look. Sizes come from the size utilities
+ * as `--scrollarea-scrollbar-*` properties. See docs/decisions/0015-table.md
+ * and 0021-scroll-area.md.
  */
 @layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
@@ -33,6 +30,16 @@
     flex-grow: 1;
   }
 
+  /* An axis without a scrollbar is clipped, as Radix's viewport is. ui-sdk sets
+     `overflow: auto` inline, which only `!important` overrides. */
+  .st-ScrollAreaViewport:where(.st-scrollbars-vertical) {
+    overflow-x: hidden !important;
+  }
+
+  .st-ScrollAreaViewport:where(.st-scrollbars-horizontal) {
+    overflow-y: hidden !important;
+  }
+
   .st-ScrollAreaViewport:where(:focus-visible) + :where(.st-ScrollAreaViewportFocusRing) {
     position: absolute;
     inset: 0;
@@ -42,7 +49,7 @@
   }
 
   /* Stops Chrome's two-finger back/forward swipe while there is something to scroll sideways. */
-  .st-ScrollAreaViewport:where([data-has-overflow-x]) {
+  .st-ScrollAreaRoot:where([data-overflow-x]) > .st-ScrollAreaViewport {
     overscroll-behavior-x: contain;
   }
 
@@ -50,18 +57,6 @@
     display: flex;
     background-color: var(--gray-a3);
     border-radius: var(--scrollarea-scrollbar-border-radius);
-    opacity: 0;
-    pointer-events: none;
-    /* The delay applies on the way out only: the shown state resets it. */
-    transition: opacity 120ms ease-out var(--scrollarea-scroll-hide-delay, 0ms);
-  }
-
-  .st-ScrollAreaScrollbar:where(.st-type-hover):where([data-hovering], [data-scrolling]),
-  .st-ScrollAreaScrollbar:where(.st-type-scroll):where([data-scrolling], :hover),
-  .st-ScrollAreaScrollbar:where(.st-type-auto, .st-type-always) {
-    opacity: 1;
-    pointer-events: auto;
-    transition-delay: 0ms;
   }
 
   /* The margins keep the bar off the edges. Set the variables to move it, as in Radix. */
@@ -88,14 +83,6 @@
     background-color: var(--gray-a8);
     border-radius: inherit;
     transition: background-color 100ms;
-  }
-
-  /* An `always` bar stays when there is nothing to scroll on its axis, empty as in Radix. */
-  .st-ScrollAreaScrollbar:where([data-orientation='horizontal']:not([data-has-overflow-x]))
-    > .st-ScrollAreaThumb,
-  .st-ScrollAreaScrollbar:where([data-orientation='vertical']:not([data-has-overflow-y]))
-    > .st-ScrollAreaThumb {
-    display: none;
   }
 
   /* A larger target than the thin bar, at least 16px each way. */
