@@ -56,31 +56,28 @@ describe('AlertDialog', () => {
     ).toBe(dialog);
   });
 
-  it('styles the popup and the elements around it', () => {
+  it('styles the popup and the backdrop before it', () => {
     render(<Example content={{ size: { initial: '1', md: '4' }, maxWidth: '450px' }} />);
     const dialog = open();
     expect(dialog.className).toBe(
-      'st-BaseDialogPopup st-AlertDialogPopup st-r-size-1 md:st-r-size-4 st-r-max-w',
+      'st-BaseDialogPopup st-AlertDialogPopup st-align-center st-r-size-1 md:st-r-size-4 st-r-max-w',
     );
     expect(dialog.style.getPropertyValue('--st-max-w')).toBe('450px');
-    const padding = dialog.parentElement;
-    expect(padding?.className).toBe(
-      'st-BaseDialogScrollPadding st-AlertDialogScrollPadding st-align-center',
-    );
-    const viewport = padding?.parentElement;
-    expect(viewport?.className).toBe('st-BaseDialogViewport st-AlertDialogViewport');
-    const backdrop = viewport?.previousElementSibling;
+    const backdrop = dialog.previousElementSibling;
     expect(backdrop?.className).toBe('st-BaseDialogBackdrop st-AlertDialogBackdrop');
   });
 
   it('defaults to size 3, centred', () => {
+    render(<Example />);
+    expect(open().className).toBe(
+      'st-BaseDialogPopup st-AlertDialogPopup st-align-center st-r-size-3',
+    );
+    cleanup();
     render(<Example content={{ align: 'start' }} />);
-    const dialog = open();
-    expect(dialog.className).toBe('st-BaseDialogPopup st-AlertDialogPopup st-r-size-3');
-    expect(dialog.parentElement?.className).toContain('st-align-start');
+    expect(open().className).toContain('st-align-start');
   });
 
-  it("keeps Base UI's className and style functions on the popup", () => {
+  it("keeps ui-sdk's className and style functions on the popup", () => {
     render(
       <Example
         content={{
@@ -92,56 +89,24 @@ describe('AlertDialog', () => {
     );
     const dialog = open();
     expect(dialog.className).toBe(
-      'st-BaseDialogPopup st-AlertDialogPopup st-r-size-3 st-r-w is-open',
+      'st-BaseDialogPopup st-AlertDialogPopup st-align-center st-r-size-3 st-r-w is-open',
     );
     expect(dialog.style.getPropertyValue('--st-w')).toBe('300px');
     expect(dialog.style.outlineWidth).toBe('1px');
   });
 
-  it('carries the Theme it was rendered in into the portal', () => {
+  it('opens in place, inside the Theme it was rendered in', () => {
     render(
-      <Theme accentColor="crimson" radius="large">
-        <Theme appearance="dark" scaling="90%">
+      <Theme accentColor="crimson" radius="large" dir="rtl">
+        <Theme appearance="dark" scaling="90%" data-testid="nested">
           <Example />
         </Theme>
       </Theme>,
     );
     const dialog = open();
-    const theme = dialog.closest('.stomme');
-    expect(theme).not.toBeNull();
-    expect(theme?.className).toBe('stomme dark st-BaseDialogTheme');
-    expect(theme?.getAttribute('data-accent-color')).toBe('crimson');
-    expect(theme?.getAttribute('data-radius')).toBe('large');
-    expect(theme?.getAttribute('data-scaling')).toBe('90%');
-    expect(theme?.getAttribute('data-has-background')).toBe('false');
-    expect(theme?.getAttribute('data-is-root-theme')).toBe('false');
-  });
-
-  it("carries a Theme's direction into the portal, and leaves it to the page otherwise", () => {
-    render(
-      <Theme dir="rtl">
-        <Theme>
-          <Example />
-        </Theme>
-      </Theme>,
-    );
-    expect(open().closest('.stomme')?.getAttribute('dir')).toBe('rtl');
-    cleanup();
-    render(
-      <Theme>
-        <Example />
-      </Theme>,
-    );
-    expect(open().closest('.stomme')?.hasAttribute('dir')).toBe(false);
-  });
-
-  it('leaves the appearance to the page when the Theme inherits it', () => {
-    render(
-      <Theme>
-        <Example />
-      </Theme>,
-    );
-    expect(open().closest('.stomme')?.className).toBe('stomme st-BaseDialogTheme');
+    // No portal: the popup inherits the Theme's tokens and direction from the DOM.
+    expect(dialog.closest('.stomme')).toBe(screen.getByTestId('nested'));
+    expect(dialog.closest('[dir]')?.getAttribute('dir')).toBe('rtl');
   });
 
   it('renders the title as a size 5 heading and the description as size 3 text', () => {
@@ -205,7 +170,7 @@ describe('AlertDialog', () => {
       return (
         <AlertDialog.Root>
           <AlertDialog.Trigger>Open</AlertDialog.Trigger>
-          <AlertDialog.Content initialFocus={ref}>
+          <AlertDialog.Content initialFocus={() => ref.current}>
             <AlertDialog.Title>Title</AlertDialog.Title>
             <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
             <AlertDialog.Action ref={ref}>Confirm</AlertDialog.Action>
@@ -245,6 +210,29 @@ describe('AlertDialog', () => {
     expect(onAction).toHaveBeenCalledTimes(name === 'Revoke' ? 1 : 0);
   });
 
+  it.each([
+    ['Cancel', 'cancel'],
+    ['Revoke', 'confirm'],
+  ])('reports which button closed it: %s gives %s', async (name, value) => {
+    const onOpenChange = vi.fn();
+    render(
+      <AlertDialog.Root defaultOpen onOpenChange={onOpenChange}>
+        <AlertDialog.Content>
+          <AlertDialog.Title>Revoke access</AlertDialog.Title>
+          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+          <AlertDialog.Action>Revoke</AlertDialog.Action>
+        </AlertDialog.Content>
+      </AlertDialog.Root>,
+    );
+    fireEvent.click(screen.getByRole('button', { name }));
+    await waitFor(() => {
+      expect(onOpenChange).toHaveBeenCalledWith(
+        false,
+        expect.objectContaining({ returnValue: value }),
+      );
+    });
+  });
+
   it('stays open on a press outside', async () => {
     render(<Example />);
     open();
@@ -257,7 +245,7 @@ describe('AlertDialog', () => {
     expect(screen.queryByRole('alertdialog')).not.toBeNull();
   });
 
-  it('portals into the container and can stay mounted while closed', () => {
+  it('renders into the container and can stay mounted while closed', () => {
     const container = document.createElement('div');
     document.body.append(container);
     render(

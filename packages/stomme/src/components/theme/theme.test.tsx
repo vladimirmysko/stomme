@@ -13,12 +13,6 @@ function Probe() {
   );
 }
 
-/** The direction a Theme set, or `none`. */
-function DirectionProbe() {
-  const theme = useThemeContext();
-  return <output data-testid="direction">{theme.dir ?? 'none'}</output>;
-}
-
 /** Three radios, the middle one checked. */
 function Radios() {
   return (
@@ -85,39 +79,28 @@ describe('Theme', () => {
   });
 
   it('leaves the direction alone unless told', () => {
-    render(
-      <Theme data-testid="root">
-        <DirectionProbe />
-      </Theme>,
-    );
+    render(<Theme data-testid="root" />);
     expect(screen.getByTestId('root').hasAttribute('dir')).toBe(false);
-    expect(screen.getByTestId('direction').textContent).toBe('none');
   });
 
   it('sets dir, which nested themes inherit', () => {
     render(
       <Theme data-testid="root" dir="rtl">
-        <Theme data-testid="nested">
-          <DirectionProbe />
-        </Theme>
+        <Theme data-testid="nested" />
       </Theme>,
     );
     expect(screen.getByTestId('root').getAttribute('dir')).toBe('rtl');
     // The nested Theme's element inherits it from the DOM; it doesn't repeat it.
     expect(screen.getByTestId('nested').hasAttribute('dir')).toBe(false);
-    expect(screen.getByTestId('direction').textContent).toBe('rtl');
   });
 
   it('lets a nested theme switch the direction back', () => {
     render(
       <Theme dir="rtl">
-        <Theme data-testid="nested" dir="ltr">
-          <DirectionProbe />
-        </Theme>
+        <Theme data-testid="nested" dir="ltr" />
       </Theme>,
     );
     expect(screen.getByTestId('nested').getAttribute('dir')).toBe('ltr');
-    expect(screen.getByTestId('direction').textContent).toBe('ltr');
   });
 
   it("mirrors ui-sdk's arrow keys through dir", () => {
