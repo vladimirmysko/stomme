@@ -37,8 +37,8 @@ export interface BaseRadioProps
     BaseRadioOwnProps {}
 
 /**
- * Base UI's Radio with the look of Radix Themes' BaseRadio: the circle is the
- * root's `::before`, the dot its `::after`. Base UI supplies the behaviour,
+ * ui-sdk's Radio with the look of Radix Themes' BaseRadio: the circle is the
+ * root's `::before`, the dot its `::after`. ui-sdk supplies the behaviour,
  * the hidden `input` beside the root and the state attributes
  * (`data-checked`, `data-disabled`, …). It must be inside a radio group,
  * which holds the value.
