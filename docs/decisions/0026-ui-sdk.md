@@ -66,9 +66,11 @@ It is a beta, published the day before it was adopted. Stomme is unreleased
     focus to the selected item). The indicator stays Radix's CSS, so server
     HTML shows it; ui-sdk's hidden input after each item means the rules count
     with `:nth-child(… of .st-SegmentedControlItem)`.
-  - **ScrollArea / Table:** ui-sdk shows and hides each bar and thumb with
-    inline styles from `type` and `scrollHideDelay`, so 0021's CSS for that,
-    and its allowance for Base UI's 500ms scrolling timeout, are gone. ui-sdk's
+  - **ScrollArea / Table:** ui-sdk decides when a bar shows, from `type` and
+    `scrollHideDelay`, and marks it `data-visible`; the CSS only fades it in
+    and out on that. 0021's rules on Base UI's `data-hovering` /
+    `data-scrolling`, and its allowance for Base UI's 500ms scrolling timeout,
+    are gone. ui-sdk leaves out a bar or thumb with nothing to scroll itself. ui-sdk's
     viewport sets `overflow: auto` inline, so an `st-scrollbars-*` class with
     `!important` clips the axis without a bar.
   - **AlertDialog:** the popup renders in place, so it inherits its Theme's
@@ -89,7 +91,7 @@ It is a beta, published the day before it was adopted. Stomme is unreleased
   version; read them, not the compiled JS.
 - **Behaviour changes users will notice:** arrow keys in a SegmentedControl
   select as they move (Radix's wait for Space or Enter). Field no longer
-  validates on blur. ScrollArea's bars appear and go without Radix's fade.
+  validates on blur.
   A long AlertDialog scrolls inside the popup, where Radix scrolls the
   overlay.
 - **No Theme in a `container`.** A dialog given a `container` outside its

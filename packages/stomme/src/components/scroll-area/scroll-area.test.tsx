@@ -125,6 +125,20 @@ describe('ScrollArea styles', () => {
     expect([style.overflowX, style.overflowY]).toEqual([overflowX, overflowY]);
   });
 
+  it('shows a bar only while ui-sdk marks it visible', () => {
+    render(
+      <div className="stomme">
+        <ScrollArea type="always">Text</ScrollArea>
+      </div>,
+    );
+    const [bar] = scrollbars();
+    if (!bar) throw new Error('expected a scrollbar');
+    bar.removeAttribute('data-visible');
+    expect(getComputedStyle(bar).opacity).toBe('0');
+    bar.setAttribute('data-visible', '');
+    expect(getComputedStyle(bar).opacity).toBe('1');
+  });
+
   it('takes margins on the root', () => {
     render(
       <div className="stomme">
