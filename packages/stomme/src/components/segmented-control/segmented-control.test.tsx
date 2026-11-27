@@ -34,14 +34,14 @@ function checked(): string[] {
 describe('SegmentedControl', () => {
   it('renders a group of radios, named once, with the indicator last', () => {
     render(<Mailbox defaultValue="drafts" />);
-    const root = screen.getByRole('group', { name: 'Mailbox' });
+    const root = screen.getByRole('radiogroup', { name: 'Mailbox' });
     expect(root.className).toBe('st-SegmentedControlRoot st-variant-surface st-r-size-2');
     const drafts = screen.getByRole('radio', { name: 'Drafts' });
     expect(drafts.tagName).toBe('BUTTON');
     expect(drafts.className).toBe('st-SegmentedControlItem');
     expect(drafts.getAttribute('aria-checked')).toBe('true');
     expect(drafts.hasAttribute('aria-pressed')).toBe(false);
-    expect(drafts.hasAttribute('data-pressed')).toBe(true);
+    expect(drafts.hasAttribute('data-checked')).toBe(true);
     expect(checked()).toEqual(['Drafts']);
     expect(
       [...drafts.querySelectorAll('span')].map((span) => [span.className, span.ariaHidden]),
@@ -52,7 +52,7 @@ describe('SegmentedControl', () => {
       ['st-SegmentedControlItemLabelInactive', 'true'],
     ]);
     expect(root.lastElementChild?.className).toBe('st-SegmentedControlIndicator');
-    expect(root.children).toHaveLength(4);
+    expect(root.querySelectorAll('.st-SegmentedControlItem')).toHaveLength(3);
   });
 
   it('selects the pressed item, and keeps it selected when pressed again', () => {
@@ -84,8 +84,8 @@ describe('SegmentedControl', () => {
     render(
       <Mailbox
         defaultValue="inbox"
-        onValueChange={(_, eventDetails) => {
-          eventDetails.cancel();
+        onValueChange={(_, details) => {
+          details.cancel();
         }}
       />,
     );
@@ -93,34 +93,31 @@ describe('SegmentedControl', () => {
     expect(checked()).toEqual(['Inbox']);
   });
 
-  it('is one tab stop, with arrow keys between the items', async () => {
-    render(<Mailbox defaultValue="inbox" />);
-    const [inbox, drafts] = screen.getAllByRole('radio') as [HTMLElement, HTMLElement];
-    expect(screen.getAllByRole('radio').map((radio) => radio.tabIndex)).toEqual([0, -1, -1]);
-    inbox.focus();
-    fireEvent.keyDown(inbox, { key: 'ArrowRight' });
+  it('is one tab stop, the selected item, with arrow keys that select as they move', async () => {
+    render(<Mailbox defaultValue="drafts" />);
+    const [, drafts, sent] = screen.getAllByRole('radio') as [
+      HTMLElement,
+      HTMLElement,
+      HTMLElement,
+    ];
+    expect(screen.getAllByRole('radio').map((radio) => radio.tabIndex)).toEqual([-1, 0, -1]);
+    drafts.focus();
+    fireEvent.keyDown(drafts, { key: 'ArrowRight' });
     await waitFor(() => {
-      expect(document.activeElement).toBe(drafts);
+      expect(document.activeElement).toBe(sent);
     });
-    // Moving the focus doesn't select, as in Radix.
-    expect(checked()).toEqual(['Inbox']);
+    // As in a radio group, unlike Radix's segments, which wait for Space or Enter.
+    expect(checked()).toEqual(['Sent']);
   });
 
-  it('takes keyboard focus from outside to the selected item', async () => {
-    render(
-      <>
-        <button type="button">Before</button>
-        <Mailbox defaultValue="sent" />
-      </>,
+  it('submits its value with a form', () => {
+    const { container } = render(
+      <form>
+        <Mailbox name="mailbox" defaultValue="sent" />
+      </form>,
     );
-    screen.getByRole('button', { name: 'Before' }).focus();
-    // The first item is Base UI's tab stop until the focus has moved.
-    screen.getByRole('radio', { name: 'Inbox' }).focus();
-    const sent = screen.getByRole('radio', { name: 'Sent' });
-    expect(document.activeElement).toBe(sent);
-    await waitFor(() => {
-      expect(sent.tabIndex).toBe(0);
-    });
+    const form = container.querySelector('form') as HTMLFormElement;
+    expect(new FormData(form).get('mailbox')).toBe('sent');
   });
 
   it('takes size, variant, radius, margins, className and style on the root', () => {
@@ -136,7 +133,7 @@ describe('SegmentedControl', () => {
         style={{ width: 300 }}
       />,
     );
-    const root = screen.getByRole('group');
+    const root = screen.getByRole('radiogroup');
     expect(ref.current).toBe(root);
     expect(root.className).toBe(
       'st-SegmentedControlRoot st-variant-classic st-r-size-1 md:st-r-size-3 st-r-mt-2 mine',
@@ -162,10 +159,10 @@ describe('SegmentedControl', () => {
   it('disables every item from the root', () => {
     const onValueChange = vi.fn();
     render(<Mailbox disabled defaultValue="inbox" onValueChange={onValueChange} />);
-    expect(screen.getByRole('group').hasAttribute('data-disabled')).toBe(true);
+    expect(screen.getByRole('radiogroup').hasAttribute('data-disabled')).toBe(true);
     for (const radio of screen.getAllByRole('radio')) {
       expect(radio.hasAttribute('data-disabled')).toBe(true);
-      expect((radio as HTMLButtonElement).disabled).toBe(true);
+      expect(radio.getAttribute('aria-disabled')).toBe('true');
     }
     fireEvent.click(screen.getByRole('radio', { name: 'Sent' }));
     expect(onValueChange).not.toHaveBeenCalled();
@@ -175,7 +172,7 @@ describe('SegmentedControl', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() =>
       render(<SegmentedControl.Item value="inbox">Inbox</SegmentedControl.Item>),
-    ).toThrow('SegmentedControl.Item must be inside a SegmentedControl.Root.');
+    ).toThrow(/inside its root/);
     vi.restoreAllMocks();
   });
 });
@@ -201,7 +198,7 @@ describe('SegmentedControl styles', () => {
           <Mailbox size={size} defaultValue="inbox" />
         </div>,
       );
-      const root = screen.getByRole('group');
+      const root = screen.getByRole('radiogroup');
       expect(getComputedStyle(root).height).toBe(height);
       const label = one('.st-SegmentedControlItemLabel', root);
       const style = getComputedStyle(label);

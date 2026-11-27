@@ -1,10 +1,12 @@
 /*
  * Ported from Radix Themes' SegmentedControl. Radix's `[data-state='on']` is
- * Base UI's `[data-pressed]`, `[disabled]` is `[data-disabled]`. The indicator
- * is the root's last child and follows the pressed item through `~`; it is
+ * ui-sdk's `[data-checked]`, `[disabled]` is `[data-disabled]`. The indicator
+ * is the root's last child and follows the checked item through `~`; it is
  * placed with logical insets rather than Radix's `translateX`, so it also
- * works right to left. Sizes are in segmented-control.props.ts; the tokens
- * (`--segmented-control-*`, `--tab-*`) in tokens/base.css.
+ * works right to left. ui-sdk puts a hidden radio input after each item, so
+ * items are counted with `:nth-child(… of .st-SegmentedControlItem)`. Sizes
+ * are in segmented-control.props.ts; the tokens (`--segmented-control-*`,
+ * `--tab-*`) in tokens/base.css.
  */
 @layer stomme.components {
   .st-SegmentedControlRoot {
@@ -51,13 +53,12 @@
     cursor: var(--cursor-disabled);
   }
 
-  .st-SegmentedControlItem:where(:first-child) {
+  .st-SegmentedControlItem:where(:nth-child(1 of .st-SegmentedControlItem)) {
     border-start-start-radius: inherit;
     border-end-start-radius: inherit;
   }
 
-  /* The last item: the indicator comes after it. */
-  .st-SegmentedControlItem:where(:nth-last-child(2)) {
+  .st-SegmentedControlItem:where(:nth-last-child(1 of .st-SegmentedControlItem)) {
     border-start-end-radius: inherit;
     border-end-end-radius: inherit;
   }
@@ -95,7 +96,7 @@
   }
 
   @media (hover: hover) {
-    :where(.st-SegmentedControlItem:not([data-pressed], [data-disabled]):hover)
+    :where(.st-SegmentedControlItem:not([data-checked], [data-disabled]):hover)
       .st-SegmentedControlItemLabel {
       background-color: var(--gray-a2);
     }
@@ -121,17 +122,17 @@
     transition: opacity calc(0.8 * var(--segmented-control-transition-duration)) ease-out;
   }
 
-  :where(.st-SegmentedControlItem[data-pressed]) .st-SegmentedControlItemLabelActive {
+  :where(.st-SegmentedControlItem[data-checked]) .st-SegmentedControlItemLabelActive {
     opacity: 1;
     transition-timing-function: ease-out;
   }
 
-  :where(.st-SegmentedControlItem[data-pressed]) .st-SegmentedControlItemLabelInactive {
+  :where(.st-SegmentedControlItem[data-checked]) .st-SegmentedControlItemLabelInactive {
     opacity: 0;
     transition-timing-function: ease-in;
   }
 
-  /* Separators: a line at the start of each item, hidden beside the pressed or
+  /* Separators: a line at the start of each item, hidden beside the checked or
      focused item. Below the indicator, which must not be in a stacking context
      of the item's. */
   .st-SegmentedControlItemSeparator {
@@ -144,10 +145,13 @@
     transition: opacity calc(0.8 * var(--segmented-control-transition-duration)) ease-out;
   }
 
-  :where(.st-SegmentedControlItem:first-child) .st-SegmentedControlItemSeparator,
-  :where(.st-SegmentedControlItem:where([data-pressed], :focus-visible))
+  :where(.st-SegmentedControlItem:nth-child(1 of .st-SegmentedControlItem))
     .st-SegmentedControlItemSeparator,
-  :where(.st-SegmentedControlItem:where([data-pressed], :focus-visible))
+  :where(.st-SegmentedControlItem:where([data-checked], :focus-visible))
+    .st-SegmentedControlItemSeparator,
+  /* The next item, past the hidden input between them. */
+  :where(.st-SegmentedControlItem:where([data-checked], :focus-visible))
+    + *
     + *
     .st-SegmentedControlItemSeparator {
     opacity: 0;
@@ -185,7 +189,7 @@
     background-color: var(--segmented-control-indicator-background-color);
   }
 
-  :where(.st-SegmentedControlItem[data-pressed]) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]) ~ .st-SegmentedControlIndicator {
     display: block;
   }
 
@@ -198,60 +202,114 @@
     box-shadow: none;
   }
 
-  /* Up to ten items, as in Radix. */
-  .st-SegmentedControlIndicator:where(:nth-child(3)) {
+  /* Up to ten items, as in Radix: the last item's position is the count. */
+  :where(
+      .st-SegmentedControlItem:nth-child(2 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 2;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(4)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(3 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 3;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(5)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(4 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 4;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(6)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(5 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 5;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(7)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(6 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 6;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(8)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(7 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 7;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(9)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(8 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 8;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(10)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(9 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 9;
   }
-  .st-SegmentedControlIndicator:where(:nth-child(11)) {
+  :where(
+      .st-SegmentedControlItem:nth-child(10 of .st-SegmentedControlItem):nth-last-child(
+          1 of .st-SegmentedControlItem
+        )
+    )
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-item-count: 10;
   }
 
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(2)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(2 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 1;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(3)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(3 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 2;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(4)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(4 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 3;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(5)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(5 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 4;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(6)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(6 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 5;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(7)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(7 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 6;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(8)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(8 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 7;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(9)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(9 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 8;
   }
-  :where(.st-SegmentedControlItem[data-pressed]:nth-child(10)) ~ .st-SegmentedControlIndicator {
+  :where(.st-SegmentedControlItem[data-checked]:nth-child(10 of .st-SegmentedControlItem))
+    ~ .st-SegmentedControlIndicator {
     --segmented-control-indicator-index: 9;
   }
 
