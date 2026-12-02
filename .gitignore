@@ -15,6 +15,5 @@ packages/stomme/src/styles/utilities.css
 .DS_Store
 .env*.local
 
-# AI agent skills installed locally; only the ui-sdk skill is part of the repo (see AGENTS.md)
+# AI agent skills installed locally
 .claude/skills/*
-!.claude/skills/ui-sdk/
