@@ -8,6 +8,7 @@ import type { Responsive } from '../../props/breakpoints';
 import { extractProps } from '../../props/extract-props';
 import { sizePropDefs } from '../../props/layout.props';
 import type { PropsOf } from '../../props/prop-def';
+import { splitPositioningProps, type PopperPositioningProps } from '../base-popper/base-popper';
 import { PortalTheme } from '../theme/portal-theme';
 import { hoverCardDefaults, hoverCardPopupPropDefs, type HoverCardSize } from './hover-card.props';
 
@@ -50,29 +51,10 @@ export const createHoverCardHandle: typeof BaseUIPreviewCard.createHandle =
 
 // Content
 
-type PositionerProps = BaseUIPreviewCard.Positioner.Props;
-
-/** The positioner's props that Content takes. */
-type HoverCardPositioningProps = Pick<
-  PositionerProps,
-  | 'anchor'
-  | 'positionMethod'
-  | 'side'
-  | 'sideOffset'
-  | 'align'
-  | 'alignOffset'
-  | 'collisionBoundary'
-  | 'collisionPadding'
-  | 'sticky'
-  | 'arrowPadding'
-  | 'disableAnchorTracking'
-  | 'collisionAvoidance'
->;
-
 const popupPropDefs = { ...hoverCardPopupPropDefs, ...sizePropDefs };
 
 type HoverCardContentOwnProps = PropsOf<typeof sizePropDefs> &
-  HoverCardPositioningProps & {
+  PopperPositioningProps & {
     /** `1` to `3`, responsive: padding and corner radius. `2` by default. */
     size?: Responsive<HoverCardSize> | undefined;
     /** The element to portal into; `document.body` by default. */
@@ -95,49 +77,19 @@ export interface HoverCardContentProps
  * to the popup, `ref` and `render` included.
  */
 export function HoverCardContent(props: HoverCardContentProps): React.ReactElement {
-  const {
-    container,
-    keepMounted,
-    anchor,
-    positionMethod,
-    side,
-    sideOffset = hoverCardDefaults.sideOffset,
-    align = hoverCardDefaults.align,
-    alignOffset,
-    collisionBoundary,
-    collisionPadding = hoverCardDefaults.collisionPadding,
-    sticky,
-    arrowPadding,
-    disableAnchorTracking,
-    collisionAvoidance,
-    size = hoverCardDefaults.size,
-    className,
-    style,
-    ...rest
-  } = props;
+  const [
+    positioning,
+    { container, keepMounted, size = hoverCardDefaults.size, className, style, ...rest },
+  ] = splitPositioningProps(props);
   const own = extractProps(
     { ...rest, size, className: undefined, style: undefined },
     popupPropDefs,
-    'st-HoverCardPopup',
+    'st-PopperContent st-HoverCardPopup',
   );
   return (
     <BaseUIPreviewCard.Portal container={container} keepMounted={keepMounted}>
       <PortalTheme className="st-HoverCardTheme">
-        <BaseUIPreviewCard.Positioner
-          className="st-HoverCardPositioner"
-          anchor={anchor}
-          positionMethod={positionMethod}
-          side={side}
-          sideOffset={sideOffset}
-          align={align}
-          alignOffset={alignOffset}
-          collisionBoundary={collisionBoundary}
-          collisionPadding={collisionPadding}
-          sticky={sticky}
-          arrowPadding={arrowPadding}
-          disableAnchorTracking={disableAnchorTracking}
-          collisionAvoidance={collisionAvoidance}
-        >
+        <BaseUIPreviewCard.Positioner className="st-HoverCardPositioner" {...positioning}>
           <BaseUIPreviewCard.Popup
             {...own}
             className={mergeClassName(own.className, className)}

@@ -56,6 +56,7 @@ export const navigation: NavGroup[] = [
       { title: 'Data List', href: '/components/data-list' },
       { title: 'Dialog', href: '/components/dialog' },
       { title: 'Hover Card', href: '/components/hover-card' },
+      { title: 'Popover', href: '/components/popover' },
       { title: 'Radio', href: '/components/radio' },
       { title: 'Radio Cards', href: '/components/radio-cards' },
       { title: 'Radio Group', href: '/components/radio-group' },

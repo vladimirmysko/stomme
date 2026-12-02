@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -195,6 +195,25 @@ import { HoverCard, Link, Text } from 'stomme';
     <Text size="2">Designs type systems and the tools that set them.</Text>
   </HoverCard.Content>
 </HoverCard.Root>;
+```
+
+### Popovers
+
+`Popover` is Base UI's Popover with the parts and look of
+[Radix Themes' Popover](https://www.radix-ui.com/themes/docs/components/popover).
+`Popover.Content` takes `size` (`1` to `4`), the width and height props and
+Base UI's positioning props; Radix's `Anchor` part is Base UI's `anchor` prop.
+
+```tsx
+import { Button, Popover } from 'stomme';
+
+<Popover.Root>
+  <Popover.Trigger render={<Button variant="soft" />}>Comment</Popover.Trigger>
+  <Popover.Content width="360px">
+    {/* … */}
+    <Popover.Close render={<Button size="1" />}>Comment</Popover.Close>
+  </Popover.Content>
+</Popover.Root>;
 ```
 
 ### Tables

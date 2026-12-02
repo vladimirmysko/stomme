@@ -1,0 +1,22 @@
+/*
+ * Radix Themes' Popover on Base UI's. Radix's content is the Popup, which is
+ * also `st-PopperContent` (base-popper.css) for the panel and its entrance;
+ * sizes come from the size utilities as `--popover-content-*` properties. As
+ * in Radix it is at least as wide as the trigger: Base UI sets
+ * `--anchor-width` on the positioner.
+ */
+@layer stomme.components {
+  .st-PopoverPopup {
+    min-width: var(--anchor-width);
+    max-width: 480px;
+    padding: var(--popover-content-padding);
+    border-radius: var(--popover-content-border-radius);
+    /* What an Inset inside bleeds into. */
+    --inset-padding-top: var(--popover-content-padding);
+    --inset-padding-right: var(--popover-content-padding);
+    --inset-padding-bottom: var(--popover-content-padding);
+    --inset-padding-left: var(--popover-content-padding);
+    --inset-border-radius: var(--popover-content-border-radius);
+    box-shadow: var(--shadow-5);
+  }
+}

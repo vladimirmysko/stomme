@@ -36,7 +36,9 @@
 @import '../components/radio-cards/radio-cards.css';
 @import '../components/field/field.css';
 @import '../components/base-dialog/base-dialog.css';
+@import '../components/base-popper/base-popper.css';
 @import '../components/hover-card/hover-card.css';
+@import '../components/popover/popover.css';
 @import '../components/scroll-area/scroll-area.css';
 @import '../components/segmented-control/segmented-control.css';
 @import '../components/separator/separator.css';

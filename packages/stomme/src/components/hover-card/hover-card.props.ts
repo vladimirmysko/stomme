@@ -1,4 +1,5 @@
 import type { PropDef } from '../../props/prop-def';
+import { popperPositioningDefaults } from '../base-popper/base-popper';
 
 export const hoverCardSizes = ['1', '2', '3'] as const;
 export type HoverCardSize = (typeof hoverCardSizes)[number];
@@ -41,9 +42,7 @@ export const hoverCardDefaults: {
   closeDelay: number;
 } = {
   size: '2',
-  align: 'start',
-  sideOffset: 8,
-  collisionPadding: 10,
+  ...popperPositioningDefaults,
   delay: 200,
   closeDelay: 150,
 };

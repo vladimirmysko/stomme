@@ -24,6 +24,7 @@ export * from './components/icon-button';
 export * from './components/inset';
 export * from './components/kbd';
 export * from './components/link';
+export * from './components/popover';
 export * from './components/quote';
 export * from './components/radio';
 export * from './components/radio-cards';

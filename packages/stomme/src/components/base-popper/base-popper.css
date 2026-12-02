@@ -1,0 +1,63 @@
+/*
+ * What Radix Themes' popper content (`rt-PopperContent`) shares: the panel and
+ * its entrance. Radix animates with keyframes per side; here they are
+ * transitions on Base UI's `data-starting-style` / `data-ending-style`, with
+ * Radix's offsets and timings. Each component adds its padding, corner radius,
+ * shadow and width.
+ */
+@layer stomme.components {
+  .st-PopperContent {
+    position: relative;
+    box-sizing: border-box;
+    overflow: auto;
+    background-color: var(--color-panel-solid);
+    outline: none;
+    transform-origin: var(--transform-origin);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .st-PopperContent {
+      /* Where the content comes from: 4px towards the anchor. */
+      --st-popper-from-x: 0px;
+      --st-popper-from-y: 0px;
+
+      transition-property: opacity, transform;
+      transition-duration: 160ms;
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .st-PopperContent:where([data-side='top']) {
+      --st-popper-from-y: 4px;
+    }
+
+    .st-PopperContent:where([data-side='bottom']) {
+      --st-popper-from-y: -4px;
+    }
+
+    .st-PopperContent:where([data-side='left']) {
+      --st-popper-from-x: 4px;
+    }
+
+    .st-PopperContent:where([data-side='right']) {
+      --st-popper-from-x: -4px;
+    }
+
+    /* The inline sides flip in right-to-left text: `--stomme-rtl` is 0 or 1. */
+    .st-PopperContent:where([data-side='inline-start']) {
+      --st-popper-from-x: calc(4px * (1 - 2 * var(--stomme-rtl, 0)));
+    }
+
+    .st-PopperContent:where([data-side='inline-end']) {
+      --st-popper-from-x: calc(-4px * (1 - 2 * var(--stomme-rtl, 0)));
+    }
+
+    .st-PopperContent:where([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      transform: translate(var(--st-popper-from-x), var(--st-popper-from-y)) scale(0.97);
+    }
+
+    .st-PopperContent:where([data-ending-style]) {
+      transition-duration: 100ms;
+    }
+  }
+}

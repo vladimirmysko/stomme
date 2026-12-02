@@ -63,7 +63,7 @@ describe('HoverCard', () => {
 
   it('styles the popup at size 2 by default and takes size and the width props', () => {
     const { rerender } = render(<Example root={{ defaultOpen: true }} />);
-    expect(popup()?.className).toBe('st-HoverCardPopup st-r-size-2');
+    expect(popup()?.className).toBe('st-PopperContent st-HoverCardPopup st-r-size-2');
     rerender(
       <Example
         root={{ defaultOpen: true }}
@@ -71,7 +71,9 @@ describe('HoverCard', () => {
       />,
     );
     const card = popup();
-    expect(card?.className).toBe('st-HoverCardPopup st-r-size-1 md:st-r-size-3 st-r-max-w mine');
+    expect(card?.className).toBe(
+      'st-PopperContent st-HoverCardPopup st-r-size-1 md:st-r-size-3 st-r-max-w mine',
+    );
     expect(card?.style.getPropertyValue('--st-max-w')).toBe('300px');
   });
 
