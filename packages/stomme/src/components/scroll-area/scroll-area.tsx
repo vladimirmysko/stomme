@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  ScrollArea as UIScrollArea,
-  ScrollAreaContent,
-  ScrollAreaCorner,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-  ScrollAreaViewport,
-} from '@ui-sdk/react/scroll-area';
+import { ScrollArea as BaseUIScrollArea } from '@base-ui/react/scroll-area';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
@@ -25,13 +18,20 @@ import {
 } from './scroll-area.props';
 
 /*
- * Radix Themes' ScrollArea on ui-sdk's parts: a native scroll container with
- * thin overlay scrollbars. ui-sdk decides when a bar shows, by `type` and
- * `scrollHideDelay`, as Radix does. Table.Root wraps its table in one, as in
- * Radix. See docs/decisions/0015-table.md and 0021-scroll-area.md.
+ * Radix Themes' ScrollArea on Base UI's parts: a native scroll container with
+ * thin overlay scrollbars. Table.Root wraps its table in one, as in Radix.
+ * See docs/decisions/0015-table.md and 0021-scroll-area.md.
  */
 
-type RootProps = React.ComponentProps<typeof UIScrollArea>;
+/**
+ * How long Base UI keeps a scrollbar `data-scrolling` after the last scroll
+ * event (its internal `SCROLL_TIMEOUT`). The `scroll` type's hide delay counts
+ * from the last scroll event, as in Radix, so this much of it has passed by
+ * the time the attribute goes.
+ */
+const baseUIScrollTimeout = 500;
+
+type RootProps = BaseUIScrollArea.Root.Props;
 
 type ScrollAreaOwnProps = MarginProps & {
   /** `1` to `3`, responsive: the scrollbars' thickness, 4, 8 or 12px. `1` by default. */
@@ -51,7 +51,8 @@ type ScrollAreaOwnProps = MarginProps & {
   type?: ScrollAreaType | undefined;
   /**
    * Milliseconds the scrollbars stay after the pointer leaves (`hover`) or
-   * scrolling stops (`scroll`). `0` for `hover`, `600` for `scroll`.
+   * scrolling stops (`scroll`). `0` for `hover`, `600` for `scroll`; under
+   * `scroll` it is at least 500, Base UI's scrolling timeout.
    */
   scrollHideDelay?: number | undefined;
   /** Classes of the root, after Stomme's. */
@@ -63,15 +64,10 @@ type ScrollAreaOwnProps = MarginProps & {
 };
 
 export interface ScrollAreaProps
-  extends
-    Omit<React.ComponentProps<typeof ScrollAreaViewport>, keyof ScrollAreaOwnProps | 'children'>,
-    ScrollAreaOwnProps {
-  /** The content, in the viewport. */
-  children?: React.ReactNode;
-}
+  extends Omit<BaseUIScrollArea.Viewport.Props, keyof ScrollAreaOwnProps>, ScrollAreaOwnProps {}
 
 /**
- * A native scroll container with thin overlay scrollbars, built on ui-sdk's
+ * A native scroll container with thin overlay scrollbars, built on Base UI's
  * ScrollArea. As in Radix, `className`, `style`, `render` and the margins go to
  * the root, which fills its container; `ref` and every other prop go to the
  * viewport, the element that scrolls.
@@ -103,45 +99,67 @@ export function ScrollArea(props: ScrollAreaProps): React.ReactElement {
     scrollAreaScrollbarPropDefs,
     classNames('st-ScrollAreaScrollbar', `st-type-${type}`),
   );
+  const hideDelay = Math.max(
+    0,
+    type === 'scroll' ? scrollHideDelay - baseUIScrollTimeout : scrollHideDelay,
+  );
+  const scrollbarStyle =
+    hideDelay > 0
+      ? ({ '--scrollarea-scroll-hide-delay': `${hideDelay}ms` } as React.CSSProperties)
+      : undefined;
+  const keepMounted = type === 'always';
+
   return (
-    <UIScrollArea
-      type={type}
-      scrollHideDelay={scrollHideDelay}
+    <BaseUIScrollArea.Root
       render={render}
       className={mergeClassName(rootClassName, className)}
       style={mergeStyle(rootStyle, style)}
     >
-      <ScrollAreaViewport
+      <BaseUIScrollArea.Viewport
         {...viewportProps}
-        // An axis without a scrollbar is clipped; see scroll-area.css.
-        className={classNames('st-ScrollAreaViewport', `st-scrollbars-${scrollbars}`)}
+        className="st-ScrollAreaViewport"
+        // Base UI sets `overflow: scroll` inline; an axis without a scrollbar
+        // is clipped instead, as Radix's viewport does.
+        style={
+          scrollbars === 'vertical'
+            ? { overflowX: 'hidden' }
+            : scrollbars === 'horizontal'
+              ? { overflowY: 'hidden' }
+              : undefined
+        }
       >
         {/* At least as wide as the viewport, wider when the children can't
-            shrink to fit. ui-sdk watches its size to move the thumbs. */}
-        <ScrollAreaContent className="st-ScrollAreaContent">{children}</ScrollAreaContent>
-      </ScrollAreaViewport>
+            shrink to fit. Base UI watches its size to move the thumbs. */}
+        <BaseUIScrollArea.Content className="st-ScrollAreaContent">
+          {children}
+        </BaseUIScrollArea.Content>
+      </BaseUIScrollArea.Viewport>
       {/* The viewport's focus ring, as in Radix: a positioned sibling, so it is
           painted over whatever fills the viewport's edges (a table's cells). */}
       <div className="st-ScrollAreaViewportFocusRing" />
       {scrollbars !== 'vertical' && (
-        <ScrollAreaScrollbar
+        <BaseUIScrollArea.Scrollbar
           orientation="horizontal"
+          keepMounted={keepMounted}
           className={scrollbar.className}
+          style={scrollbarStyle}
           data-radius={radius}
         >
-          <ScrollAreaThumb className="st-ScrollAreaThumb" />
-        </ScrollAreaScrollbar>
+          <BaseUIScrollArea.Thumb className="st-ScrollAreaThumb" />
+        </BaseUIScrollArea.Scrollbar>
       )}
       {scrollbars !== 'horizontal' && (
-        <ScrollAreaScrollbar
+        <BaseUIScrollArea.Scrollbar
           orientation="vertical"
+          keepMounted={keepMounted}
           className={scrollbar.className}
+          style={scrollbarStyle}
           data-radius={radius}
         >
-          <ScrollAreaThumb className="st-ScrollAreaThumb" />
-        </ScrollAreaScrollbar>
+          <BaseUIScrollArea.Thumb className="st-ScrollAreaThumb" />
+        </BaseUIScrollArea.Scrollbar>
       )}
-      {scrollbars === 'both' && <ScrollAreaCorner className="st-ScrollAreaCorner" />}
-    </UIScrollArea>
+      {scrollbars === 'both' && <BaseUIScrollArea.Corner className="st-ScrollAreaCorner" />}
+    </BaseUIScrollArea.Root>
   );
 }
