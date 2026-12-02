@@ -28,8 +28,8 @@
     outline-offset: 2px;
   }
 
-  /* Over the fallback rather than beside it: ui-sdk keeps the image in the DOM
-     while the fallback still shows. */
+  /* Over the fallback rather than beside it: a lazy image (Base UI's
+     `keepMounted`) is in the DOM while the fallback still shows. */
   .st-AvatarImage {
     position: absolute;
     inset: 0;
@@ -37,6 +37,13 @@
     height: 100%;
     object-fit: cover;
     border-radius: inherit;
+  }
+
+  /* A lazy image that hasn't loaded, or failed: Base UI hides it from screen
+     readers (also before hydration, when no data attribute says why). It stays
+     laid out, so the browser still loads it when it nears the viewport. */
+  .st-AvatarImage:where([aria-hidden='true']) {
+    opacity: 0;
   }
 
   .st-AvatarFallback {

@@ -55,7 +55,7 @@
     }
   }
 
-  .st-Kbd:where(.st-variant-classic):where(:any-link, button):where([data-open]) {
+  .st-Kbd:where(.st-variant-classic):where(:any-link, button):where([data-popup-open]) {
     transition-duration: 40ms, 40ms;
     background-color: var(--color-background);
     box-shadow:
@@ -63,7 +63,9 @@
       0 0 0 0.05em var(--gray-a5);
   }
 
-  .st-Kbd:where(.st-variant-classic):where(:any-link, button):where(:active:not([data-open])) {
+  .st-Kbd:where(.st-variant-classic):where(:any-link, button):where(
+      :active:not([data-popup-open])
+    ) {
     padding-top: 0.05em;
     padding-bottom: 0;
     transition-duration: 40ms, 40ms;
@@ -85,11 +87,11 @@
     }
   }
 
-  .st-Kbd:where(.st-variant-soft):where(:any-link, button):where([data-open]) {
+  .st-Kbd:where(.st-variant-soft):where(:any-link, button):where([data-popup-open]) {
     background-color: var(--gray-a4);
   }
 
-  .st-Kbd:where(.st-variant-soft):where(:any-link, button):where(:active:not([data-open])) {
+  .st-Kbd:where(.st-variant-soft):where(:any-link, button):where(:active:not([data-popup-open])) {
     background-color: var(--gray-a5);
   }
 }

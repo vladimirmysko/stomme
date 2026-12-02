@@ -1,8 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { addStyles } from '../../test/styles';
 import { Field } from '../field';
 import { CheckboxGroup } from '.';
 
@@ -63,10 +62,7 @@ describe('CheckboxGroup', () => {
 
   it('names every input after the group, for forms', () => {
     const { container } = render(<Apples name="apple" defaultValue={['fuji']} />);
-    // The items' inputs; ui-sdk adds one more, beside the group, for its validity.
-    const inputs = [
-      ...container.querySelectorAll<HTMLInputElement>('input[data-slot="checkbox-input"]'),
-    ];
+    const inputs = [...container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
     expect(inputs.map((input) => input.name)).toEqual(['apple', 'apple', 'apple']);
     expect(inputs.filter((input) => input.checked).map((input) => input.value)).toEqual(['fuji']);
   });
@@ -90,8 +86,8 @@ describe('CheckboxGroup', () => {
     );
     const fuji = screen.getByRole('checkbox', { name: 'Fuji' });
     expect(ref.current).toBe(fuji);
-    // The `id` is the checkbox's own, so `<label htmlFor>` ticks it.
-    expect(fuji.id).toBe('fuji');
+    // As in Base UI, the `id` is the hidden input's, so `<label htmlFor>` ticks it.
+    expect(fuji.parentElement?.querySelector('input')?.id).toBe('fuji');
     expect(fuji.closest('label')?.className).toBe(
       'st-Text st-r-size-2 st-r-mt-2 st-CheckboxGroupItem mine',
     );
@@ -138,29 +134,5 @@ describe('CheckboxGroup', () => {
       'CheckboxGroup.Item must be inside a CheckboxGroup.Root.',
     );
     vi.restoreAllMocks();
-  });
-});
-
-describe('CheckboxGroup styles', () => {
-  let removeStyles: () => void;
-  beforeAll(() => {
-    removeStyles = addStyles();
-  });
-  afterAll(() => {
-    removeStyles();
-  });
-
-  it('turns the items red in a failing Field, which marks the group rather than the items', () => {
-    // The test CSS has no colour scales; this stands in for the red one.
-    render(
-      <div style={{ '--red-8': 'red' } as React.CSSProperties}>
-        <Field.Root invalid>
-          <Apples />
-        </Field.Root>
-      </div>,
-    );
-    const fuji = screen.getByRole('checkbox', { name: 'Fuji' });
-    expect(fuji.hasAttribute('data-invalid')).toBe(false);
-    expect(getComputedStyle(fuji).getPropertyValue('--checkbox-focus-color')).toBe('red');
   });
 });

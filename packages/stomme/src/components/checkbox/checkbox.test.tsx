@@ -18,7 +18,7 @@ describe('Checkbox', () => {
   it('renders an unticked surface size 2 checkbox, with a hidden input beside it', () => {
     const { container } = render(<Checkbox aria-label="Agree" />);
     const checkbox = screen.getByRole('checkbox', { name: 'Agree' });
-    expect(checkbox.tagName).toBe('BUTTON');
+    expect(checkbox.tagName).toBe('SPAN');
     expect(checkbox.className).toBe('st-BaseCheckbox st-Checkbox st-variant-surface st-r-size-2');
     expect(checkbox.getAttribute('aria-checked')).toBe('false');
     expect(checkbox.hasAttribute('data-unchecked')).toBe(true);
@@ -59,7 +59,7 @@ describe('Checkbox', () => {
   });
 
   it('shows a dash when indeterminate', () => {
-    render(<Checkbox aria-label="All" checked="indeterminate" />);
+    render(<Checkbox aria-label="All" indeterminate />);
     const checkbox = screen.getByRole('checkbox');
     expect(checkbox.getAttribute('aria-checked')).toBe('mixed');
     expect(checkbox.hasAttribute('data-indeterminate')).toBe(true);

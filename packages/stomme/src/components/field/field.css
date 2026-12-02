@@ -1,8 +1,8 @@
 /*
- * Field: ui-sdk's Field parts, with Radix Themes' TextField as the control.
+ * Field: Base UI's Field parts, with Radix Themes' TextField as the control.
  *
  * `.st-FieldControl` is the box (Radix's TextFieldRoot), `.st-FieldInput` the
- * input in it, `.st-FieldSlot` the slots beside it. ui-sdk puts the field's
+ * input in it, `.st-FieldSlot` the slots beside it. Base UI puts the field's
  * state on the input (`data-invalid`, `data-disabled`, …), so the box reads it
  * through `:has()`. Sizes come from the size utilities as `--field-*`
  * properties. Physical sides in Radix are logical here, so slots and padding
@@ -309,9 +309,8 @@
     color: var(--accent-a11);
   }
 
-  /* Invalid: ui-sdk marks the input once a submit finds it invalid, or when
-     the Field's `invalid` says so. In red, like Field.Error. A disabled or
-     read-only input isn't validated. */
+  /* Invalid: Base UI marks the input once validation fails. In red, like
+     Field.Error. A disabled or read-only input isn't validated. */
 
   .st-FieldControl:where(:has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))) {
     --field-selection-color: var(--red-a5);

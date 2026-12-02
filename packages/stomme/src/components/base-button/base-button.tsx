@@ -1,6 +1,6 @@
 'use client';
 
-import { Button as UIButton } from '@ui-sdk/react/button';
+import { Button as BaseUIButton } from '@base-ui/react/button';
 import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -16,10 +16,8 @@ import { VisuallyHidden } from '../visually-hidden/visually-hidden';
 import { buttonSpinnerSizes, type ButtonSize, type ButtonVariant } from './base-button.props';
 
 export type BaseButtonOwnProps = MarginProps & {
-  /** An `HTMLElement`, since `render` may swap the `button` for another element. */
+  /** As in Base UI: an `HTMLElement`, since `render` may swap the `button` for another element. */
   ref?: React.Ref<HTMLElement> | undefined;
-  /** The label, and any icons; not a function of state, since `loading` wraps it. */
-  children?: React.ReactNode;
   /** `1` to `4`, responsive. */
   size?: Responsive<ButtonSize> | undefined;
   /** `solid` by default. */
@@ -39,9 +37,7 @@ export type BaseButtonOwnProps = MarginProps & {
 };
 
 export interface BaseButtonProps
-  extends
-    Omit<React.ComponentProps<typeof UIButton>, keyof BaseButtonOwnProps>,
-    BaseButtonOwnProps {}
+  extends Omit<BaseUIButton.Props, keyof BaseButtonOwnProps>, BaseButtonOwnProps {}
 
 interface BaseButtonConfig {
   /** The button's own class, e.g. `st-Button`. */
@@ -52,10 +48,9 @@ interface BaseButtonConfig {
 }
 
 /**
- * ui-sdk's Button with the props and look of Radix Themes' BaseButton. ui-sdk
- * supplies the behaviour (keyboard, `disabled`, `focusableWhenDisabled`, links
- * and other elements through `render`) and the `data-disabled` attribute the
- * styles key off.
+ * Base UI's Button with the props and look of Radix Themes' BaseButton. Base UI
+ * supplies the behaviour (keyboard, `disabled`, `focusableWhenDisabled`,
+ * `nativeButton`) and the `data-disabled` attribute the styles key off.
  */
 export function BaseButton(props: BaseButtonProps & BaseButtonConfig): React.ReactElement {
   const {
@@ -93,12 +88,9 @@ export function BaseButton(props: BaseButtonProps & BaseButtonConfig): React.Rea
       loading && 'st-loading',
     ),
   );
-  const { ref, ...buttonProps } = own;
   return (
-    <UIButton
-      {...buttonProps}
-      // ui-sdk types it for a `button`; through `render` it may be another element.
-      ref={ref as React.Ref<HTMLButtonElement> | undefined}
+    <BaseUIButton
+      {...own}
       className={mergeClassName(own.className, className)}
       style={mergeStyle(own.style, style)}
       disabled={disabled}
@@ -121,6 +113,6 @@ export function BaseButton(props: BaseButtonProps & BaseButtonConfig): React.Rea
       ) : (
         children
       )}
-    </UIButton>
+    </BaseUIButton>
   );
 }

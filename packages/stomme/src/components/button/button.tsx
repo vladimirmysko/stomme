@@ -9,9 +9,10 @@ import { buttonDefaults, buttonPropDefs } from './button.props';
 export type ButtonProps = BaseButtonProps;
 
 /**
- * A button with a label, and optionally icons beside it. Built on ui-sdk's
+ * A button with a label, and optionally icons beside it. Built on Base UI's
  * Button: it renders a `button` with `type="button"`. Pass `type="submit"` to
- * submit a form, and `render={<a href="…" />}` for a link or another element.
+ * submit a form, and `render={<div />}` with `nativeButton={false}` for another
+ * element.
  *
  * A Stomme icon at the start or end is aligned optically: the padding on its
  * side is measured to the drawing, not to the icon's frame.

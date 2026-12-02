@@ -62,7 +62,7 @@ describe('Button', () => {
     expect(button.style.color).toBe('red');
   });
 
-  it('is disabled through ui-sdk, with the data attribute the styles use', () => {
+  it('is disabled through Base UI, with the data attribute the styles use', () => {
     const onClick = vi.fn();
     render(
       <Button disabled onClick={onClick}>
@@ -119,7 +119,7 @@ describe('Button', () => {
   it('forwards its ref and renders another element through render', () => {
     const ref = React.createRef<HTMLElement>();
     render(
-      <Button ref={ref} render={<div />}>
+      <Button ref={ref} render={<div />} nativeButton={false}>
         Div
       </Button>,
     );
@@ -127,18 +127,6 @@ describe('Button', () => {
     expect(button.tagName).toBe('DIV');
     expect(ref.current).toBe(button);
     expect(button.getAttribute('tabindex')).toBe('0');
-  });
-
-  it('renders a link through render, which disabled keeps from navigating', () => {
-    render(
-      <Button disabled render={<a href="/docs" />}>
-        Docs
-      </Button>,
-    );
-    const link = screen.getByText('Docs');
-    expect(link.tagName).toBe('A');
-    expect(link.hasAttribute('data-disabled')).toBe(true);
-    expect(link.getAttribute('aria-disabled')).toBe('true');
   });
 
   it('submits a form with type="submit"', () => {

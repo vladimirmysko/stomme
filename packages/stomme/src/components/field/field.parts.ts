@@ -5,10 +5,12 @@ export {
   FieldLabel as Label,
   FieldRoot as Root,
   FieldSlot as Slot,
+  FieldValidity as Validity,
   type FieldControlProps as ControlProps,
   type FieldDescriptionProps as DescriptionProps,
   type FieldErrorProps as ErrorProps,
   type FieldLabelProps as LabelProps,
   type FieldRootProps as RootProps,
   type FieldSlotProps as SlotProps,
+  type FieldValidityProps as ValidityProps,
 } from './field';

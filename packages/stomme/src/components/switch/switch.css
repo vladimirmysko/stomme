@@ -1,5 +1,5 @@
 /*
- * Ported from Radix Themes' Switch. Radix's `data-state` becomes ui-sdk's
+ * Ported from Radix Themes' Switch. Radix's `data-state` becomes Base UI's
  * `data-checked` / `data-unchecked`, on the root and the thumb alike. The
  * track is the root's `::before`: a gradient twice its width plus the thumb's,
  * the accent half on the left, slid into view when checked. Everything is
@@ -8,7 +8,8 @@
  * `--switch-border-radius`; the tokens are in tokens/base.css.
  */
 @layer stomme.components {
-  /* ui-sdk renders a `button`, which starts from no browser styles. */
+  /* A switch rendered as a `button` (Base UI's `nativeButton`) starts from no
+     browser styles. */
   :where(.st-SwitchRoot):where(button) {
     all: unset;
   }
@@ -60,9 +61,9 @@
     background-position: 0%;
   }
 
-  /* A read-only switch still matches `:active` when pressed, where Radix's
-     doesn't react; the disabled rules below override it, the read-only ones
-     are left out here. */
+  /* A `span` matches `:active` even when disabled or read-only, where Radix's
+     `button` doesn't react; the disabled rules below override it, the
+     read-only ones are left out here. */
   .st-SwitchRoot:where(:active:not([data-readonly]))::before {
     transition-duration: 30ms;
   }

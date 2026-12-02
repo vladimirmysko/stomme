@@ -2,12 +2,13 @@
  * Ported from Radix Themes' BaseRadio, shared by Radio and RadioGroup. The
  * circle is the root's `::before`, the dot its `::after`, shown while checked;
  * there is no indicator element. Radix's `:checked`, `data-state` and
- * `:disabled` become ui-sdk's `data-checked`, `data-unchecked` and
+ * `:disabled` become Base UI's `data-checked`, `data-unchecked` and
  * `data-disabled`. Sizes come from the size utilities (base-radio.props.ts),
  * which set `--radio-size`.
  */
 @layer stomme.components {
-  /* ui-sdk renders a `button`, which starts from no browser styles. */
+  /* A radio rendered as a `button` (Base UI's `nativeButton`) starts from no
+     browser styles. */
   :where(.st-BaseRadio):where(button) {
     all: unset;
   }
@@ -145,21 +146,20 @@
   }
 
   /* Invalid, in a Field: red, as Field.Control and Checkbox are
-     (docs/decisions/0009-field.md). Radix Themes has no invalid state.
-     ui-sdk marks a group invalid but not its items, hence the ancestor. */
+     (docs/decisions/0009-field.md). Radix Themes has no invalid state. */
 
-  .st-BaseRadio:where(:is([data-invalid], [data-invalid] *):not([data-disabled], [data-readonly])) {
+  .st-BaseRadio:where([data-invalid]:not([data-disabled], [data-readonly])) {
     --radio-focus-color: var(--red-8);
   }
 
   .st-BaseRadio:where(.st-variant-surface):where(
-      :is([data-invalid], [data-invalid] *)[data-unchecked]:not([data-disabled], [data-readonly])
+      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
     )::before {
     box-shadow: inset 0 0 0 1px var(--red-a8);
   }
 
   .st-BaseRadio:where(.st-variant-classic):where(
-      :is([data-invalid], [data-invalid] *)[data-unchecked]:not([data-disabled], [data-readonly])
+      [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])
     )::before {
     box-shadow:
       inset 0 0 0 1px var(--red-a8),
@@ -167,13 +167,13 @@
   }
 
   .st-BaseRadio:where(.st-variant-soft):where(
-      :is([data-invalid], [data-invalid] *):not([data-disabled], [data-readonly])
+      [data-invalid]:not([data-disabled], [data-readonly])
     )::before {
     background-color: var(--red-a4);
   }
 
   .st-BaseRadio:where(.st-variant-soft):where(
-      :is([data-invalid], [data-invalid] *):not([data-disabled], [data-readonly])
+      [data-invalid]:not([data-disabled], [data-readonly])
     )::after {
     background-color: var(--red-a11);
   }

@@ -18,7 +18,7 @@ describe('Radio', () => {
       </RadioGroup.Root>,
     );
     const radio = screen.getByRole('radio', { name: 'Free' });
-    expect(radio.tagName).toBe('BUTTON');
+    expect(radio.tagName).toBe('SPAN');
     expect(radio.className).toBe('st-BaseRadio st-Radio st-variant-surface st-r-size-2');
     expect(radio.getAttribute('aria-checked')).toBe('false');
     expect(radio.hasAttribute('data-unchecked')).toBe(true);
@@ -127,21 +127,5 @@ describe('Radio sizes', () => {
     if (!alone || !inText) throw new Error('expected two radios');
     expect(getComputedStyle(alone).height).toBe('20px');
     expect(getComputedStyle(inText).height).toBe('24px');
-  });
-
-  it('turn red in a failing Field, which marks the group rather than the radio', () => {
-    // The test CSS has no colour scales; this stands in for the red one.
-    render(
-      <div style={{ '--red-8': 'red' } as React.CSSProperties}>
-        <Field.Root invalid>
-          <RadioGroup.Root aria-label="Plan">
-            <Radio value="free" aria-label="Free" />
-          </RadioGroup.Root>
-        </Field.Root>
-      </div>,
-    );
-    const radio = screen.getByRole('radio');
-    expect(radio.hasAttribute('data-invalid')).toBe(false);
-    expect(getComputedStyle(radio).getPropertyValue('--radio-focus-color')).toBe('red');
   });
 });

@@ -1,6 +1,7 @@
 'use client';
 
-import { Radio as UIRadio, RadioGroup as UIRadioGroup } from '@ui-sdk/react/radio';
+import { Radio as BaseUIRadio } from '@base-ui/react/radio';
+import { RadioGroup as BaseUIRadioGroup } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -20,7 +21,7 @@ import {
 } from './radio-cards.props';
 
 /*
- * ui-sdk's RadioGroup laid out as a Grid of cards, with the parts, props and
+ * Base UI's RadioGroup laid out as a Grid of cards, with the parts, props and
  * look of Radix Themes' RadioCards. Each card is the radio itself: no circle,
  * an outline when checked. See docs/decisions/0020-radio.md.
  */
@@ -49,20 +50,18 @@ type RadioCardsRootOwnProps = MarginProps &
     highContrast?: boolean | undefined;
   };
 
-export interface RadioCardsRootProps<Value extends string = string>
+export interface RadioCardsRootProps<Value = unknown>
   extends
-    Omit<React.ComponentProps<typeof UIRadioGroup<Value>>, keyof RadioCardsRootOwnProps>,
+    Omit<BaseUIRadioGroup.Props<Value>, keyof RadioCardsRootOwnProps>,
     RadioCardsRootOwnProps {}
 
 /**
- * A set of radios presented as cards: ui-sdk's RadioGroup, a `div` with
+ * A set of radios presented as cards: Base UI's RadioGroup, a `div` with
  * `role="radiogroup"`, laid out as a Grid. `columns` (a track count or any
  * `grid-template-columns`) and `gap` are responsive; by default the cards are
  * at least 160px wide and `4` (16px) apart.
  */
-export function RadioCardsRoot<Value extends string = string>(
-  props: RadioCardsRootProps<Value>,
-): React.ReactElement {
+export function RadioCardsRoot<Value>(props: RadioCardsRootProps<Value>): React.ReactElement {
   const {
     className,
     style,
@@ -94,7 +93,7 @@ export function RadioCardsRoot<Value extends string = string>(
   );
   return (
     <RadioCardsContext.Provider value={true}>
-      <UIRadioGroup<Value>
+      <BaseUIRadioGroup<Value>
         {...own}
         className={mergeClassName(own.className, className)}
         style={mergeStyle(own.style, style)}
@@ -106,20 +105,20 @@ export function RadioCardsRoot<Value extends string = string>(
 // Item
 
 type RadioCardsItemOwnProps = MarginProps & {
-  /** An `HTMLElement`, since `render` may swap the `button` for another element. */
+  /** As in Base UI: an `HTMLElement`, since `render` may swap the `span` for another element. */
   ref?: React.Ref<HTMLElement> | undefined;
   /** Identifies the card: the group's value while the card is checked. */
-  value: string;
+  value: unknown;
 };
 
 export interface RadioCardsItemProps
   extends
-    Omit<React.ComponentProps<typeof UIRadio>, keyof RadioCardsItemOwnProps>,
+    Omit<BaseUIRadio.Root.Props<unknown>, keyof RadioCardsItemOwnProps>,
     RadioCardsItemOwnProps {}
 
 /**
- * A card in a `RadioCards.Root`, and the radio itself: ui-sdk's Radio, a
- * `button` with `role="radio"` holding the children, outlined while checked.
+ * A card in a `RadioCards.Root`, and the radio itself: Base UI's Radio, a
+ * `span` with `role="radio"` holding the children, outlined while checked.
  * Every prop goes to it.
  */
 export function RadioCardsItem(props: RadioCardsItemProps): React.ReactElement {
@@ -132,12 +131,9 @@ export function RadioCardsItem(props: RadioCardsItemProps): React.ReactElement {
     marginPropDefs,
     'st-BaseCard st-RadioCardsItem',
   );
-  const { ref, ...radioProps } = own;
   return (
-    <UIRadio
-      {...radioProps}
-      // ui-sdk types it for a `button`; through `render` it may be another element.
-      ref={ref as React.Ref<HTMLButtonElement> | undefined}
+    <BaseUIRadio.Root
+      {...own}
       className={mergeClassName(own.className, className)}
       style={mergeStyle(own.style, style)}
     />

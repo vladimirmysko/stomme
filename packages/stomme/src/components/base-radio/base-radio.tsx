@@ -1,6 +1,6 @@
 'use client';
 
-import { Radio as UIRadio } from '@ui-sdk/react/radio';
+import { Radio as BaseUIRadio } from '@base-ui/react/radio';
 import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -19,7 +19,7 @@ import {
 const propDefs = { ...baseRadioPropDefs, ...marginPropDefs };
 
 export type BaseRadioOwnProps = MarginProps & {
-  /** An `HTMLElement`, since `render` may swap the `button` for another element. */
+  /** As in Base UI: an `HTMLElement`, since `render` may swap the `span` for another element. */
   ref?: React.Ref<HTMLElement> | undefined;
   /** `1` to `3`, responsive: a 14px, 16px or 20px circle. `2` by default. */
   size?: Responsive<RadioSize> | undefined;
@@ -33,7 +33,7 @@ export type BaseRadioOwnProps = MarginProps & {
 
 export interface BaseRadioProps
   extends
-    Omit<React.ComponentProps<typeof UIRadio>, keyof BaseRadioOwnProps | 'children'>,
+    Omit<BaseUIRadio.Root.Props<unknown>, keyof BaseRadioOwnProps | 'children'>,
     BaseRadioOwnProps {}
 
 /**
@@ -69,12 +69,9 @@ export function BaseRadio(
       highContrast && 'st-high-contrast',
     ),
   );
-  const { ref, ...radioProps } = own;
   return (
-    <UIRadio
-      {...radioProps}
-      // ui-sdk types it for a `button`; through `render` it may be another element.
-      ref={ref as React.Ref<HTMLButtonElement> | undefined}
+    <BaseUIRadio.Root
+      {...own}
       className={mergeClassName(own.className, className)}
       style={mergeStyle(own.style, style)}
     />

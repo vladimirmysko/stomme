@@ -7,6 +7,39 @@ import { addStyles } from '../../test/styles';
 import { Avatar } from './avatar';
 import { avatarPropDefs, avatarSizes } from './avatar.props';
 
+/*
+ * jsdom loads no images. Base UI preloads through `window.Image`; this one
+ * settles when the test says so, as `load` or `error`.
+ */
+class FakeImage {
+  static last: FakeImage | undefined;
+  onload: (() => void) | null = null;
+  onerror: (() => void) | null = null;
+  complete = false;
+  naturalWidth = 0;
+  src = '';
+  srcset = '';
+  sizes = '';
+  crossOrigin: string | null = null;
+  referrerPolicy = '';
+  constructor() {
+    FakeImage.last = this;
+  }
+  static settle(outcome: 'load' | 'error') {
+    act(() => {
+      if (outcome === 'load') FakeImage.last?.onload?.();
+      else FakeImage.last?.onerror?.();
+    });
+  }
+}
+
+const RealImage = window.Image;
+beforeAll(() => {
+  window.Image = FakeImage as unknown as typeof window.Image;
+});
+afterAll(() => {
+  window.Image = RealImage;
+});
 afterEach(cleanup);
 
 const src = 'https://example.com/ada.png';
@@ -19,7 +52,7 @@ describe('Avatar', () => {
     expect(root.className).toBe('st-Avatar st-variant-soft st-r-size-3');
     const fallback = screen.getByText('A');
     expect(fallback.className).toBe('st-AvatarFallback st-one-letter');
-    expect(screen.queryByRole('img')).toBeNull();
+    expect(container.querySelector('img')).toBeNull();
   });
 
   it('sizes one and two letters, and counts an emoji as one', () => {
@@ -61,36 +94,43 @@ describe('Avatar', () => {
     const { container } = render(
       <Avatar src={src} alt="Ada" fallback="A" onLoadingStatusChange={onLoadingStatusChange} />,
     );
-    // jsdom loads no images: the test fires the image's `load` or `error`.
-    const image = container.querySelector('img') as HTMLImageElement;
-    expect(image.getAttribute('src')).toBe(src);
+    expect(FakeImage.last?.src).toBe(src);
+    const placeholder = container.querySelector('.st-AvatarFallback');
+    expect(placeholder?.textContent).toBe('');
+    expect(container.querySelector('img')).toBeNull();
+
+    FakeImage.settle('load');
+    const image = screen.getByRole('img', { name: 'Ada' });
     expect(image.className).toBe('st-AvatarImage');
+    expect(image.getAttribute('src')).toBe(src);
+    expect(container.querySelector('.st-AvatarFallback')).toBeNull();
+    expect(onLoadingStatusChange.mock.calls).toEqual([['loading'], ['loaded']]);
+  });
+
+  it('shows the fallback when the image fails', () => {
+    const { container } = render(<Avatar src={src} alt="Ada" fallback="A" />);
+    FakeImage.settle('error');
+    expect(screen.getByText('A').className).toBe('st-AvatarFallback st-one-letter');
+    expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('loads a lazy image in place, hidden until it has loaded', () => {
+    const { container } = render(<Avatar src={src} alt="Ada" loading="lazy" fallback="A" />);
+    const image = screen.getByRole('img', { hidden: true });
+    expect(image.getAttribute('loading')).toBe('lazy');
     expect(image.getAttribute('aria-hidden')).toBe('true');
     expect(container.querySelector('.st-AvatarFallback')?.textContent).toBe('');
 
-    act(() => {
-      fireEvent.load(image);
-    });
-    expect(screen.getByRole('img', { name: 'Ada' })).toBe(image);
+    fireEvent.load(image);
+    expect(image.hasAttribute('aria-hidden')).toBe(false);
     expect(container.querySelector('.st-AvatarFallback')).toBeNull();
-    expect(onLoadingStatusChange.mock.calls.map(([status]) => status as string)).toEqual([
-      'loading',
-      'loaded',
-    ]);
   });
 
-  it('shows the fallback when the image fails, keeping the image hidden', () => {
-    const { container } = render(<Avatar src={src} alt="Ada" fallback="A" />);
-    act(() => {
-      fireEvent.error(container.querySelector('img') as HTMLImageElement);
-    });
-    expect(screen.getByText('A').className).toBe('st-AvatarFallback st-one-letter');
-    expect(screen.queryByRole('img')).toBeNull();
-  });
-
-  it('passes loading="lazy" to the image', () => {
+  it('shows the fallback beside a lazy image that fails', () => {
     const { container } = render(<Avatar src={src} alt="Ada" loading="lazy" fallback="A" />);
-    expect(container.querySelector('img')?.getAttribute('loading')).toBe('lazy');
+    fireEvent.error(screen.getByRole('img', { hidden: true }));
+    expect(screen.getByText('A')).toBeDefined();
+    expect(container.querySelector('img')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('gives ref, render and other props to the root', () => {

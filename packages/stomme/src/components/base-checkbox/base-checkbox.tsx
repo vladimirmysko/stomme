@@ -1,6 +1,6 @@
 'use client';
 
-import { Checkbox as UICheckbox, CheckboxIndicator } from '@ui-sdk/react/checkbox';
+import { Checkbox as BaseUICheckbox } from '@base-ui/react/checkbox';
 import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -19,7 +19,7 @@ import {
 const propDefs = { ...baseCheckboxPropDefs, ...marginPropDefs };
 
 export type BaseCheckboxOwnProps = MarginProps & {
-  /** An `HTMLElement`, since `render` may swap the `button` for another element. */
+  /** As in Base UI: an `HTMLElement`, since `render` may swap the `span` for another element. */
   ref?: React.Ref<HTMLElement> | undefined;
   /** `1` to `3`, responsive: a 14px, 16px or 20px box. `2` by default. */
   size?: Responsive<CheckboxSize> | undefined;
@@ -33,13 +33,13 @@ export type BaseCheckboxOwnProps = MarginProps & {
 
 export interface BaseCheckboxProps
   extends
-    Omit<React.ComponentProps<typeof UICheckbox>, keyof BaseCheckboxOwnProps | 'children'>,
+    Omit<BaseUICheckbox.Root.Props, keyof BaseCheckboxOwnProps | 'children'>,
     BaseCheckboxOwnProps {}
 
 /**
- * ui-sdk's Checkbox with the look of Radix Themes' BaseCheckbox: the box is
+ * Base UI's Checkbox with the look of Radix Themes' BaseCheckbox: the box is
  * the root's `::before`, the check mark (or a dash when indeterminate) is the
- * indicator. ui-sdk supplies the behaviour, the hidden `input` beside the
+ * indicator. Base UI supplies the behaviour, the hidden `input` beside the
  * root and the state attributes (`data-checked`, `data-disabled`, …).
  */
 export function BaseCheckbox(
@@ -68,19 +68,21 @@ export function BaseCheckbox(
       highContrast && 'st-high-contrast',
     ),
   );
-  const { ref, ...checkboxProps } = own;
   return (
-    <UICheckbox
-      {...checkboxProps}
-      // ui-sdk types it for a `button`; through `render` it may be another element.
-      ref={ref as React.Ref<HTMLButtonElement> | undefined}
+    <BaseUICheckbox.Root
+      {...own}
       className={mergeClassName(own.className, className)}
       style={mergeStyle(own.style, style)}
     >
-      <CheckboxIndicator className="st-BaseCheckboxIndicator">
-        {(state) => (state.indeterminate ? <ThickDividerHorizontalIcon /> : <ThickCheckIcon />)}
-      </CheckboxIndicator>
-    </UICheckbox>
+      <BaseUICheckbox.Indicator
+        className="st-BaseCheckboxIndicator"
+        render={(indicatorProps, state) => (
+          <span {...indicatorProps}>
+            {state.indeterminate ? <ThickDividerHorizontalIcon /> : <ThickCheckIcon />}
+          </span>
+        )}
+      />
+    </BaseUICheckbox.Root>
   );
 }
 

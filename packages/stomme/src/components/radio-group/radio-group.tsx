@@ -1,6 +1,6 @@
 'use client';
 
-import { RadioGroup as UIRadioGroup } from '@ui-sdk/react/radio';
+import { RadioGroup as BaseUIRadioGroup } from '@base-ui/react/radio-group';
 import * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -14,7 +14,7 @@ import { radioDefaults, type RadioSize, type RadioVariant } from '../base-radio/
 import { Text } from '../text/text';
 
 /*
- * ui-sdk's RadioGroup with the parts, props and look of Radix Themes'. The
+ * Base UI's RadioGroup with the parts, props and look of Radix Themes'. The
  * root's look reaches the items through context, as in Radix; the group is a
  * client component anyway. See docs/decisions/0020-radio.md.
  */
@@ -41,21 +41,19 @@ type RadioGroupRootOwnProps = MarginProps & {
   highContrast?: boolean | undefined;
 };
 
-export interface RadioGroupRootProps<Value extends string = string>
+export interface RadioGroupRootProps<Value = unknown>
   extends
-    Omit<React.ComponentProps<typeof UIRadioGroup<Value>>, keyof RadioGroupRootOwnProps>,
+    Omit<BaseUIRadioGroup.Props<Value>, keyof RadioGroupRootOwnProps>,
     RadioGroupRootOwnProps {}
 
 /**
  * A set of radios of which one at most is checked: a column of
- * `RadioGroup.Item`s, or `Radio`s laid out yourself. ui-sdk's RadioGroup, a
+ * `RadioGroup.Item`s, or `Radio`s laid out yourself. Base UI's RadioGroup, a
  * `div` with `role="radiogroup"`, one tab stop with arrow keys between its
  * radios. Its `value` is the checked radio's `value`; with a `name`, a form
  * submits it. Label it with `aria-labelledby` or a `Field.Label`.
  */
-export function RadioGroupRoot<Value extends string = string>(
-  props: RadioGroupRootProps<Value>,
-): React.ReactElement {
+export function RadioGroupRoot<Value>(props: RadioGroupRootProps<Value>): React.ReactElement {
   const {
     className,
     style,
@@ -76,7 +74,7 @@ export function RadioGroupRoot<Value extends string = string>(
   );
   return (
     <RadioGroupContext.Provider value={context}>
-      <UIRadioGroup<Value>
+      <BaseUIRadioGroup<Value>
         {...own}
         className={mergeClassName(own.className, className)}
         style={mergeStyle(own.style, style)}
@@ -89,7 +87,7 @@ export function RadioGroupRoot<Value extends string = string>(
 
 type RadioGroupItemOwnProps = {
   /** Identifies the item: the group's value while the item is checked. */
-  value: string;
+  value: unknown;
   /** The label. Without it, the item is the radio alone, to lay out yourself. */
   children?: React.ReactNode;
   /** Classes for the label, or for the radio when there is no label. */

@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  Field as UIField,
-  FieldDescription as UIFieldDescription,
-  FieldError as UIFieldError,
-  FieldLabel as UIFieldLabel,
-} from '@ui-sdk/react/field';
-import { Input } from '@ui-sdk/react/input';
+import { Field as BaseField } from '@base-ui/react/field';
 import { renderElement } from '@ui-sdk/react/primitive';
 import type * as React from 'react';
 
@@ -31,10 +25,9 @@ import {
 } from './field.props';
 
 /*
- * ui-sdk's Field with Radix Themes' TextField as its control, ui-sdk's Input.
- * ui-sdk supplies labelling, descriptions, native validation and the state
- * attributes (`data-invalid`, `data-disabled`, …); see
- * docs/decisions/0009-field.md.
+ * Base UI's Field with Radix Themes' TextField as its control. Base UI supplies
+ * labelling, descriptions, validation and the state attributes
+ * (`data-invalid`, `data-disabled`, …); see docs/decisions/0009-field.md.
  */
 
 // Root
@@ -47,7 +40,7 @@ const rootPropDefs: Pick<typeof gapPropDefs, 'gap'> & typeof marginPropDefs = {
 type FieldRootOwnProps = PropsOf<typeof rootPropDefs>;
 
 export interface FieldRootProps
-  extends Omit<React.ComponentProps<typeof UIField>, keyof FieldRootOwnProps>, FieldRootOwnProps {}
+  extends Omit<BaseField.Root.Props, keyof FieldRootOwnProps>, FieldRootOwnProps {}
 
 /**
  * Groups a label, a control, a description and error messages, and validates
@@ -62,7 +55,7 @@ export function FieldRoot(props: FieldRootProps): React.ReactElement {
     'st-FieldRoot',
   );
   return (
-    <UIField
+    <BaseField.Root
       {...own}
       className={mergeClassName(own.className, className)}
       style={mergeStyle(own.style, style)}
@@ -73,40 +66,34 @@ export function FieldRoot(props: FieldRootProps): React.ReactElement {
 // Label, Description and Error: text in the type scale, like Text.
 
 export interface FieldLabelProps
-  extends
-    Omit<React.ComponentProps<typeof UIFieldLabel>, keyof TypographyPartOwnProps>,
-    TypographyPartOwnProps {}
+  extends Omit<BaseField.Label.Props, keyof TypographyPartOwnProps>, TypographyPartOwnProps {}
 
 /** The control's label: a `label` at size 2, medium weight. */
 export function FieldLabel(props: FieldLabelProps): React.ReactElement {
   const { size = '2', weight = 'medium', ...rest } = props;
   return (
-    <UIFieldLabel {...typographyPartProps({ ...rest, size, weight }, 'text', 'st-FieldLabel')} />
+    <BaseField.Label {...typographyPartProps({ ...rest, size, weight }, 'text', 'st-FieldLabel')} />
   );
 }
 
 export interface FieldDescriptionProps
-  extends
-    Omit<React.ComponentProps<typeof UIFieldDescription>, keyof TypographyPartOwnProps>,
-    TypographyPartOwnProps {}
+  extends Omit<BaseField.Description.Props, keyof TypographyPartOwnProps>, TypographyPartOwnProps {}
 
 /**
- * A hint about the control, which ui-sdk links to it with
+ * A hint about the control, which Base UI links to it with
  * `aria-describedby`: a `p` at size 2, in gray.
  */
 export function FieldDescription(props: FieldDescriptionProps): React.ReactElement {
   const { size = '2', ...rest } = props;
   return (
-    <UIFieldDescription
+    <BaseField.Description
       {...typographyPartProps({ ...rest, size }, 'text', 'st-FieldDescription')}
     />
   );
 }
 
 export interface FieldErrorProps
-  extends
-    Omit<React.ComponentProps<typeof UIFieldError>, keyof TypographyPartOwnProps>,
-    TypographyPartOwnProps {}
+  extends Omit<BaseField.Error.Props, keyof TypographyPartOwnProps>, TypographyPartOwnProps {}
 
 /**
  * A message shown when the control fails validation (`match` picks which
@@ -115,7 +102,7 @@ export interface FieldErrorProps
 export function FieldError(props: FieldErrorProps): React.ReactElement {
   const { size = '2', color = 'red', ...rest } = props;
   return (
-    <UIFieldError {...typographyPartProps({ ...rest, size, color }, 'text', 'st-FieldError')} />
+    <BaseField.Error {...typographyPartProps({ ...rest, size, color }, 'text', 'st-FieldError')} />
   );
 }
 
@@ -142,12 +129,10 @@ type FieldControlOwnProps = MarginProps & {
 };
 
 export interface FieldControlProps
-  extends
-    Omit<React.ComponentProps<typeof Input>, keyof FieldControlOwnProps>,
-    FieldControlOwnProps {}
+  extends Omit<BaseField.Control.Props, keyof FieldControlOwnProps>, FieldControlOwnProps {}
 
 /**
- * A text field: ui-sdk's Input in a box with Radix Themes'
+ * A text field: Base UI's Field control (an `input`) in a box with Radix Themes'
  * look, and `Field.Slot`s beside it for icons and buttons. Props other than
  * the box's (`size`, `variant`, `color`, `radius`, the margins, `className`,
  * `style`) go to the `input`, and so do `ref` and `render`. Works inside a
@@ -179,7 +164,7 @@ export function FieldControl(props: FieldControlProps): React.ReactElement {
       data-radius={radius}
       onPointerDown={focusInput}
     >
-      <Input spellCheck={false} {...inputProps} className="st-FieldInput" />
+      <BaseField.Control spellCheck={false} {...inputProps} className="st-FieldInput" />
       {children}
     </div>
   );
@@ -247,3 +232,10 @@ export function FieldSlot(props: FieldSlotProps): React.ReactElement {
     render,
   );
 }
+
+// Validity
+
+export type FieldValidityProps = BaseField.Validity.Props;
+
+/** Base UI's Field.Validity, unchanged: renders its children function with the field's validity. */
+export const FieldValidity: typeof BaseField.Validity = BaseField.Validity;

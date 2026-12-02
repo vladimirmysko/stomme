@@ -1,4 +1,6 @@
-import { Separator as UISeparator } from '@ui-sdk/react/separator';
+'use client';
+
+import { Separator as BaseUISeparator } from '@base-ui/react/separator';
 import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
@@ -23,7 +25,7 @@ type SeparatorOwnProps = MarginProps & {
   /** The colour of the line. `gray` by default, whatever the Theme's accent. */
   color?: AccentColor | undefined;
   /**
-   * Whether the line is only visual. `true` by default: `role="none"`, so
+   * Whether the line is only visual. `true` by default: it has no role and
    * assistive technology skips it. `false` makes it a `separator`.
    */
   decorative?: boolean | undefined;
@@ -32,12 +34,17 @@ type SeparatorOwnProps = MarginProps & {
 };
 
 export interface SeparatorProps
-  extends
-    Omit<React.ComponentProps<typeof UISeparator>, keyof SeparatorOwnProps>,
-    SeparatorOwnProps {}
+  extends Omit<BaseUISeparator.Props, keyof SeparatorOwnProps>, SeparatorOwnProps {}
 
 /**
- * A line between pieces of content. Built on ui-sdk's Separator, rendered as a
+ * Props that undo Base UI's `role="separator"` and `aria-orientation`. An
+ * `undefined` prop is dropped between a server and a client component, which
+ * is why this module is a client one: the props must reach Base UI as they are.
+ */
+const decorativeProps = { role: undefined, 'aria-orientation': undefined };
+
+/**
+ * A line between pieces of content. Built on Base UI's Separator, rendered as a
  * `span` so it can sit in a paragraph.
  */
 export function Separator(props: SeparatorProps): React.ReactElement {
@@ -66,10 +73,10 @@ export function Separator(props: SeparatorProps): React.ReactElement {
   );
 
   return (
-    <UISeparator
+    <BaseUISeparator
+      {...(decorative ? decorativeProps : undefined)}
       {...own}
-      decorative={decorative}
-      // ui-sdk types the ref for its default `div`; the element is a `span`
+      // Base UI types the ref for its default `div`; the element is a `span`
       // here, or whatever `render` gives.
       ref={ref as React.Ref<HTMLDivElement> | undefined}
       render={render}

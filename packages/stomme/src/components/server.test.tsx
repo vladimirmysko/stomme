@@ -24,14 +24,13 @@ import {
   TableRow,
   TableRowHeaderCell,
 } from './table/table';
-import { Separator } from './separator/separator';
 import { Text } from './text/text';
 import { VisuallyHidden } from './visually-hidden/visually-hidden';
 import * as icons from '../icons';
 
 /*
  * The layout, typography and static components (Spinner, VisuallyHidden, icons,
- * Callout, Separator, the parts of Table inside the table) have no 'use client' and must stay
+ * Callout, the parts of Table inside the table) have no 'use client' and must stay
  * server components. Calling one as a plain function, outside any React
  * render, throws if it calls a hook; ui-sdk's `renderElement`
  * calls none. See docs/decisions/0006-layout-components.md.
@@ -88,13 +87,6 @@ describe('components on the server', () => {
     );
     expect((TableColumnHeaderCell({}).props as { scope: string }).scope).toBe('col');
     expect((TableRowHeaderCell({}).props as { scope: string }).scope).toBe('row');
-  });
-
-  it('renders Separator without hooks, handing ui-sdk its props', () => {
-    const element = Separator({ size: '2', decorative: false });
-    const props = element.props as { className: string; decorative: boolean };
-    expect(props.className).toBe('st-Separator st-r-orientation-horizontal st-r-size-2');
-    expect(props.decorative).toBe(false);
   });
 
   it('renders the parts of Callout without hooks', () => {
