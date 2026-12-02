@@ -32,7 +32,7 @@ import * as icons from '../icons';
  * The layout, typography and static components (Spinner, VisuallyHidden, icons,
  * Callout, the parts of Table inside the table) have no 'use client' and must stay
  * server components. Calling one as a plain function, outside any React
- * render, throws if it calls a hook; ui-sdk's `renderElement`
+ * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none. See docs/decisions/0006-layout-components.md.
  */
 describe('components on the server', () => {

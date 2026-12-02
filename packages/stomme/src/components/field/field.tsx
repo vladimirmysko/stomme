@@ -1,12 +1,11 @@
 'use client';
 
 import { Field as BaseField } from '@base-ui/react/field';
-import { renderElement } from '@ui-sdk/react/primitive';
+import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
 import type { AccentColor } from '../../colors';
 import { classNames } from '../../helpers/class-names';
-import type { ElementProps } from '../../helpers/element-props';
 import { mergeClassName, mergeStyle } from '../../helpers/state-props';
 import { typographyPartProps, type TypographyPartOwnProps } from '../../helpers/typography-part';
 import type { Responsive } from '../../props/breakpoints';
@@ -217,20 +216,21 @@ type FieldSlotOwnProps = PropsOf<typeof slotPropDefs> & {
 };
 
 export interface FieldSlotProps
-  extends Omit<ElementProps<'div'>, keyof FieldSlotOwnProps>, FieldSlotOwnProps {}
+  extends Omit<useRender.ComponentProps<'div'>, keyof FieldSlotOwnProps>, FieldSlotOwnProps {}
 
 /** Icons, buttons or text inside a `Field.Control`, beside the input. */
 export function FieldSlot(props: FieldSlotProps): React.ReactElement {
-  const { render, side, color, ...rest } = props;
-  return renderElement(
-    'div',
-    extractProps(
+  const { render, ref, side, color, ...rest } = props;
+  return useRender({
+    defaultTagName: 'div',
+    render,
+    ref,
+    props: extractProps(
       { ...rest, 'data-side': side, 'data-accent-color': color },
       slotPropDefs,
       'st-FieldSlot',
     ),
-    render,
-  );
+  });
 }
 
 // Validity

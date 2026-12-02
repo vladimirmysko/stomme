@@ -1,8 +1,7 @@
-import { renderElement } from '@ui-sdk/react/primitive';
+import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
-import type { ElementProps } from '../../helpers/element-props';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
 import type { PropsOf } from '../../props/prop-def';
@@ -38,7 +37,8 @@ type TextOwnProps = PropsOf<typeof textPropDefs> &
   TruncateProps &
   TextColorProps;
 
-export interface TextProps extends Omit<ElementProps<'span'>, keyof TextOwnProps>, TextOwnProps {}
+export interface TextProps
+  extends Omit<useRender.ComponentProps<'span'>, keyof TextOwnProps>, TextOwnProps {}
 
 /**
  * Text in the type scale: a `span`. Render a paragraph, label or `div` with
@@ -46,15 +46,16 @@ export interface TextProps extends Omit<ElementProps<'span'>, keyof TextOwnProps
  * surrounding font size.
  */
 export function Text(props: TextProps): React.ReactElement {
-  const { render, color, highContrast, truncate, ...rest } = props;
+  const { render, ref, color, highContrast, truncate, ...rest } = props;
   // A server component, like Box. See docs/decisions/0007-typography-components.md.
-  return renderElement(
-    'span',
-    extractProps(
+  return useRender({
+    defaultTagName: 'span',
+    render,
+    ref,
+    props: extractProps(
       { ...rest, 'data-accent-color': color },
       propDefs,
       classNames('st-Text', highContrast && 'st-high-contrast', truncate && 'st-truncate'),
     ),
-    render,
-  );
+  });
 }

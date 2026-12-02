@@ -1,7 +1,6 @@
-import { renderElement } from '@ui-sdk/react/primitive';
+import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
-import type { ElementProps } from '../../helpers/element-props';
 import { extractProps } from '../../props/extract-props';
 import { layoutPropDefs, type LayoutProps } from '../../props/layout.props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
@@ -13,7 +12,7 @@ const propDefs = { ...containerPropDefs, ...layoutPropDefs, ...marginPropDefs };
 type ContainerOwnProps = PropsOf<typeof containerPropDefs> & LayoutProps & MarginProps;
 
 export interface ContainerProps
-  extends Omit<ElementProps<'div'>, keyof ContainerOwnProps>, ContainerOwnProps {}
+  extends Omit<useRender.ComponentProps<'div'>, keyof ContainerOwnProps>, ContainerOwnProps {}
 
 /**
  * Centres its content and caps its width at one of four sizes. Layout props
@@ -21,14 +20,14 @@ export interface ContainerProps
  * sits in an inner `.st-ContainerInner` element.
  */
 export function Container(props: ContainerProps): React.ReactElement {
-  const { render, children, size = containerDefaults.size, ...rest } = props;
-  return renderElement(
-    'div',
-    extractProps(
+  const { render, ref, children, size = containerDefaults.size, ...rest } = props;
+  return useRender({
+    render,
+    ref,
+    props: extractProps(
       { ...rest, size, children: <div className="st-ContainerInner">{children}</div> },
       propDefs,
       'st-Container',
     ),
-    render,
-  );
+  });
 }

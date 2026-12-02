@@ -1,10 +1,9 @@
-import { renderElement } from '@ui-sdk/react/primitive';
+import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
-import type { ElementProps } from '../../helpers/element-props';
 
-export type VisuallyHiddenProps = ElementProps<'span'>;
+export type VisuallyHiddenProps = useRender.ComponentProps<'span'>;
 
 /**
  * Content for assistive technology only: read out by screen readers, not drawn.
@@ -12,10 +11,11 @@ export type VisuallyHiddenProps = ElementProps<'span'>;
  * spinner.
  */
 export function VisuallyHidden(props: VisuallyHiddenProps): React.ReactElement {
-  const { render, className, ...rest } = props;
-  return renderElement(
-    'span',
-    { ...rest, className: classNames('st-VisuallyHidden', className) },
+  const { render, ref, className, ...rest } = props;
+  return useRender({
+    defaultTagName: 'span',
     render,
-  );
+    ref,
+    props: { ...rest, className: classNames('st-VisuallyHidden', className) },
+  });
 }

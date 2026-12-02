@@ -44,6 +44,6 @@ describe('Text', () => {
     const ref = React.createRef<HTMLSpanElement>();
     render(<Text ref={ref} render={<p className="own" />} size="3" />);
     expect(ref.current?.tagName).toBe('P');
-    expect(ref.current?.className).toBe('st-Text st-r-size-3 own');
+    expect(ref.current?.className).toBe('own st-Text st-r-size-3');
   });
 });

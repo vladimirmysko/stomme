@@ -1,8 +1,7 @@
-import { renderElement } from '@ui-sdk/react/primitive';
+import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
-import type { ElementProps } from '../../helpers/element-props';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
 import type { PropsOf } from '../../props/prop-def';
@@ -39,21 +38,30 @@ type HeadingOwnProps = PropsOf<typeof headingPropDefs> &
   TextColorProps;
 
 export interface HeadingProps
-  extends Omit<ElementProps<'h1'>, keyof HeadingOwnProps>, HeadingOwnProps {}
+  extends Omit<useRender.ComponentProps<'h1'>, keyof HeadingOwnProps>, HeadingOwnProps {}
 
 /**
  * A bold heading: an `h1` at size 6. Pick the level with `render`, e.g.
  * `<Heading render={<h2 />} size="4" />`, independently of the size.
  */
 export function Heading(props: HeadingProps): React.ReactElement {
-  const { render, color, highContrast, truncate, size = headingDefaults.size, ...rest } = props;
-  return renderElement(
-    'h1',
-    extractProps(
+  const {
+    render,
+    ref,
+    color,
+    highContrast,
+    truncate,
+    size = headingDefaults.size,
+    ...rest
+  } = props;
+  return useRender({
+    defaultTagName: 'h1',
+    render,
+    ref,
+    props: extractProps(
       { ...rest, size, 'data-accent-color': color },
       propDefs,
       classNames('st-Heading', highContrast && 'st-high-contrast', truncate && 'st-truncate'),
     ),
-    render,
-  );
+  });
 }

@@ -27,7 +27,7 @@ describe('Box', () => {
     render(<Box data-testid="box" m="2" render={<section className="own" />} />);
     const box = screen.getByTestId('box');
     expect(box.tagName).toBe('SECTION');
-    expect(box.className).toBe('st-Box st-r-m-2 own');
+    expect(box.className).toBe('own st-Box st-r-m-2');
   });
 
   it('forwards its ref', () => {

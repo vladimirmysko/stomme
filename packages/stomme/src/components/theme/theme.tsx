@@ -1,12 +1,11 @@
 'use client';
 
 import { DirectionProvider, useDirection } from '@base-ui/react/direction-provider';
-import { renderElement } from '@ui-sdk/react/primitive';
+import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
 import { getNaturalGray, type GrayColor } from '../../colors';
 import { classNames } from '../../helpers/class-names';
-import type { ElementProps } from '../../helpers/element-props';
 import { themeDefaults, type ThemeDirection, type ThemeOptions } from './theme.props';
 
 export interface ThemeContextValue extends ThemeOptions {
@@ -35,7 +34,8 @@ export function useOptionalThemeContext(): ThemeContextValue | null {
   return React.useContext(ThemeContext);
 }
 
-export interface ThemeProps extends Omit<ElementProps<'div'>, 'dir'>, Partial<ThemeOptions> {
+export interface ThemeProps
+  extends Omit<useRender.ComponentProps<'div'>, 'dir'>, Partial<ThemeOptions> {
   /**
    * Text direction of everything inside: sets `dir` on the Theme's element,
    * which mirrors Stomme's direction-dependent styles, and Base UI's
@@ -64,6 +64,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
 
   const {
     render,
+    ref,
     appearance = isRoot ? themeDefaults.appearance : 'inherit',
     accentColor = inherited.accentColor,
     grayColor = inherited.grayColor,
@@ -103,9 +104,10 @@ export function Theme(props: ThemeProps): React.ReactElement {
     ],
   );
 
-  const element = renderElement(
-    'div',
-    {
+  const element = useRender({
+    render,
+    ref,
+    props: {
       ...elementProps,
       dir,
       className: classNames('stomme', appearance !== 'inherit' && appearance, className),
@@ -118,8 +120,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
       'data-radius': radius,
       'data-scaling': scaling,
     },
-    render,
-  );
+  });
 
   return (
     <ThemeContext.Provider value={context}>

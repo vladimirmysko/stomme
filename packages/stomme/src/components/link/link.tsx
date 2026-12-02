@@ -1,8 +1,7 @@
-import { renderElement } from '@ui-sdk/react/primitive';
+import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
 import { classNames } from '../../helpers/class-names';
-import type { ElementProps } from '../../helpers/element-props';
 import { extractProps } from '../../props/extract-props';
 import { marginPropDefs, type MarginProps } from '../../props/margin.props';
 import type { PropsOf } from '../../props/prop-def';
@@ -41,7 +40,8 @@ type LinkOwnProps = PropsOf<typeof textPropDefs> &
     underline?: LinkUnderline | undefined;
   };
 
-export interface LinkProps extends Omit<ElementProps<'a'>, keyof LinkOwnProps>, LinkOwnProps {}
+export interface LinkProps
+  extends Omit<useRender.ComponentProps<'a'>, keyof LinkOwnProps>, LinkOwnProps {}
 
 /**
  * A link in the accent colour: an `a` that is also a Text. Compose it with a
@@ -50,15 +50,18 @@ export interface LinkProps extends Omit<ElementProps<'a'>, keyof LinkOwnProps>, 
 export function Link(props: LinkProps): React.ReactElement {
   const {
     render,
+    ref,
     color,
     highContrast,
     truncate,
     underline = linkDefaults.underline,
     ...rest
   } = props;
-  return renderElement(
-    'a',
-    extractProps(
+  return useRender({
+    defaultTagName: 'a',
+    render,
+    ref,
+    props: extractProps(
       // An empty attribute keeps the Theme's accent; see link.css.
       { ...rest, 'data-accent-color': color ?? '' },
       propDefs,
@@ -70,6 +73,5 @@ export function Link(props: LinkProps): React.ReactElement {
         truncate && 'st-truncate',
       ),
     ),
-    render,
-  );
+  });
 }
