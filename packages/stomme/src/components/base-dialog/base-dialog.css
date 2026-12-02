@@ -1,14 +1,18 @@
 /*
  * What AlertDialog shares with the Dialog to come: Radix Themes' BaseDialog on
- * ui-sdk's parts. Radix's overlay becomes ui-sdk's Backdrop and Radix's
- * content its Content, the popup, which ui-sdk shows in the top layer. The
- * popup, not the overlay, scrolls when its content is taller than the
- * viewport. Sizes come from the size utilities as `--dialog-content-*`
- * properties. Animations are transitions on ui-sdk's `data-starting-style` /
- * `data-ending-style`, with Radix's timings. See
+ * Base UI's parts. Radix's overlay (with its `::before` fill), scroll area and
+ * scroll padding become Base UI's Backdrop, Viewport and a padding `div`;
+ * Radix's content is the Popup. Sizes come from the size utilities as
+ * `--dialog-content-*` properties. Animations are transitions on Base UI's
+ * `data-starting-style` / `data-ending-style`, with Radix's timings. See
  * docs/decisions/0013-alert-dialog.md.
  */
 @layer stomme.components {
+  /* The Theme that carries the tokens into the portal. It has no box of its own. */
+  .st-BaseDialogTheme {
+    display: contents;
+  }
+
   .st-BaseDialogBackdrop {
     position: fixed;
     inset: 0;
@@ -16,28 +20,49 @@
     background-color: var(--color-overlay);
   }
 
-  /* Centred in the viewport, as a popover is, inside Radix's padding. */
-  .st-BaseDialogPopup {
+  /* iOS 26+: covers the whole visible viewport, as Base UI's docs recommend. */
+  @supports (-webkit-touch-callout: none) {
+    .st-BaseDialogBackdrop {
+      position: absolute;
+    }
+  }
+
+  .st-BaseDialogViewport {
     position: fixed;
     inset: 0;
+    display: flex;
+    overflow: auto;
+  }
+
+  /*
+   * Padding on its own element, not on the viewport: a scrolling flex container
+   * drops its end padding in some browsers. `margin: auto` centres it while the
+   * popup is shorter than the viewport.
+   */
+  .st-BaseDialogScrollPadding {
+    flex-grow: 1;
+    margin: auto;
+    padding-top: var(--space-6);
+    padding-bottom: max(var(--space-6), 6vh);
+    padding-inline: var(--space-4);
+  }
+
+  .st-BaseDialogScrollPadding:where(.st-align-start) {
+    margin-top: 0;
+  }
+
+  .st-BaseDialogPopup {
+    position: relative;
     box-sizing: border-box;
-    width: calc(100% - 2 * var(--space-4));
+    width: 100%;
     max-width: 600px;
-    height: fit-content;
-    max-height: calc(100dvh - var(--space-6) - max(var(--space-6), 6vh));
     margin: auto;
     overflow: auto;
     padding: var(--dialog-content-padding);
-    border: none;
     border-radius: var(--dialog-content-border-radius);
-    color: inherit;
     background-color: var(--color-panel-solid);
     box-shadow: var(--shadow-6);
     outline: none;
-  }
-
-  .st-BaseDialogPopup:where(.st-align-start) {
-    margin-top: var(--space-6);
   }
 
   @media (prefers-reduced-motion: no-preference) {

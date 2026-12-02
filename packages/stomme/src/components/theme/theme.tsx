@@ -11,6 +11,8 @@ import { themeDefaults, type ThemeDirection, type ThemeOptions } from './theme.p
 export interface ThemeContextValue extends ThemeOptions {
   /** The gray actually in use, with `auto` resolved. */
   resolvedGrayColor: GrayColor;
+  /** The direction set by this Theme or the nearest one above that sets one. */
+  dir: ThemeDirection | undefined;
 }
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
@@ -22,6 +24,14 @@ export function useThemeContext(): ThemeContextValue {
     throw new Error('`useThemeContext` must be used within a `<Theme>`.');
   }
   return context;
+}
+
+/**
+ * Settings of the nearest Theme, or `null` outside of one. Internal: portalled
+ * popups use it to carry the Theme into the portal.
+ */
+export function useOptionalThemeContext(): ThemeContextValue | null {
+  return React.useContext(ThemeContext);
 }
 
 export interface ThemeProps extends Omit<ElementProps<'div'>, 'dir'>, Partial<ThemeOptions> {
@@ -75,6 +85,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
       radius,
       scaling,
       panelBackground,
+      dir: dir ?? parent?.dir,
     }),
     [
       appearance,
@@ -85,6 +96,7 @@ export function Theme(props: ThemeProps): React.ReactElement {
       radius,
       scaling,
       panelBackground,
+      dir,
     ],
   );
 
