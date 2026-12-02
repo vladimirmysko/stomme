@@ -21,8 +21,8 @@ import { classNames } from './class-names';
 import { mergeClassName, mergeStyle, type StateClassName, type StateStyle } from './state-props';
 
 /*
- * ui-sdk parts that are text in the type scale (Field's label, a dialog's
- * title, …) take Text's or Heading's props and classes, and keep ui-sdk's
+ * Base UI parts that are text in the type scale (Field's label, a dialog's
+ * title, …) take Text's or Heading's props and classes, and keep Base UI's
  * `className` and `style` functions.
  */
 
@@ -62,14 +62,14 @@ interface StyleProps {
   style?: React.CSSProperties | undefined;
 }
 
-/** The part's own props, with the classes and styles for ui-sdk. */
+/** The part's own props, with the classes and styles for Base UI. */
 export type TypographyPartResult<State, Props> = Omit<Props, keyof TypographyPartProps<State>> & {
   className: StateClassName<State>;
   style: StateStyle<State>;
 };
 
 /**
- * The classes of a Text (`kind: 'text'`) or a Heading for a ui-sdk part, plus
+ * The classes of a Text (`kind: 'text'`) or a Heading for a Base UI part, plus
  * `componentClassName`, with the part's own props passed through.
  */
 export function typographyPartProps<State, Props extends TypographyPartProps<State>>(

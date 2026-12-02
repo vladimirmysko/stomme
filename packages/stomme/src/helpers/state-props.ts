@@ -2,16 +2,16 @@ import type * as React from 'react';
 
 import { classNames } from './class-names';
 
-/** ui-sdk's `className`: a string, or a function of the component's state. */
+/** Base UI's `className`: a string, or a function of the component's state. */
 export type StateClassName<State> = string | ((state: State) => string | undefined) | undefined;
 
-/** ui-sdk's `style`: an object, or a function of the component's state. */
+/** Base UI's `style`: an object, or a function of the component's state. */
 export type StateStyle<State> =
   React.CSSProperties | ((state: State) => React.CSSProperties | undefined) | undefined;
 
 /**
  * Puts Stomme's classes before the user's `className`, keeping it a function of
- * state when the user passed one, so ui-sdk still calls it.
+ * state when the user passed one, so Base UI still calls it.
  */
 export function mergeClassName<State>(
   own: string | undefined,
