@@ -34,3 +34,5 @@ what we gave up.
 | [0023](0023-separator.md)                     | Separator on Base UI's Separator                                   |
 | [0024](0024-switch.md)                        | Switch on Base UI's Switch                                         |
 | [0025](0025-text-direction.md)                | Text direction from `dir`, through one inherited number            |
+| [0026](0026-ui-sdk.md)                        | Built on ui-sdk instead of Base UI (superseded by 0027)            |
+| [0027](0027-back-to-base-ui.md)               | Back on Base UI                                                    |
