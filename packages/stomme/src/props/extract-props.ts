@@ -13,8 +13,8 @@ interface StyleableProps {
  * Turns the props described by `defs` into utility classes and inline custom
  * properties, and returns the remaining props with `componentClassName` (the
  * component's own classes), the utility classes and the user's `className`
- * joined in that order. The user's
- * `style` is applied over the generated custom properties.
+ * joined in that order. The user's `style` is applied over the generated custom
+ * properties.
  *
  * Has no hooks, so it runs in server components.
  */
