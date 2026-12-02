@@ -1,11 +1,10 @@
 /*
  * Radix Themes' ScrollArea on ui-sdk's parts. ui-sdk positions the
- * scrollbars (over the viewport's edges, inside the root), sizes the thumbs,
- * leaves out a bar or thumb with nothing to scroll, and gives a bar
- * `data-visible` while it should show, by `type` and `scrollHideDelay`. This
- * sets their look and fades them in and out. Sizes come from the size
- * utilities as `--scrollarea-scrollbar-*` properties. See
- * docs/decisions/0015-table.md and 0021-scroll-area.md.
+ * scrollbars (over the viewport's edges, inside the root), sizes the thumbs
+ * and shows and hides each bar and thumb with inline styles, by `type` and
+ * `scrollHideDelay`; this sets their look. Sizes come from the size utilities
+ * as `--scrollarea-scrollbar-*` properties. See docs/decisions/0015-table.md
+ * and 0021-scroll-area.md.
  */
 @layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
@@ -58,12 +57,6 @@
     display: flex;
     background-color: var(--gray-a3);
     border-radius: var(--scrollarea-scrollbar-border-radius);
-    opacity: 0;
-    transition: opacity 120ms ease-out;
-  }
-
-  .st-ScrollAreaScrollbar:where([data-visible]) {
-    opacity: 1;
   }
 
   /* The margins keep the bar off the edges. Set the variables to move it, as in Radix. */
