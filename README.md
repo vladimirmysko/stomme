@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `TextArea`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -427,6 +427,25 @@ import { Switch, Text } from 'stomme';
 <Text render={<label />} size="2">
   <Switch defaultChecked /> Sync settings
 </Text>;
+```
+
+### Text areas
+
+`TextArea` is Base UI's Field control rendered as a `textarea`, with the props
+and look of
+[Radix Themes' TextArea](https://www.radix-ui.com/themes/docs/components/text-area):
+`size` (`"1"` to `"3"`, at least 48px to 80px tall; responsive), `variant`
+(`classic`, `surface`, `soft`), `color`, `radius`, `resize` (`none`,
+`vertical`, `horizontal`, `both`; responsive) and the margin props. Inside a
+`Field.Root` it is labelled, described and validated like `Field.Control`.
+
+```tsx
+import { Field, TextArea } from 'stomme';
+
+<Field.Root>
+  <Field.Label>Feedback</Field.Label>
+  <TextArea resize="vertical" placeholder="What could be better?" />
+</Field.Root>;
 ```
 
 To ship only some colours, import `stomme/tokens/base.css` and the scales you use

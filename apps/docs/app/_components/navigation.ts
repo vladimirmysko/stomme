@@ -66,6 +66,7 @@ export const navigation: NavGroup[] = [
       { title: 'Spinner', href: '/components/spinner' },
       { title: 'Switch', href: '/components/switch' },
       { title: 'Table', href: '/components/table' },
+      { title: 'Text Area', href: '/components/text-area' },
     ],
   },
 ];

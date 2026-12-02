@@ -1,0 +1,242 @@
+/*
+ * TextArea: Radix Themes' TextArea around Base UI's Field control.
+ *
+ * `.st-TextAreaRoot` is the box, `.st-TextAreaInput` the `textarea` filling
+ * it. The box is what resizes (`resize` prop), so it clips its overflow and
+ * the `textarea` grows with it. Base UI puts the field's state on the
+ * `textarea` (`data-invalid`, `data-disabled`, …), so the box reads it through
+ * `:has()`. Sizes come from the size utilities.
+ */
+@layer stomme.components {
+  /* The box */
+
+  .st-TextAreaRoot {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: var(--text-area-border-width);
+    overflow: hidden;
+    font-family: var(--default-font-family);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    text-align: start;
+  }
+
+  .st-TextAreaRoot:where(:focus-within) {
+    outline: 2px solid var(--text-area-focus-color);
+    outline-offset: -1px;
+  }
+
+  /* The textarea. Starts from no browser styles. */
+
+  :where(.st-TextAreaInput) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-TextAreaInput {
+    box-sizing: border-box;
+    display: block;
+    flex-grow: 1;
+    width: 100%;
+    padding-block: var(--text-area-padding-block);
+    padding-inline: var(--text-area-padding-inline);
+    /* Clips the text and scrollbar to the box's corners. */
+    border-radius: inherit;
+    /* The box resizes, not the textarea. */
+    resize: none;
+    /* Follows the box, in case its alignment is overridden. */
+    text-align: inherit;
+    cursor: auto;
+  }
+
+  .st-TextAreaInput:where(:focus) {
+    outline: none;
+  }
+
+  .st-TextAreaInput::placeholder {
+    color: unset;
+    opacity: unset;
+    user-select: none;
+  }
+
+  .st-TextAreaInput::selection {
+    background-color: var(--text-area-selection-color);
+  }
+
+  /* A slim, rounded scrollbar, inset from the edges */
+
+  .st-TextAreaInput::-webkit-scrollbar {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+
+  .st-TextAreaInput::-webkit-scrollbar-track,
+  .st-TextAreaInput::-webkit-scrollbar-thumb {
+    background-clip: content-box;
+    border: var(--space-1) solid transparent;
+    border-radius: var(--space-3);
+  }
+
+  .st-TextAreaInput::-webkit-scrollbar-track {
+    background-color: var(--gray-a3);
+  }
+
+  .st-TextAreaInput::-webkit-scrollbar-thumb {
+    background-color: var(--gray-a8);
+  }
+
+  @media (hover: hover) {
+    :where(.st-TextAreaRoot:not(:focus-within)) .st-TextAreaInput::-webkit-scrollbar-thumb:hover {
+      background-color: var(--gray-a9);
+    }
+  }
+
+  @supports selector(:has(*)) {
+    /* Reliably removes the browser's autofill colours. */
+    .st-TextAreaInput:where(:autofill, [data-com-onepassword-filled]) {
+      background-clip: text;
+      -webkit-text-fill-color: var(--gray-12);
+    }
+  }
+
+  /* Surface */
+
+  .st-TextAreaRoot:where(.st-variant-surface) {
+    --text-area-selection-color: var(--focus-a5);
+    --text-area-focus-color: var(--focus-8);
+    --text-area-border-width: 1px;
+    /* Blends the inner shadow with the page background. */
+    background-clip: content-box;
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 var(--text-area-border-width) var(--gray-a7);
+    color: var(--gray-12);
+  }
+
+  /* Classic */
+
+  .st-TextAreaRoot:where(.st-variant-classic) {
+    --text-area-selection-color: var(--focus-a5);
+    --text-area-focus-color: var(--focus-8);
+    --text-area-border-width: 1px;
+    background-clip: content-box;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-1);
+    color: var(--gray-12);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-surface, .st-variant-classic)
+    :where(.st-TextAreaInput)::placeholder {
+    color: var(--gray-a10);
+  }
+
+  /* prettier-ignore */
+  .st-TextAreaRoot:where(.st-variant-surface, .st-variant-classic):where(:has(> .st-TextAreaInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
+    /* Blends with the focus colour. */
+    background-image: linear-gradient(var(--focus-a2), var(--focus-a2));
+    box-shadow:
+      inset 0 0 0 1px var(--focus-a5),
+      inset 0 0 0 1px var(--gray-a5);
+  }
+
+  /* Soft */
+
+  .st-TextAreaRoot:where(.st-variant-soft) {
+    --text-area-selection-color: var(--accent-a5);
+    --text-area-focus-color: var(--accent-8);
+    --text-area-border-width: 0px;
+    background-color: var(--accent-a3);
+    color: var(--accent-12);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-soft) :where(.st-TextAreaInput)::placeholder {
+    color: var(--accent-12);
+    opacity: 0.6;
+  }
+
+  /* prettier-ignore */
+  .st-TextAreaRoot:where(.st-variant-soft):where(:has(> .st-TextAreaInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
+    box-shadow:
+      inset 0 0 0 1px var(--accent-a5),
+      inset 0 0 0 1px var(--gray-a4);
+  }
+
+  /* Invalid: Base UI marks the textarea once validation fails. In red, like
+     Field.Control. A disabled or read-only textarea isn't validated. */
+
+  .st-TextAreaRoot:where(:has(> .st-TextAreaInput[data-invalid]:not(:disabled, :read-only))) {
+    --text-area-selection-color: var(--red-a5);
+    --text-area-focus-color: var(--red-8);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-surface):where(
+      :has(> .st-TextAreaInput[data-invalid]:not(:disabled, :read-only))
+    ) {
+    box-shadow: inset 0 0 0 var(--text-area-border-width) var(--red-a8);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-classic):where(
+      :has(> .st-TextAreaInput[data-invalid]:not(:disabled, :read-only))
+    ) {
+    box-shadow:
+      inset 0 0 0 var(--text-area-border-width) var(--red-a8),
+      inset 0 1.5px 2px 0 var(--gray-a2),
+      inset 0 1.5px 2px 0 var(--black-a2);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-soft):where(
+      :has(> .st-TextAreaInput[data-invalid]:not(:disabled, :read-only))
+    ) {
+    background-color: var(--red-a3);
+    color: var(--red-12);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-soft):where(
+      :has(> .st-TextAreaInput[data-invalid]:not(:disabled, :read-only))
+    )
+    :where(.st-TextAreaInput)::placeholder {
+    color: var(--red-12);
+  }
+
+  /* Disabled and read-only: gray, in every variant */
+
+  .st-TextAreaRoot:where(:has(> .st-TextAreaInput:where(:disabled, :read-only))) {
+    --text-area-selection-color: var(--gray-a5);
+    --text-area-focus-color: var(--gray-8);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-surface):where(
+      :has(> .st-TextAreaInput:where(:disabled, :read-only))
+    ) {
+    background-image: linear-gradient(var(--gray-a2), var(--gray-a2));
+    box-shadow: inset 0 0 0 var(--text-area-border-width) var(--gray-a6);
+  }
+
+  .st-TextAreaRoot:where(.st-variant-classic):where(
+      :has(> .st-TextAreaInput:where(:disabled, :read-only))
+    ) {
+    background-image: linear-gradient(var(--gray-a2), var(--gray-a2));
+  }
+
+  .st-TextAreaRoot:where(.st-variant-soft):where(
+      :has(> .st-TextAreaInput:where(:disabled, :read-only))
+    ) {
+    background-color: var(--gray-a3);
+  }
+
+  .st-TextAreaInput:where(:disabled, :read-only) {
+    cursor: text;
+    color: var(--gray-a11);
+    /* Safari */
+    -webkit-text-fill-color: var(--gray-a11);
+  }
+
+  .st-TextAreaInput:where(:disabled, :read-only)::placeholder {
+    opacity: 0.5;
+  }
+
+  /* An empty disabled or read-only text area can't be typed in or selected. */
+  .st-TextAreaInput:where(:disabled, :read-only):where(:placeholder-shown) {
+    cursor: var(--cursor-disabled);
+  }
+}

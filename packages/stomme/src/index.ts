@@ -37,6 +37,7 @@ export * from './components/strong';
 export * from './components/switch';
 export * from './components/table';
 export * from './components/text';
+export * from './components/text-area';
 export * from './components/theme';
 export * from './components/visually-hidden';
 export * from './props';
