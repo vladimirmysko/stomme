@@ -1,13 +1,5 @@
 /* Classes several components share, from props that aren't responsive. */
-@layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
-
-/* ui-sdk adds this rule itself once a component mounts; server HTML needs it
-   before then, or a closed part whose class sets `display` shows until hydration. */
-@layer ui-sdk {
-  :where([data-slot][hidden]:not([hidden='until-found'])) {
-    display: none !important;
-  }
-}
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
 @layer stomme.components {
   .st-truncate {

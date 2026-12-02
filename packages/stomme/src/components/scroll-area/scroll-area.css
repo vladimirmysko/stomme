@@ -9,7 +9,7 @@
  * `--scrollarea-scrollbar-*` properties. See docs/decisions/0015-table.md and
  * 0021-scroll-area.md.
  */
-@layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
 @layer stomme.components {
   .st-ScrollAreaRoot {

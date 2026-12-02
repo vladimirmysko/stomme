@@ -5,7 +5,7 @@
  * `--table-row-background-color`, so a variant or a section restyles its rows
  * by setting the variables. See docs/decisions/0015-table.md.
  */
-@layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
 @layer stomme.components {
   .st-TableRootTable {

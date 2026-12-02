@@ -12,7 +12,7 @@
  * docs/decisions/0004-appearance-without-light-dark.md.
  */
 
-@layer ui-sdk, stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 
 @import './colors/black-white.css';
 
