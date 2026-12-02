@@ -1,0 +1,11 @@
+/* The ratio utility (aspect-ratio.props.ts) replaces the square default. */
+@layer stomme.components {
+  .st-AspectRatio {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    /* Keeps the ratio when the content is taller: it overflows, as in Radix. */
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+}

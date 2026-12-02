@@ -25,6 +25,7 @@ export const navigation: NavGroup[] = [
       { title: 'Flex', href: '/components/flex' },
       { title: 'Grid', href: '/components/grid' },
       { title: 'Container', href: '/components/container' },
+      { title: 'Aspect Ratio', href: '/components/aspect-ratio' },
     ],
   },
   {

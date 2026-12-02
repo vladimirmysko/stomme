@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
+import { AspectRatio } from './aspect-ratio/aspect-ratio';
 import { Badge } from './badge/badge';
 import { Blockquote } from './blockquote/blockquote';
 import { CalloutIcon, CalloutRoot, CalloutText } from './callout/callout';
@@ -29,9 +30,9 @@ import { VisuallyHidden } from './visually-hidden/visually-hidden';
 import * as icons from '../icons';
 
 /*
- * The layout, typography and static components (Spinner, VisuallyHidden, icons,
- * Callout, the parts of Table inside the table) have no 'use client' and must stay
- * server components. Calling one as a plain function, outside any React
+ * The layout, typography and static components (AspectRatio, Spinner,
+ * VisuallyHidden, icons, Callout, the parts of Table inside the table) have no
+ * 'use client' and must stay server components. Calling one as a plain function, outside any React
  * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none.
  */
@@ -99,6 +100,12 @@ describe('components on the server', () => {
     const leaf = (text.type as (props: object) => React.ReactElement)(text.props as object);
     expect(leaf.type).toBe('p');
     expect((leaf.props as { className: string }).className).toBe('st-Text st-CalloutText');
+  });
+
+  it('renders AspectRatio without hooks', () => {
+    const element = AspectRatio({ ratio: 2 });
+    expect(element.type).toBe('div');
+    expect((element.props as { className: string }).className).toBe('st-AspectRatio st-r-ratio');
   });
 
   it('renders the default element', () => {

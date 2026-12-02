@@ -3,6 +3,7 @@
 
 @import './helpers.css';
 @import '../components/box/box.css';
+@import '../components/aspect-ratio/aspect-ratio.css';
 @import '../components/container/container.css';
 @import '../components/flex/flex.css';
 @import '../components/grid/grid.css';
