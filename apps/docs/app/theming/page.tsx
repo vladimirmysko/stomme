@@ -5,6 +5,7 @@ import {
   Code,
   Flex,
   Grid,
+  Heading,
   Link,
   Strong,
   Switch,
@@ -15,7 +16,7 @@ import {
 } from 'stomme';
 import { ArrowLeftIcon, ArrowRightIcon } from 'stomme/icons';
 
-import { CodeBlock, Demo, DocsPage, P, Section } from '../_components/docs-page';
+import { CodeBlock, Demo, DocsPage, P, Section, SubHeading } from '../_components/docs-page';
 import { exampleStyles, Label } from '../_components/examples';
 
 export const metadata: Metadata = { title: 'Theming' };
@@ -27,7 +28,12 @@ const toc = [
   { id: 'appearance', title: 'Appearance' },
   { id: 'nested-themes', title: 'Nested themes' },
   { id: 'direction', title: 'Direction' },
+  { id: 'fonts', title: 'Fonts' },
 ] as const;
+
+const serif = {
+  '--default-font-family': "'Iowan Old Style', Georgia, serif",
+} as React.CSSProperties;
 
 export default function Theming() {
   return (
@@ -168,6 +174,85 @@ import { ThemeProvider } from 'next-themes';
               </Flex>
             </Theme>
           ))}
+        </Demo>
+      </Section>
+      <Section {...toc[6]}>
+        <P>
+          Stomme uses the system font and loads none of its own. To use another, load it as you
+          would any font and point the font tokens at it. Headings and <Code>Strong</Code> follow{' '}
+          <Code>--default-font-family</Code> unless you set theirs.
+        </P>
+        <CodeBlock title="app/globals.css">{`
+.stomme {
+  --default-font-family: 'Inter', system-ui, sans-serif;
+  --heading-font-family: var(--default-font-family);
+  --code-font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+`}</CodeBlock>
+        <P>
+          Set the tokens on <Code>.stomme</Code>, not <Code>:root</Code>. Every Theme declares them
+          on its own element, so a value inherited from <Code>:root</Code> loses to that
+          declaration. Rules outside a cascade layer beat Stomme&apos;s tokens without{' '}
+          <Code>!important</Code>. With <Code>next/font</Code>, give the font a{' '}
+          <Code>variable</Code>, put its class on <Code>&lt;html&gt;</Code> and use the variable in
+          the token:
+        </P>
+        <CodeBlock title="app/layout.tsx">{`
+import { Inter } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+
+<html lang="en" className={inter.variable}>
+  <body>
+    <Theme>{children}</Theme>
+  </body>
+</html>
+
+/* app/globals.css */
+.stomme {
+  --default-font-family: var(--font-inter), system-ui, sans-serif;
+}
+`}</CodeBlock>
+        <P>
+          <Code>Em</Code> and <Code>Quote</Code> are set in a serif italic by default, through{' '}
+          <Code>--em-font-family</Code> and <Code>--quote-font-family</Code>. Their{' '}
+          <Code>--em-font-size-adjust</Code> and <Code>--quote-font-size-adjust</Code> of{' '}
+          <Code>1.18</Code> make up for the serif&apos;s smaller glyphs; set them to <Code>1</Code>{' '}
+          if you point these tokens at your sans. The leading trim and letter spacing are tuned for
+          the system font: if <Code>trim</Code> looks off with yours, adjust{' '}
+          <Code>--default-leading-trim-start</Code> and <Code>--default-leading-trim-end</Code>.
+        </P>
+        <SubHeading>Weights</SubHeading>
+        <P>
+          Every weight in Stomme comes from four tokens: body text and{' '}
+          <Code>weight=&quot;regular&quot;</Code> use <Code>--font-weight-regular</Code>, buttons
+          and badges <Code>--font-weight-medium</Code>, headings and <Code>Strong</Code>{' '}
+          <Code>--font-weight-bold</Code>. Set them to any weight your font has; in-between values
+          like <Code>440</Code> need a variable font, or the browser rounds them to the nearest
+          weight it has.
+        </P>
+        <CodeBlock title="app/globals.css">{`
+.stomme {
+  --font-weight-light: 300;
+  --font-weight-regular: 440;
+  --font-weight-medium: 540;
+  --font-weight-bold: 640;
+}
+`}</CodeBlock>
+        <Demo layout="stretch">
+          <Grid columns="repeat(auto-fit, minmax(240px, 1fr))" gap="4">
+            {[
+              { label: 'System font', style: undefined },
+              { label: 'Serif, set on the Theme', style: serif },
+            ].map(({ label, style }) => (
+              <Theme key={label} style={style} className={exampleStyles.card}>
+                <Heading size="5">The quick brown fox</Heading>
+                <Text size="2" color="gray">
+                  {label}
+                </Text>
+              </Theme>
+            ))}
+          </Grid>
         </Demo>
       </Section>
     </DocsPage>
