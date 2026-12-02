@@ -33,7 +33,7 @@ import * as icons from '../icons';
  * Callout, the parts of Table inside the table) have no 'use client' and must stay
  * server components. Calling one as a plain function, outside any React
  * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
- * calls none. See docs/decisions/0006-layout-components.md.
+ * calls none.
  */
 describe('components on the server', () => {
   it.each([

@@ -5,7 +5,7 @@ import type { PropDef, PropsOf } from './prop-def';
  * Props shared by the typography components (Text, Heading, Link, Code, …).
  * Each component defines its own `size`, scoped to its class, because the
  * steps mean different things: Heading has tighter line heights, Code and Kbd
- * shrink their font. See docs/decisions/0007-typography-components.md.
+ * shrink their font.
  */
 
 /** Steps of the type scale, `--font-size-1` to `--font-size-9`. */

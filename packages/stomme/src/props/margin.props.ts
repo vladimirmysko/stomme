@@ -17,8 +17,7 @@ function marginToken(value: string): string {
 /**
  * Every side is a longhand, set through `--margin-<side>` so a component can
  * adjust it (a ghost Button adds its negative offset). `auto` sets the margin
- * itself: an offset can't be added to it. See
- * docs/decisions/0011-margin-overrides.md.
+ * itself: an offset can't be added to it.
  */
 function margin(
   className: string,

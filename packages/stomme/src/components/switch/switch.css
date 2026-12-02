@@ -32,7 +32,7 @@
     -webkit-tap-highlight-color: transparent;
     /* Mirrored in right-to-left text: the fill, the thumb's start and travel
        and its side shadow are all drawn left to right, as in Radix, and one
-       flip turns them around (docs/decisions/0025-text-direction.md). */
+       flip turns them around. */
     scale: calc(1 - 2 * var(--stomme-rtl, 0)) 1;
   }
 
@@ -305,9 +305,8 @@
     transition: none;
   }
 
-  /* Invalid, in a Field: red, as Field.Control and Checkbox are
-     (docs/decisions/0009-field.md). Only an unchecked switch can fail
-     `required`. Radix Themes has no invalid state. */
+  /* Invalid, in a Field: red, as Field.Control and Checkbox are.
+     Only an unchecked switch can fail `required`. Radix Themes has no invalid state. */
 
   .st-SwitchRoot:where([data-invalid]:not([data-disabled], [data-readonly])) {
     --switch-focus-color: var(--red-8);

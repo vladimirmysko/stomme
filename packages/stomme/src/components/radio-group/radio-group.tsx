@@ -16,7 +16,7 @@ import { Text } from '../text/text';
 /*
  * Base UI's RadioGroup with the parts, props and look of Radix Themes'. The
  * root's look reaches the items through context, as in Radix; the group is a
- * client component anyway. See docs/decisions/0020-radio.md.
+ * client component anyway.
  */
 
 interface RadioGroupContextValue {

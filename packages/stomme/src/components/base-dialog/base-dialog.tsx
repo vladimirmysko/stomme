@@ -22,7 +22,7 @@ import {
  * The parts AlertDialog shares with the Dialog to come, as in Radix Themes'
  * BaseDialog. Base UI's AlertDialog parts other than Root and Trigger are its
  * Dialog parts, so these work under either Root. Not exported from the
- * package. See docs/decisions/0013-alert-dialog.md.
+ * package.
  */
 
 /** Which dialog a part belongs to; it adds `st-<name>Popup` and so on beside the shared classes. */

@@ -10,7 +10,7 @@ import { tableCellPropDefs, tableRowPropDefs } from './table.props';
 /*
  * The parts of Table inside the `table`. They have no state and no
  * 'use client': on the server `useRender` runs no hooks, so they are server
- * components, as Box is (docs/decisions/0006-layout-components.md). Only
+ * components, as Box is. Only
  * Table.Root, in table-root.tsx, is a client component.
  */
 

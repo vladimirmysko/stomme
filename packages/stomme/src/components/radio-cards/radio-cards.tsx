@@ -23,7 +23,7 @@ import {
 /*
  * Base UI's RadioGroup laid out as a Grid of cards, with the parts, props and
  * look of Radix Themes' RadioCards. Each card is the radio itself: no circle,
- * an outline when checked. See docs/decisions/0020-radio.md.
+ * an outline when checked.
  */
 
 /** Only there to catch an item outside a root; the look is all CSS. */

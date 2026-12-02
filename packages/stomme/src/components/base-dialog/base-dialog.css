@@ -4,8 +4,7 @@
  * scroll padding become Base UI's Backdrop, Viewport and a padding `div`;
  * Radix's content is the Popup. Sizes come from the size utilities as
  * `--dialog-content-*` properties. Animations are transitions on Base UI's
- * `data-starting-style` / `data-ending-style`, with Radix's timings. See
- * docs/decisions/0013-alert-dialog.md.
+ * `data-starting-style` / `data-ending-style`, with Radix's timings.
  */
 @layer stomme.components {
   /* The Theme that carries the tokens into the portal. It has no box of its own. */

@@ -6,8 +6,7 @@
  * `scroll` while it scrolls or the pointer is on the bar, `auto` and `always`
  * whenever they are mounted. They fade out after
  * `--scrollarea-scroll-hide-delay`. Sizes come from the size utilities as
- * `--scrollarea-scrollbar-*` properties. See docs/decisions/0015-table.md and
- * 0021-scroll-area.md.
+ * `--scrollarea-scrollbar-*` properties.
  */
 @layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 

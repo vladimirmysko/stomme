@@ -20,7 +20,6 @@ import {
 /*
  * Radix Themes' ScrollArea on Base UI's parts: a native scroll container with
  * thin overlay scrollbars. Table.Root wraps its table in one, as in Radix.
- * See docs/decisions/0015-table.md and 0021-scroll-area.md.
  */
 
 /**

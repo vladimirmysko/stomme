@@ -26,7 +26,7 @@ import {
 /*
  * Base UI's Field with Radix Themes' TextField as its control. Base UI supplies
  * labelling, descriptions, validation and the state attributes
- * (`data-invalid`, `data-disabled`, …); see docs/decisions/0009-field.md.
+ * (`data-invalid`, `data-disabled`, …).
  */
 
 // Root

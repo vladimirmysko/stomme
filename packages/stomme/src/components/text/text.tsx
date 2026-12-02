@@ -47,7 +47,7 @@ export interface TextProps
  */
 export function Text(props: TextProps): React.ReactElement {
   const { render, ref, color, highContrast, truncate, ...rest } = props;
-  // A server component, like Box. See docs/decisions/0007-typography-components.md.
+  // A server component, like Box.
   return useRender({
     defaultTagName: 'span',
     render,

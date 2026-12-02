@@ -44,8 +44,7 @@ export function Spinner(props: SpinnerProps): React.ReactElement {
 
 function SpinnerLeaves(props: Omit<SpinnerProps, 'loading' | 'children'>): React.ReactElement {
   const { render, ref, size = spinnerDefaults.size, ...rest } = props;
-  // No 'use client': on the server `useRender` runs no hooks. See
-  // docs/decisions/0006-layout-components.md.
+  // No 'use client': on the server `useRender` runs no hooks.
   return useRender({
     defaultTagName: 'span',
     render,

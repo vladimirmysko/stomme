@@ -21,6 +21,6 @@ export interface BoxProps
 export function Box(props: BoxProps): React.ReactElement {
   const { render, ref, ...rest } = props;
   // No 'use client': on the server `useRender` runs no hooks, so Box is a server
-  // component. See docs/decisions/0006-layout-components.md.
+  // component.
   return useRender({ render, ref, props: extractProps(rest, propDefs, 'st-Box') });
 }

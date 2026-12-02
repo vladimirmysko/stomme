@@ -9,7 +9,7 @@ import {
 /**
  * The sizes radix-ui.com gives icons in icon buttons: 15, 18 and 22px at sizes
  * 1 to 3. It shows no size 4; 26px keeps the icon at about the same share of
- * the button (0.55 of 48px). See docs/decisions/0010-icon-button.md.
+ * the button (0.55 of 48px).
  */
 const iconSizes: Record<ButtonSize, number> = { '1': 15, '2': 18, '3': 22, '4': 26 };
 

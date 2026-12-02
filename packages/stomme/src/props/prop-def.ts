@@ -6,8 +6,7 @@ import type { Breakpoint, Responsive } from './breakpoints';
  * The same definition drives the component at runtime and
  * scripts/generate-utilities.ts, which writes the CSS for every value at every
  * breakpoint. Both sides get their names from `utilityClass` and
- * `utilityProperty` below, so they can't drift apart. See
- * docs/decisions/0006-layout-components.md.
+ * `utilityProperty` below, so they can't drift apart.
  */
 export interface PropDef<Value extends string = string, Arbitrary extends boolean = boolean> {
   /** Class stem: `p` gives `st-r-p-3`, `md:st-r-p-3`, and `st-r-p` for other values. */
@@ -34,7 +33,7 @@ export interface PropDef<Value extends string = string, Arbitrary extends boolea
    * reads `var(--margin-top-override, var(--margin-top))`. A ghost Button
    * defines the override to add its negative offset. Values in `direct` set
    * the properties themselves and can't be adjusted (`auto`). Not combined
-   * with `rules`. See docs/decisions/0011-margin-overrides.md.
+   * with `rules`.
    */
   override?: { direct: readonly Value[] };
   /** Limits the classes to one component, as `<scope>:where(.<class>)`. */

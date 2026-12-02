@@ -13,7 +13,7 @@
    * padding back with negative margins: at rest its label lines up with the
    * content around it. A margin prop adds to the offset (`mt="2"` is
    * space-2 minus the padding), through the overrides the margin utilities
-   * read (docs/decisions/0011-margin-overrides.md). `--margin-*` start at zero
+   * read. `--margin-*` start at zero
    * here so they aren't inherited; a margin utility, in a later layer, wins.
    */
   .st-Button:where(.st-variant-ghost) {
@@ -43,13 +43,12 @@
    * leave 0 to 6 of their 15 units empty beside it. A Stomme icon at the start
    * or end of the content is pulled into the padding by the empty space on
    * that side (`--icon-inset-left` / `-right`, set by each icon), so the
-   * padding is measured to the drawing (docs/decisions/0014-optical-icon-alignment.md).
+   * padding is measured to the drawing.
    * The button shrinks by as much. The drawing isn't mirrored in right-to-left
    * text, so there the start is its right side: `--stomme-rtl` (0 or 1, from
-   * the nearest `dir`) picks the side, since `:dir()` doesn't survive bundlers
-   * (docs/decisions/0025-text-direction.md). Which edge holds an element
-   * comes from Button, since CSS can't see text nodes; a loading button's
-   * content is one level down.
+   * the nearest `dir`) picks the side, since `:dir()` doesn't survive bundlers.
+   * Which edge holds an element comes from Button, since CSS can't see text
+   * nodes; a loading button's content is one level down.
    */
   .st-Button :where(.st-Icon) {
     --button-icon-inset-left: var(--icon-inset-left, 0);

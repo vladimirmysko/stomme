@@ -21,7 +21,7 @@ import {
 /*
  * The only part of Table with state: Base UI's ScrollArea, which lets a wide
  * table scroll sideways inside its frame. The other parts are server
- * components, in table.tsx. See docs/decisions/0015-table.md.
+ * components, in table.tsx.
  */
 
 const rootPropDefs = { ...tableRootPropDefs, ...marginPropDefs };

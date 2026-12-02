@@ -153,7 +153,7 @@
     background-color: transparent;
   }
 
-  /* Invalid, in a Field: red, as Field.Control is (docs/decisions/0009-field.md).
+  /* Invalid, in a Field: red, as Field.Control is.
      Radix Themes has no invalid state. */
 
   .st-BaseCheckbox:where([data-invalid]:not([data-disabled], [data-readonly])) {

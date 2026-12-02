@@ -18,7 +18,7 @@ import {
  * No part has state or 'use client': on the server `useRender` runs no hooks,
  * so Callout is a server component, like Badge. Radix passes the root's size
  * to Callout.Text through React context; here the size utility sets custom
- * properties that Callout.Text reads. See docs/decisions/0018-callout.md.
+ * properties that Callout.Text reads.
  */
 
 // Root

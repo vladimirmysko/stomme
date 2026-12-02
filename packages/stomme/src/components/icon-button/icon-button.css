@@ -8,8 +8,7 @@
   /*
    * A ghost icon button is padded only so its hover fill has room, and pulls
    * that padding back with negative margins: at rest its icon lines up with the
-   * content around it. A margin prop adds to the offset, as on a ghost Button
-   * (docs/decisions/0011-margin-overrides.md).
+   * content around it. A margin prop adds to the offset, as on a ghost Button.
    */
   .st-IconButton:where(.st-variant-ghost) {
     --margin-top: 0px;

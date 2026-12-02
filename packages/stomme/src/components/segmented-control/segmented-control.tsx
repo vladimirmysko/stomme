@@ -21,7 +21,7 @@ import {
  * Base UI's ToggleGroup with the parts, props and look of Radix Themes'
  * SegmentedControl: one item is selected, and pressing it again keeps it so.
  * The root holds the value and tells the items, which are radios to assistive
- * technology, as Radix's are. See docs/decisions/0022-segmented-control.md.
+ * technology, as Radix's are.
  */
 
 interface SegmentedControlContextValue {

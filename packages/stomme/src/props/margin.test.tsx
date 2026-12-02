@@ -10,10 +10,9 @@ import type { MarginProps } from './margin.props';
 
 afterEach(cleanup);
 
-// Margins go through `--margin-*` and their overrides
-// (docs/decisions/0011-margin-overrides.md); outside a ghost button they must
-// come out as plain margins. jsdom's window is 1024px wide: `md` applies, `lg`
-// doesn't.
+// Margins go through `--margin-*` and their overrides; outside a ghost
+// button they must come out as plain margins. jsdom's window is 1024px wide:
+// `md` applies, `lg` doesn't.
 describe('margin props', () => {
   let removeStyles: () => void;
   beforeAll(() => {

@@ -16,8 +16,8 @@ interface AvatarSizeStyle {
 }
 
 /**
- * Radix Themes' Avatar sizes. Two departures, see
- * docs/decisions/0016-avatar.md: sizes 6 to 9 follow `--scaling` like the
+ * Radix Themes' Avatar sizes. Two departures:
+ * sizes 6 to 9 follow `--scaling` like the
  * others, and every size sets the two-letter font size (Radix leaves it out
  * from size 5 up, so a responsive size kept the smaller size's value).
  */

@@ -3,7 +3,7 @@
  * properties on the root. Rows draw their rules and fills through each cell's
  * `box-shadow` and `background-color`, from `--table-row-box-shadow` and
  * `--table-row-background-color`, so a variant or a section restyles its rows
- * by setting the variables. See docs/decisions/0015-table.md.
+ * by setting the variables.
  */
 @layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
 

@@ -10,7 +10,6 @@
  * also gets the empty space beside its drawing (scripts/icon-bounds.ts), which
  * buttons use for optical alignment. The files
  * are committed; src/icons/icons.test.tsx checks them against Radix.
- * See docs/decisions/0008-button-and-icons.md.
  */
 import * as radixIcons from '@radix-ui/react-icons';
 import manifest from '@radix-ui/react-icons/manifest.json' with { type: 'json' };

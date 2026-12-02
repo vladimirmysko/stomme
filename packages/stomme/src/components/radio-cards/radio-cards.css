@@ -108,7 +108,7 @@
   }
 
   /* Invalid, in a Field: a red border, as Field.Control and the checkboxes
-     have (docs/decisions/0009-field.md). Radix Themes has no invalid state. */
+     have. Radix Themes has no invalid state. */
 
   .st-RadioCardsItem:where(
       [data-invalid][data-unchecked]:not([data-disabled], [data-readonly])

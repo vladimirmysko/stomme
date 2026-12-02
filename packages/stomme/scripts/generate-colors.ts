@@ -4,7 +4,7 @@
  * Each scale is declared under `:root, .light` and again under `.dark`, so any
  * element with an appearance class re-declares the whole scale and the nearest
  * ancestor wins. Tokens derived from a scale sit in the same blocks for the same
- * reason. See docs/decisions/0004-appearance-without-light-dark.md.
+ * reason.
  */
 import * as radix from '@radix-ui/colors';
 import { mkdir, rm, writeFile } from 'node:fs/promises';

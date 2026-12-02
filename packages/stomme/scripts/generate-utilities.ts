@@ -5,7 +5,6 @@
  *
  * The props come from every `PropDefs` object exported by a `src/**\/*.props.ts`
  * file, so a new component's props get their CSS without registering anywhere.
- * See docs/decisions/0006-layout-components.md.
  */
 import { readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';

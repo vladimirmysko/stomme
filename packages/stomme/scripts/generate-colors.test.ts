@@ -17,7 +17,7 @@ describe('generated colour tokens', () => {
   });
 
   // Bundlers such as Next's Lightning CSS polyfill light-dark() with variables
-  // resolved at :root, which breaks nested themes. See ADR 0004.
+  // resolved at :root, which breaks nested themes.
   it('never uses light-dark()', () => {
     for (const file of readdirSync(dir)) {
       expect(read(file)).not.toContain('light-dark(');

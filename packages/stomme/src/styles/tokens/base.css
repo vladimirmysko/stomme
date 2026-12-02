@@ -8,8 +8,7 @@
  *
  * Tokens that differ by appearance use the `--stomme-light` / `--stomme-dark`
  * switches: `var(--stomme-light, A) var(--stomme-dark, B)` is A under the nearest
- * `.light` and B under the nearest `.dark`. See
- * docs/decisions/0004-appearance-without-light-dark.md.
+ * `.light` and B under the nearest `.dark`.
  */
 
 @layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
@@ -40,7 +39,7 @@
    * it and works in `calc()`. Custom properties inherit, so the nearest `dir`
    * wins, which a `[dir="rtl"] .x` selector can't express. `:dir()` would, but
    * Lightning CSS lowers it to a list of `:lang()`s for browsers without it,
-   * ours and Next.js's included. See docs/decisions/0025-text-direction.md.
+   * ours and Next.js's included.
    */
   :where([dir='ltr' i]) {
     --stomme-rtl: 0;

@@ -17,7 +17,7 @@ import {
  * Radix Themes' AlertDialog on Base UI's: Root and Trigger are Base UI's,
  * Content bundles the portal, backdrop, viewport and popup, and Base UI's
  * Close becomes Radix's Action and Cancel. As in Radix, Cancel gets the focus
- * when the dialog opens. See docs/decisions/0013-alert-dialog.md.
+ * when the dialog opens.
  */
 
 // Root and Trigger

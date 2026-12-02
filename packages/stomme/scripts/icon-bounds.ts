@@ -2,7 +2,6 @@
  * How much empty space an icon leaves beside its drawing, left and right, on
  * the 15-unit grid. scripts/icons.ts writes it into each icon, so a button can
  * pull an icon into its padding by that much (optical alignment).
- * See docs/decisions/0014-optical-icon-alignment.md.
  *
  * Covers what Radix Icons draw with: `path` with absolute `M L H V C Z`
  * commands, `rect` and `circle`, transformed by `matrix()` or `rotate()`. Anything

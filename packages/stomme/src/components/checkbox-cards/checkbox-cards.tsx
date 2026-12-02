@@ -22,7 +22,7 @@ import {
 
 /*
  * Base UI's CheckboxGroup laid out as a Grid of cards, with the parts, props
- * and look of Radix Themes' CheckboxCards. See docs/decisions/0019-checkbox.md.
+ * and look of Radix Themes' CheckboxCards.
  */
 
 interface CheckboxCardsContextValue {

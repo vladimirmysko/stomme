@@ -145,8 +145,8 @@
     background-color: var(--gray-a3);
   }
 
-  /* Invalid, in a Field: red, as Field.Control and Checkbox are
-     (docs/decisions/0009-field.md). Radix Themes has no invalid state. */
+  /* Invalid, in a Field: red, as Field.Control and Checkbox are.
+     Radix Themes has no invalid state. */
 
   .st-BaseRadio:where([data-invalid]:not([data-disabled], [data-readonly])) {
     --radio-focus-color: var(--red-8);

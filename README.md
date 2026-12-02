@@ -380,7 +380,6 @@ To ship only some colours, import `stomme/tokens/base.css` and the scales you us
 | `apps/docs`              | Next.js docs app, where everything is tried out |
 | `packages/eslint-config` | Shared ESLint config (private)                  |
 | `packages/tsconfig`      | Shared TypeScript config (private)              |
-| `docs/decisions`         | Why things are the way they are                 |
 
 ```bash
 bun install

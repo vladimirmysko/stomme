@@ -8,7 +8,6 @@ import { targets } from '../../scripts/css-targets';
 import { Theme } from '../components/theme';
 import { addStyles } from '../test/styles';
 
-// docs/decisions/0025-text-direction.md
 const src = join(import.meta.dirname, '..');
 
 afterEach(cleanup);

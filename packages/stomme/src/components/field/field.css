@@ -6,7 +6,7 @@
  * state on the input (`data-invalid`, `data-disabled`, …), so the box reads it
  * through `:has()`. Sizes come from the size utilities as `--field-*`
  * properties. Physical sides in Radix are logical here, so slots and padding
- * flip in right-to-left text. See docs/decisions/0009-field.md.
+ * flip in right-to-left text.
  */
 @layer stomme.components {
   /* The default gap; the `gap` prop's utilities come later and win. */

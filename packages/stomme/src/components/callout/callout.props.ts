@@ -27,7 +27,7 @@ export const calloutRootPropDefs: { size: PropDef<CalloutSize, false> } = {
    * Besides the root's own spacing, a size sets the text step of Callout.Text
    * through custom properties, in place of the React context Radix uses, so
    * Callout stays a server component. A `size` on Callout.Text is a utility,
-   * in a later layer, and wins. See docs/decisions/0018-callout.md.
+   * in a later layer, and wins.
    */
   size: {
     className: 'size',
