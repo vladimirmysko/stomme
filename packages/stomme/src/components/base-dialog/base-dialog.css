@@ -1,7 +1,7 @@
 /*
- * What AlertDialog shares with the Dialog to come: Radix Themes' BaseDialog on
- * Base UI's parts. Radix's overlay (with its `::before` fill), scroll area and
- * scroll padding become Base UI's Backdrop, Viewport and a padding `div`;
+ * What AlertDialog and Dialog share: Radix Themes' BaseDialog on Base UI's
+ * parts. Radix's overlay (with its `::before` fill), scroll area and scroll
+ * padding become Base UI's Backdrop, Viewport and a padding `div`;
  * Radix's content is the Popup. Sizes come from the size utilities as
  * `--dialog-content-*` properties. Animations are transitions on Base UI's
  * `data-starting-style` / `data-ending-style`, with Radix's timings.
@@ -31,6 +31,15 @@
     inset: 0;
     display: flex;
     overflow: auto;
+  }
+
+  /* A non-modal dialog leaves the page usable around the popup. */
+  .st-BaseDialogViewport:where(.st-non-modal) {
+    pointer-events: none;
+  }
+
+  .st-BaseDialogViewport:where(.st-non-modal) .st-BaseDialogPopup {
+    pointer-events: auto;
   }
 
   /*

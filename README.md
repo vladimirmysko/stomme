@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -152,6 +152,30 @@ import { AlertDialog, Button, Flex } from 'stomme';
     </Flex>
   </AlertDialog.Content>
 </AlertDialog.Root>;
+```
+
+### Dialogs
+
+`Dialog` is Base UI's Dialog with the parts and look of
+[Radix Themes' Dialog](https://www.radix-ui.com/themes/docs/components/dialog).
+`Dialog.Content` takes the same `size`, `align` and width and height props as
+`AlertDialog.Content`. It closes on `Esc`, a press outside and `Dialog.Close`;
+`modal={false}` on the Root drops the backdrop and leaves the page usable.
+
+```tsx
+import { Button, Dialog, Flex } from 'stomme';
+
+<Dialog.Root>
+  <Dialog.Trigger render={<Button />}>Edit profile</Dialog.Trigger>
+  <Dialog.Content maxWidth="450px">
+    <Dialog.Title>Edit profile</Dialog.Title>
+    <Dialog.Description size="2">Make changes to your profile.</Dialog.Description>
+    <Flex gap="3" mt="4" justify="end">
+      <Dialog.Close render={<Button variant="soft" color="gray" />}>Cancel</Dialog.Close>
+      <Dialog.Close render={<Button />}>Save</Dialog.Close>
+    </Flex>
+  </Dialog.Content>
+</Dialog.Root>;
 ```
 
 ### Tables

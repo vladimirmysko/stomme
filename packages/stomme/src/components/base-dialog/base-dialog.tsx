@@ -19,10 +19,9 @@ import {
 } from './base-dialog.props';
 
 /*
- * The parts AlertDialog shares with the Dialog to come, as in Radix Themes'
- * BaseDialog. Base UI's AlertDialog parts other than Root and Trigger are its
- * Dialog parts, so these work under either Root. Not exported from the
- * package.
+ * The parts AlertDialog and Dialog share, as in Radix Themes' BaseDialog.
+ * Base UI's AlertDialog parts other than Root and Trigger are its Dialog
+ * parts, so these work under either Root. Not exported from the package.
  */
 
 /** Which dialog a part belongs to; it adds `st-<name>Popup` and so on beside the shared classes. */
@@ -56,10 +55,18 @@ export interface BaseDialogContentProps
  * included.
  */
 export function BaseDialogContent(
-  props: BaseDialogContentProps & { name: BaseDialogName },
+  props: BaseDialogContentProps & {
+    name: BaseDialogName;
+    /**
+     * The Root's `modal`. Unless it is `true`, the page stays usable: no
+     * backdrop, and presses outside the popup go through the viewport.
+     */
+    modal?: BaseUIDialog.Root.Props['modal'];
+  },
 ): React.ReactElement {
   const {
     name,
+    modal = true,
     size = dialogDefaults.size,
     align = dialogDefaults.align,
     container,
@@ -86,8 +93,16 @@ export function BaseDialogContent(
         hasBackground={false}
         className="st-BaseDialogTheme"
       >
-        <BaseUIDialog.Backdrop className={`st-BaseDialogBackdrop st-${name}Backdrop`} />
-        <BaseUIDialog.Viewport className={`st-BaseDialogViewport st-${name}Viewport`}>
+        {modal === true && (
+          <BaseUIDialog.Backdrop className={`st-BaseDialogBackdrop st-${name}Backdrop`} />
+        )}
+        <BaseUIDialog.Viewport
+          className={classNames(
+            'st-BaseDialogViewport',
+            `st-${name}Viewport`,
+            modal !== true && 'st-non-modal',
+          )}
+        >
           <div
             className={classNames(
               'st-BaseDialogScrollPadding',

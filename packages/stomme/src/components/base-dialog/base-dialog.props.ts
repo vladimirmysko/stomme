@@ -1,9 +1,9 @@
 import type { PropDef } from '../../props/prop-def';
 
 /*
- * What AlertDialog shares with the Dialog to come, as in Radix Themes'
- * BaseDialog. Both have the same sizes, so `size` is scoped to the shared
- * popup class rather than to each component.
+ * What AlertDialog and Dialog share, as in Radix Themes' BaseDialog. Both
+ * have the same sizes, so `size` is scoped to the shared popup class rather
+ * than to each component.
  */
 
 export const dialogSizes = ['1', '2', '3', '4'] as const;

@@ -13,6 +13,7 @@ export * from './components/button';
 export * from './components/code';
 export * from './components/container';
 export * from './components/data-list';
+export * from './components/dialog';
 export * from './components/em';
 export * from './components/field';
 export * from './components/flex';

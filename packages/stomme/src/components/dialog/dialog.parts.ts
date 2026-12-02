@@ -1,0 +1,16 @@
+export {
+  DialogClose as Close,
+  DialogContent as Content,
+  DialogDescription as Description,
+  DialogRoot as Root,
+  DialogTitle as Title,
+  DialogTrigger as Trigger,
+  createDialogHandle as createHandle,
+  type DialogCloseProps as CloseProps,
+  type DialogContentProps as ContentProps,
+  type DialogDescriptionProps as DescriptionProps,
+  type DialogHandle as Handle,
+  type DialogRootProps as RootProps,
+  type DialogTitleProps as TitleProps,
+  type DialogTriggerProps as TriggerProps,
+} from './dialog';
