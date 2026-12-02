@@ -13,6 +13,7 @@ import { Em } from './em/em';
 import { Flex } from './flex/flex';
 import { Grid } from './grid/grid';
 import { Heading } from './heading/heading';
+import { Inset } from './inset/inset';
 import { Kbd } from './kbd/kbd';
 import { Link } from './link/link';
 import { Quote } from './quote/quote';
@@ -31,7 +32,7 @@ import { VisuallyHidden } from './visually-hidden/visually-hidden';
 import * as icons from '../icons';
 
 /*
- * The layout, typography and static components (AspectRatio, Spinner,
+ * The layout, typography and static components (AspectRatio, Inset, Spinner,
  * VisuallyHidden, icons, Callout, DataList, the parts of Table inside the
  * table) have no 'use client' and must stay server components. Calling one as
  * a plain function, outside any React render, throws if it calls a hook. Without `document`, Base UI's `useRender`
@@ -119,6 +120,14 @@ describe('components on the server', () => {
     const element = AspectRatio({ ratio: 2 });
     expect(element.type).toBe('div');
     expect((element.props as { className: string }).className).toBe('st-AspectRatio st-r-ratio');
+  });
+
+  it('renders Inset without hooks', () => {
+    const element = Inset({ side: 'top', pb: 'current' });
+    expect(element.type).toBe('div');
+    expect((element.props as { className: string }).className).toBe(
+      'st-Inset st-r-side-top st-r-pb-current',
+    );
   });
 
   it('renders the default element', () => {

@@ -13,6 +13,12 @@
     overflow: auto;
     padding: var(--hover-card-content-padding);
     border-radius: var(--hover-card-content-border-radius);
+    /* What an Inset inside bleeds into. */
+    --inset-padding-top: var(--hover-card-content-padding);
+    --inset-padding-right: var(--hover-card-content-padding);
+    --inset-padding-bottom: var(--hover-card-content-padding);
+    --inset-padding-left: var(--hover-card-content-padding);
+    --inset-border-radius: var(--hover-card-content-border-radius);
     background-color: var(--color-panel-solid);
     box-shadow: var(--shadow-4);
     outline: none;

@@ -1,0 +1,52 @@
+/*
+ * Ported from Radix Themes' Inset. The container sets `--inset-padding-<edge>`,
+ * `--inset-border-width` and `--inset-border-radius` (Dialog, HoverCard and the
+ * cards do); the side, clip and padding utilities (inset.props.ts) read them.
+ * The defaults here are `side="all"` and `clip="border-box"`, so a responsive
+ * prop without an `initial` value still starts from them.
+ */
+@layer stomme.components {
+  .st-Inset {
+    box-sizing: border-box;
+    overflow: hidden;
+
+    /* Margin props set these; reset them so they aren't inherited from an
+       ancestor that has them. */
+    --margin-top: 0px;
+    --margin-right: 0px;
+    --margin-bottom: 0px;
+    --margin-left: 0px;
+
+    /* clip="border-box" */
+    --inset-border-radius-calc: calc(
+      var(--inset-border-radius, 0px) - var(--inset-border-width, 0px)
+    );
+    --inset-padding-top-calc: var(--inset-padding-top, 0px);
+    --inset-padding-right-calc: var(--inset-padding-right, 0px);
+    --inset-padding-bottom-calc: var(--inset-padding-bottom, 0px);
+    --inset-padding-left-calc: var(--inset-padding-left, 0px);
+
+    /* side="all" */
+    --margin-top-override: calc(var(--margin-top) - var(--inset-padding-top-calc));
+    --margin-right-override: calc(var(--margin-right) - var(--inset-padding-right-calc));
+    --margin-bottom-override: calc(var(--margin-bottom) - var(--inset-padding-bottom-calc));
+    --margin-left-override: calc(var(--margin-left) - var(--inset-padding-left-calc));
+    border-radius: var(--inset-border-radius-calc);
+
+    /* Every override is set above, so these are never invalid, even if a
+       bundler merges them into one `margin`. */
+    margin-top: var(--margin-top-override);
+    margin-right: var(--margin-right-override);
+    margin-bottom: var(--margin-bottom-override);
+    margin-left: var(--margin-left-override);
+  }
+
+  /* Children don't inherit the overrides: a child's own margin props read
+     `var(--margin-top-override, var(--margin-top))`. */
+  :where(.st-Inset) > * {
+    --margin-top-override: initial;
+    --margin-right-override: initial;
+    --margin-bottom-override: initial;
+    --margin-left-override: initial;
+  }
+}

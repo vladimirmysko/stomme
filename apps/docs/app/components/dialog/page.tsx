@@ -105,7 +105,7 @@ import { Button, Dialog } from 'stomme';
         <P>
           <Code>size</Code> (<Code>&quot;1&quot;</Code> to <Code>&quot;4&quot;</Code>, which can be
           responsive) sets the padding and corner radius. It is <Code>&quot;3&quot;</Code> unless
-          set. Content that bleeds to the popup&apos;s edges can read the padding from{' '}
+          set. An Inset bleeds through it to the popup&apos;s edges; other content can read it from{' '}
           <Code>--dialog-content-padding</Code>.
         </P>
         <Demo>

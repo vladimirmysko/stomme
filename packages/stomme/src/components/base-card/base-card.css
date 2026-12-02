@@ -7,6 +7,23 @@
  */
 @layer stomme.components {
   .st-BaseCard {
+    /* What an Inset inside bleeds into: the padding inside the border, left
+       and right from the logical padding in the current direction. */
+    --inset-border-width: var(--base-card-border-width);
+    --inset-border-radius: var(--base-card-border-radius);
+    --inset-padding-top: calc(var(--base-card-padding-top) - var(--base-card-border-width));
+    --inset-padding-bottom: calc(var(--base-card-padding-bottom) - var(--base-card-border-width));
+    --inset-padding-left: calc(
+      var(--base-card-padding-inline-start) +
+        (var(--base-card-padding-inline-end) - var(--base-card-padding-inline-start)) *
+        var(--stomme-rtl, 0) - var(--base-card-border-width)
+    );
+    --inset-padding-right: calc(
+      var(--base-card-padding-inline-end) +
+        (var(--base-card-padding-inline-start) - var(--base-card-padding-inline-end)) *
+        var(--stomme-rtl, 0) - var(--base-card-border-width)
+    );
+
     position: relative;
     display: block;
     box-sizing: border-box;

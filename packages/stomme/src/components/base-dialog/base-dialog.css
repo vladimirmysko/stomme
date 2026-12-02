@@ -63,6 +63,12 @@
     overflow: auto;
     padding: var(--dialog-content-padding);
     border-radius: var(--dialog-content-border-radius);
+    /* What an Inset inside bleeds into. */
+    --inset-padding-top: var(--dialog-content-padding);
+    --inset-padding-right: var(--dialog-content-padding);
+    --inset-padding-bottom: var(--dialog-content-padding);
+    --inset-padding-left: var(--dialog-content-padding);
+    --inset-border-radius: var(--dialog-content-border-radius);
     background-color: var(--color-panel-solid);
     box-shadow: var(--shadow-6);
     outline: none;

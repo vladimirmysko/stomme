@@ -26,6 +26,7 @@ export const navigation: NavGroup[] = [
       { title: 'Grid', href: '/components/grid' },
       { title: 'Container', href: '/components/container' },
       { title: 'Aspect Ratio', href: '/components/aspect-ratio' },
+      { title: 'Inset', href: '/components/inset' },
     ],
   },
   {

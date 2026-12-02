@@ -21,6 +21,7 @@ export * from './components/grid';
 export * from './components/heading';
 export * from './components/hover-card';
 export * from './components/icon-button';
+export * from './components/inset';
 export * from './components/kbd';
 export * from './components/link';
 export * from './components/quote';
