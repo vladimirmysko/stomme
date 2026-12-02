@@ -2,8 +2,6 @@
 
 **Status:** Accepted (2026-11-22)
 
-**Superseded in part by [0026](0026-ui-sdk.md):** Badge renders through `renderElement` instead of `useRender`.
-
 ## Context
 
 Radix Themes 3.3's Badge is a `span` with `size` (`1` to `3`, responsive, `1`

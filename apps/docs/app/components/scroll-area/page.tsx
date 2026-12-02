@@ -80,7 +80,7 @@ export default function ScrollAreaPage() {
   return (
     <DocsPage
       title="Scroll Area"
-      description="Native scrolling with thin overlay scrollbars, on ui-sdk's ScrollArea."
+      description="Native scrolling with thin overlay scrollbars, on Base UI's ScrollArea."
       toc={toc}
     >
       <Demo layout="stretch">
@@ -187,7 +187,8 @@ import { ScrollArea } from 'stomme';
         <P>
           <Code>scrollHideDelay</Code> keeps the bars for that many milliseconds after the pointer
           leaves (<Code>hover</Code>) or scrolling stops (<Code>scroll</Code>): <Code>0</Code> and{' '}
-          <Code>600</Code> by default.
+          <Code>600</Code> by default. Base UI marks an area as scrolling until 500ms after the last
+          scroll event, so under <Code>scroll</Code> the delay is at least that.
         </P>
         <CodeBlock>{`
 <ScrollArea type="scroll" scrollHideDelay={1200}>

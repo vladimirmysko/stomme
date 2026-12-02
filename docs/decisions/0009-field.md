@@ -2,8 +2,6 @@
 
 **Status:** Accepted (2026-11-19)
 
-**Superseded in part by [0026](0026-ui-sdk.md):** Field is on ui-sdk's Field and Input, with native validation; `Field.Validity`, `validate` and `validationMode` are gone.
-
 ## Context
 
 Radix Themes 3.3 has `TextField.Root` (a box around an `input`) and

@@ -2,8 +2,6 @@
 
 **Status:** Accepted (2026-11-21)
 
-**Superseded in part by [0026](0026-ui-sdk.md):** Table's ScrollArea is ui-sdk's.
-
 ## Context
 
 Radix Themes 3.3's Table is `Root`, `Header`, `Body`, `Row`, `Cell`,

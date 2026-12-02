@@ -1,6 +1,6 @@
 # 0003. Composition through Base UI's `render` prop
 
-**Status:** Superseded by [0026](0026-ui-sdk.md) (2026-11-27). Composition is still through `render`, now ui-sdk's; Stomme's own elements use `renderElement`.
+**Status:** Accepted (2026-11-19)
 
 ## Context
 

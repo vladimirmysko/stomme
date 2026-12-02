@@ -35,9 +35,10 @@ import { Switch } from 'stomme';
 <Switch defaultChecked />
 `}</CodeBlock>
       <P>
-        Built on ui-sdk&rsquo;s Switch. <Code>ref</Code>, <Code>render</Code> and every other prop
-        go to the root, a <Code>button</Code> with <Code>role=&quot;switch&quot;</Code>; ui-sdk
-        renders a hidden <Code>input</Code> beside it, which is submitted with forms.
+        Built on Base UI&rsquo;s Switch. <Code>ref</Code>, <Code>render</Code> and every other prop
+        go to the root, a <Code>span</Code> with <Code>role=&quot;switch&quot;</Code>; Base UI
+        renders a hidden <Code>input</Code> beside it, which takes the <Code>id</Code> and is
+        submitted with forms.
       </P>
 
       <Section {...toc[0]}>

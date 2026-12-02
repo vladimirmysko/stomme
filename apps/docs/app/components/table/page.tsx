@@ -49,7 +49,7 @@ export default function TablePage() {
   return (
     <DocsPage
       title="Table"
-      description="Semantic table markup in Radix Themes' look. A wide table scrolls sideways in ui-sdk's ScrollArea."
+      description="Semantic table markup in Radix Themes' look. A wide table scrolls sideways in Base UI's ScrollArea."
       toc={toc}
     >
       <Demo layout="stretch">

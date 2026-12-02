@@ -38,8 +38,8 @@ import { Separator } from 'stomme';
 <Separator my="3" size="4" />
 `}</CodeBlock>
       <P>
-        ui-sdk&rsquo;s Separator, rendered as a <Code>span</Code> so it can sit inside a paragraph,
-        as in Radix. It runs on the server.
+        Base UI&rsquo;s Separator, rendered as a <Code>span</Code> so it can sit inside a paragraph,
+        as in Radix.
       </P>
 
       <Section {...toc[0]}>

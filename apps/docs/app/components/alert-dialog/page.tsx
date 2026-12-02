@@ -30,7 +30,7 @@ export default function AlertDialogPage() {
   return (
     <DocsPage
       title="Alert Dialog"
-      description="A modal confirmation that interrupts the user and expects a response. ui-sdk's AlertDialog, with Radix Themes' look."
+      description="A modal confirmation that interrupts the user and expects a response. Base UI's AlertDialog, with Radix Themes' look."
       toc={toc}
     >
       <Demo>

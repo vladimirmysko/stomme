@@ -2,8 +2,6 @@
 
 **Status:** Accepted (2026-11-20)
 
-**Superseded in part by [0026](0026-ui-sdk.md):** the dialog renders in place on ui-sdk's parts; the portal, its Theme and Base UI's Viewport are gone.
-
 ## Context
 
 Radix Themes 3.3's AlertDialog is `Root`, `Trigger`, `Content`, `Title`,

@@ -2,8 +2,6 @@
 
 **Status:** Accepted (2026-11-19)
 
-**Superseded in part by [0026](0026-ui-sdk.md):** the typography components render through ui-sdk's `renderElement`.
-
 ## Context
 
 Text, Heading, Blockquote, Code, Em, Kbd, Link, Quote and Strong follow Radix

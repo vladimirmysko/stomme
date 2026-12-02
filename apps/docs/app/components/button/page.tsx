@@ -43,7 +43,7 @@ export default function ButtonPage() {
   return (
     <DocsPage
       title="Button"
-      description="A button with a label, and optionally icons beside it. Built on ui-sdk's Button."
+      description="A button with a label, and optionally icons beside it. Built on Base UI's Button."
       toc={toc}
     >
       <Demo>
@@ -64,9 +64,10 @@ import { Button } from 'stomme';
           submit a form.
         </P>
         <P>
-          <Strong>Links and other elements:</Strong> render another element with <Code>render</Code>
-          : <Code>render=&#123;&lt;a href=&quot;/docs&quot; /&gt;&#125;</Code> is a link that looks
-          like a button, and a disabled one doesn&rsquo;t navigate.
+          <Strong>Other elements:</Strong> render another element with{' '}
+          <Code>render=&#123;&lt;div /&gt;&#125;</Code> and{' '}
+          <Code>nativeButton=&#123;false&#125;</Code>. Use a <Code>Link</Code> for navigation, not a
+          Button.
         </P>
       </Section>
 

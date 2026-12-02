@@ -2,8 +2,6 @@
 
 **Status:** Accepted (2026-11-22)
 
-**Superseded in part by [0026](0026-ui-sdk.md):** on ui-sdk's Radio and RadioGroup; the radios are buttons.
-
 ## Context
 
 Radix Themes 3.3 has three radio components:

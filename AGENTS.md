@@ -14,7 +14,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 
 ## ui-sdk
 
-Stomme is built on ui-sdk (`@ui-sdk/react` and `@ui-sdk/core`), a beta: see `docs/decisions/0026-ui-sdk.md`. Bun's isolated linker installs them under `packages/stomme/node_modules`, not the repo root.
+`packages/stomme` depends on `@ui-sdk/react` and `@ui-sdk/core`. Bun's isolated linker installs them under `packages/stomme/node_modules`, not the repo root.
 
 - Before using ui-sdk, follow the `ui-sdk` skill if it's installed, and read `packages/stomme/node_modules/@ui-sdk/react/docs/llms.txt`.
 - To build a new component, also search `packages/stomme/node_modules/@ui-sdk/react/docs/core.md` by heading (it's large; don't read it whole), and read `rendering.md` next to it.

@@ -147,13 +147,14 @@ import { ThemeProvider } from 'next-themes';
         <P>
           Stomme follows the nearest <Code>dir</Code> attribute, on <Code>&lt;html&gt;</Code> or any
           element inside: Button measures an icon&apos;s optical inset from the right and Switch
-          fills from the right. ui-sdk&apos;s arrow keys follow the same attribute. <Code>dir</Code>{' '}
-          on a Theme sets it on the Theme&apos;s element; a nested Theme inherits it.
+          fills from the right. <Code>dir</Code> on a Theme sets the attribute and Base UI&apos;s{' '}
+          <Code>DirectionProvider</Code> too, so arrow keys follow; a nested Theme inherits it. For
+          a right-to-left app, set both.
         </P>
         <CodeBlock title="app/layout.tsx">{`
 <html lang="ar" dir="rtl">
   <body>
-    <Theme>{children}</Theme>
+    <Theme dir="rtl">{children}</Theme>
   </body>
 </html>
 `}</CodeBlock>

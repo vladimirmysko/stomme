@@ -9,7 +9,7 @@ import './global.css';
 
 export const metadata: Metadata = {
   title: { default: 'Stomme', template: '%s · Stomme' },
-  description: 'A themeable design system built on ui-sdk and Radix Colors.',
+  description: 'A themeable design system built on Base UI and Radix Colors.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

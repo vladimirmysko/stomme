@@ -54,16 +54,16 @@ import { Radio, RadioGroup } from 'stomme';
 </RadioGroup.Root>
 `}</CodeBlock>
       <P>
-        Built on ui-sdk&rsquo;s Radio. <Code>ref</Code>, <Code>render</Code> and every other prop go
-        to the root, a <Code>button</Code> with <Code>role=&quot;radio&quot;</Code>; ui-sdk renders
-        a hidden <Code>input</Code> beside it, which is submitted with forms. Where a{' '}
-        <Code>RadioGroup.Item</Code> comes with its label, a Radio is the circle alone, for layouts
-        of your own.
+        Built on Base UI&rsquo;s Radio. <Code>ref</Code>, <Code>render</Code> and every other prop
+        go to the root, a <Code>span</Code> with <Code>role=&quot;radio&quot;</Code>; Base UI
+        renders a hidden <Code>input</Code> beside it, which takes the <Code>id</Code> and is
+        submitted with forms. Where a <Code>RadioGroup.Item</Code> comes with its label, a Radio is
+        the circle alone, for layouts of your own.
       </P>
 
       <Section {...toc[0]}>
         <P>
-          A radio must be inside a <Code>RadioGroup.Root</Code> (or ui-sdk&rsquo;s{' '}
+          A radio must be inside a <Code>RadioGroup.Root</Code> (or Base UI&rsquo;s{' '}
           <Code>RadioGroup</Code>), which holds the value: it takes <Code>value</Code>,{' '}
           <Code>defaultValue</Code>, <Code>onValueChange</Code> and <Code>name</Code>, and a radio
           is checked while the group&rsquo;s value is its own <Code>value</Code>. Radix

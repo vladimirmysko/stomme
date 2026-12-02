@@ -40,8 +40,8 @@ import { Avatar } from 'stomme';
 <Avatar src="/people/ada.png" alt="Ada Lovelace" fallback="AL" />
 `}</CodeBlock>
       <P>
-        Built on ui-sdk&rsquo;s Avatar. The image attributes (<Code>src</Code>, <Code>srcSet</Code>,{' '}
-        <Code>sizes</Code>, <Code>alt</Code>, <Code>loading</Code>, …) go to the <Code>img</Code>;{' '}
+        Built on Base UI&rsquo;s Avatar. The image attributes (<Code>src</Code>, <Code>srcSet</Code>
+        , <Code>sizes</Code>, <Code>alt</Code>, <Code>loading</Code>, …) go to the <Code>img</Code>;{' '}
         <Code>ref</Code>, <Code>render</Code> and every other prop go to the root, a{' '}
         <Code>span</Code>.
       </P>
@@ -133,9 +133,9 @@ import { PersonIcon } from 'stomme/icons';
 
       <Section {...toc[6]}>
         <P>
-          The <Code>img</Code> is in the page from the server on, hidden until it has loaded, so the
-          browser starts fetching it before hydration. With <Code>loading=&quot;lazy&quot;</Code> it
-          waits until it nears the viewport: use it for long lists of people.
+          By default the image is preloaded, and the <Code>img</Code> appears once it has loaded.
+          With <Code>loading=&quot;lazy&quot;</Code> it loads in place, when it nears the viewport,
+          hidden until it has loaded: use it for long lists of people.
         </P>
         <CodeBlock>{`
 {people.map((person) => (

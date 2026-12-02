@@ -4,9 +4,8 @@ import { useState } from 'react';
 import { AlertDialog, Button, Flex } from 'stomme';
 
 /**
- * Keeps the dialog open while the deletion runs, with a spinner: a controlled
- * Root, and a loading Button in place of AlertDialog.Action. An async `action`
- * on the Action would keep the dialog open too, but shows no spinner.
+ * Keeps the dialog open while the deletion runs: a controlled Root, and a
+ * plain Button in place of AlertDialog.Action, which would close it at once.
  */
 export function DeleteProjectDialog() {
   const [open, setOpen] = useState(false);

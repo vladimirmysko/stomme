@@ -16,7 +16,7 @@ export default function QuickStart() {
   return (
     <DocsPage
       title="Quick start"
-      description="Stomme is a themeable design system built on ui-sdk and Radix Colors. Install it, wrap your app in a Theme and start composing."
+      description="Stomme is a themeable design system built on Base UI and Radix Colors. Install it, wrap your app in a Theme and start composing."
       toc={toc}
     >
       <Section {...toc[0]}>
@@ -88,12 +88,11 @@ export default function Page() {
           <Code>Grid</Code>, <Code>Text</Code>, <Code>Heading</Code> and the rest) render on the
           server: their props become classes, so they need no <Code>&apos;use client&apos;</Code>.
           Interactive components such as <Code>Button</Code> and <Code>Field</Code> are client
-          components built on ui-sdk.
+          components built on Base UI.
         </P>
         <P>
           Every component takes a <Code>render</Code> prop to swap the element it renders, the way
-          ui-sdk&rsquo;s parts do: <Code>&lt;Text render=&#123;&lt;p /&gt;&#125;&gt;</Code> is a
-          paragraph, and{' '}
+          Base UI does: <Code>&lt;Text render=&#123;&lt;p /&gt;&#125;&gt;</Code> is a paragraph, and{' '}
           <Code>&lt;Link render=&#123;&lt;NextLink href=&quot;/&quot; /&gt;&#125;&gt;</Code>{' '}
           navigates on the client.
         </P>

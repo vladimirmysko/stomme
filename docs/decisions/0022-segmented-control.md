@@ -2,8 +2,6 @@
 
 **Status:** Accepted (2026-11-22)
 
-**Superseded in part by [0026](0026-ui-sdk.md):** on ui-sdk's SegmentedControl; the ToggleGroup workarounds are gone, and arrow keys select.
-
 ## Context
 
 Radix Themes 3.3's SegmentedControl is Radix's ToggleGroup with `type="single"`:
