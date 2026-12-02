@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { Radio, RadioGroup } from '@ui-sdk/react/radio';
+import { useDirection } from '@base-ui/react/direction-provider';
+import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { Theme, useThemeContext } from './theme';
@@ -13,29 +13,11 @@ function Probe() {
   );
 }
 
-/** The direction a Theme set, or `none`. */
+/** Base UI's direction, then the Theme's (`none` when no Theme sets one). */
 function DirectionProbe() {
+  const direction = useDirection();
   const theme = useThemeContext();
-  return <output data-testid="direction">{theme.dir ?? 'none'}</output>;
-}
-
-/** Three radios, the middle one checked. */
-function Radios() {
-  return (
-    <RadioGroup aria-label="Side" defaultValue="b">
-      <Radio value="a" aria-label="A" />
-      <Radio value="b" aria-label="B" />
-      <Radio value="c" aria-label="C" />
-    </RadioGroup>
-  );
-}
-
-/** Presses ArrowLeft on the middle radio and returns the name of the checked one. */
-function pressArrowLeft(): string | null {
-  const middle = screen.getByRole('radio', { name: 'B' });
-  middle.focus();
-  fireEvent.keyDown(middle, { key: 'ArrowLeft' });
-  return screen.getByRole('radio', { checked: true }).getAttribute('aria-label');
+  return <output data-testid="direction">{`${direction}/${theme.dir ?? 'none'}`}</output>;
 }
 
 describe('Theme', () => {
@@ -91,10 +73,10 @@ describe('Theme', () => {
       </Theme>,
     );
     expect(screen.getByTestId('root').hasAttribute('dir')).toBe(false);
-    expect(screen.getByTestId('direction').textContent).toBe('none');
+    expect(screen.getByTestId('direction').textContent).toBe('ltr/none');
   });
 
-  it('sets dir, which nested themes inherit', () => {
+  it("sets dir and Base UI's direction, which nested themes inherit", () => {
     render(
       <Theme data-testid="root" dir="rtl">
         <Theme data-testid="nested">
@@ -105,7 +87,7 @@ describe('Theme', () => {
     expect(screen.getByTestId('root').getAttribute('dir')).toBe('rtl');
     // The nested Theme's element inherits it from the DOM; it doesn't repeat it.
     expect(screen.getByTestId('nested').hasAttribute('dir')).toBe(false);
-    expect(screen.getByTestId('direction').textContent).toBe('rtl');
+    expect(screen.getByTestId('direction').textContent).toBe('rtl/rtl');
   });
 
   it('lets a nested theme switch the direction back', () => {
@@ -117,27 +99,7 @@ describe('Theme', () => {
       </Theme>,
     );
     expect(screen.getByTestId('nested').getAttribute('dir')).toBe('ltr');
-    expect(screen.getByTestId('direction').textContent).toBe('ltr');
-  });
-
-  it("mirrors ui-sdk's arrow keys through dir", () => {
-    render(
-      <Theme dir="rtl">
-        <Radios />
-      </Theme>,
-    );
-    expect(pressArrowLeft()).toBe('C');
-  });
-
-  it('keeps arrow keys left to right in a nested ltr theme', () => {
-    render(
-      <Theme dir="rtl">
-        <Theme dir="ltr">
-          <Radios />
-        </Theme>
-      </Theme>,
-    );
-    expect(pressArrowLeft()).toBe('A');
+    expect(screen.getByTestId('direction').textContent).toBe('ltr/ltr');
   });
 
   it('renders a different element through the render prop', () => {

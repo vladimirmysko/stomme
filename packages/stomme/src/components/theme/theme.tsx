@@ -1,5 +1,6 @@
 'use client';
 
+import { DirectionProvider, useDirection } from '@base-ui/react/direction-provider';
 import { renderElement } from '@ui-sdk/react/primitive';
 import * as React from 'react';
 
@@ -36,10 +37,11 @@ export function useOptionalThemeContext(): ThemeContextValue | null {
 
 export interface ThemeProps extends Omit<ElementProps<'div'>, 'dir'>, Partial<ThemeOptions> {
   /**
-   * Text direction of everything inside: sets `dir` on the Theme's element.
-   * Stomme's direction-dependent styles and ui-sdk's keyboard handling (arrow
-   * keys and the like) both follow the nearest `dir` attribute, so a nested
-   * Theme inherits it, and unset, the direction is the page's.
+   * Text direction of everything inside: sets `dir` on the Theme's element,
+   * which mirrors Stomme's direction-dependent styles, and Base UI's
+   * `DirectionProvider`, which mirrors arrow-key navigation and the like. A
+   * nested Theme inherits it. Unset, CSS follows the nearest `dir` attribute
+   * and Base UI the nearest `DirectionProvider` (left to right by default).
    */
   dir?: ThemeDirection | undefined;
   /**
@@ -57,6 +59,7 @@ export interface ThemeProps extends Omit<ElementProps<'div'>, 'dir'>, Partial<Th
 export function Theme(props: ThemeProps): React.ReactElement {
   const parent = React.useContext(ThemeContext);
   const isRoot = parent === null;
+  const outerDirection = useDirection();
   const inherited = parent ?? themeDefaults;
 
   const {
@@ -118,5 +121,10 @@ export function Theme(props: ThemeProps): React.ReactElement {
     render,
   );
 
-  return <ThemeContext.Provider value={context}>{element}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={context}>
+      {/* Always rendered, so setting `dir` later doesn't remount the subtree. */}
+      <DirectionProvider direction={dir ?? outerDirection}>{element}</DirectionProvider>
+    </ThemeContext.Provider>
+  );
 }
