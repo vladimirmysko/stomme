@@ -1,0 +1,256 @@
+/*
+ * Ported from Radix Themes' Slider. Radix's root is Base UI's Control here,
+ * inside Base UI's Root, which carries the classes; Radix's Range is Base UI's
+ * Indicator. Base UI positions the thumbs and sizes the indicator inline, and
+ * follows the text direction itself. The thumb is the hit area: its `::after`
+ * is the visible knob, a little bigger than the track. Sizes come from the size
+ * utilities (slider.props.ts), which set `--slider-track-size`; the light/dark
+ * tokens are in tokens/base.css.
+ */
+@layer stomme.components {
+  .st-SliderRoot {
+    --slider-thumb-size: calc(var(--slider-track-size) + var(--space-1));
+
+    display: flex;
+    flex-grow: 1;
+  }
+
+  .st-SliderRoot:where([data-orientation='vertical']) {
+    flex-direction: column;
+    height: stretch;
+  }
+
+  .st-SliderControl {
+    position: relative;
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    border-radius: max(
+      calc(var(--radius-factor) * var(--slider-track-size) / 3),
+      calc(var(--radius-factor) * var(--radius-thumb))
+    );
+    /* ensures no selection */
+    user-select: none;
+    /* disable browser handling of all panning and zooming gestures on touch devices */
+    touch-action: none;
+  }
+
+  .st-SliderControl:where([data-orientation='horizontal']) {
+    height: var(--slider-track-size);
+  }
+
+  .st-SliderControl:where([data-orientation='vertical']) {
+    flex-direction: column;
+    width: var(--slider-track-size);
+  }
+
+  .st-SliderTrack {
+    position: relative;
+    overflow: hidden;
+    flex-grow: 1;
+    border-radius: inherit;
+  }
+
+  /* Set rather than stretched: Base UI's indicator inherits it. */
+  .st-SliderTrack:where([data-orientation='horizontal']) {
+    height: var(--slider-track-size);
+  }
+
+  .st-SliderTrack:where([data-orientation='vertical']) {
+    width: var(--slider-track-size);
+  }
+
+  .st-SliderRange {
+    border-radius: inherit;
+  }
+
+  .st-SliderThumb {
+    display: block;
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+  }
+
+  /* A bigger area to grab the thumb by. */
+  .st-SliderThumb::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: calc(var(--slider-thumb-size) * 3);
+    height: calc(var(--slider-thumb-size) * 3);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Larger visible thumb so that it slightly overshoots the range */
+  .st-SliderThumb::after {
+    content: '';
+    position: absolute;
+    inset: calc(-0.25 * var(--slider-track-size));
+    background-color: white;
+    border-radius: max(var(--radius-1), var(--radius-thumb));
+    box-shadow: var(--slider-thumb-box-shadow);
+    cursor: var(--cursor-slider-thumb);
+  }
+
+  /* The thumb's `input` takes the focus. */
+  .st-SliderThumb:where(:has(:focus-visible))::after {
+    box-shadow:
+      var(--slider-thumb-box-shadow),
+      0 0 0 3px var(--accent-3),
+      0 0 0 5px var(--slider-focus-color, var(--focus-8));
+  }
+
+  @supports not selector(:has(*)) {
+    .st-SliderThumb:where(:focus-within)::after {
+      box-shadow:
+        var(--slider-thumb-box-shadow),
+        0 0 0 3px var(--accent-3),
+        0 0 0 5px var(--slider-focus-color, var(--focus-8));
+    }
+  }
+
+  .st-SliderThumb:where(:active, [data-dragging])::after {
+    cursor: var(--cursor-slider-thumb-active);
+  }
+
+  /* Surface */
+
+  .st-SliderRoot:where(.st-variant-surface) :where(.st-SliderTrack) {
+    background-color: var(--gray-a3);
+    box-shadow: inset 0 0 0 1px var(--gray-a5);
+  }
+
+  .st-SliderRoot:where(.st-variant-surface) :where(.st-SliderTrack[data-disabled]) {
+    box-shadow: inset 0 0 0 1px var(--gray-a4);
+  }
+
+  .st-SliderRoot:where(.st-variant-surface) :where(.st-SliderRange) {
+    background-color: var(--accent-track);
+    background-image: var(--slider-range-high-contrast-background-image);
+    box-shadow: inset 0 0 0 1px var(--gray-a5);
+  }
+
+  .st-SliderRoot:where(.st-variant-surface) :where(.st-SliderThumb) {
+    --slider-thumb-box-shadow: 0 0 0 1px var(--black-a4);
+  }
+
+  /* Classic */
+
+  .st-SliderRoot:where(.st-variant-classic) :where(.st-SliderTrack) {
+    background-color: var(--gray-a3);
+  }
+
+  .st-SliderRoot:where(.st-variant-classic) :where(.st-SliderTrack)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shadow-1);
+  }
+
+  .st-SliderRoot:where(.st-variant-classic) :where(.st-SliderTrack[data-disabled])::before {
+    opacity: 0.5;
+  }
+
+  .st-SliderRoot:where(.st-variant-classic) :where(.st-SliderRange) {
+    background-color: var(--accent-track);
+    background-image: var(--slider-range-high-contrast-background-image);
+    box-shadow:
+      inset 0 0 0 1px var(--gray-a3),
+      inset 0 0 0 1px var(--accent-a4),
+      inset 0 0 0 1px var(--black-a1),
+      inset 0 1.5px 2px 0 var(--black-a2);
+  }
+
+  .st-SliderRoot:where(.st-variant-classic.st-high-contrast) :where(.st-SliderRange) {
+    box-shadow:
+      inset 0 0 0 1px var(--gray-a3),
+      inset 0 0 0 1px var(--black-a2),
+      inset 0 1.5px 2px 0 var(--black-a2);
+  }
+
+  .st-SliderRoot:where(.st-variant-classic) :where(.st-SliderThumb) {
+    --slider-thumb-box-shadow:
+      0 0 0 1px var(--black-a3), 0 1px 3px var(--black-a1), 0 2px 4px -1px var(--black-a1);
+  }
+
+  /* Soft */
+
+  .st-SliderRoot:where(.st-variant-soft) :where(.st-SliderTrack) {
+    background-color: var(--gray-a4);
+    /* Blend with white to increase contrast in dark mode */
+    background-image: linear-gradient(var(--white-a1), var(--white-a1));
+  }
+
+  .st-SliderRoot:where(.st-variant-soft) :where(.st-SliderTrack[data-disabled]) {
+    background-color: var(--gray-a4);
+    background-image: none;
+  }
+
+  .st-SliderRoot:where(.st-variant-soft) :where(.st-SliderRange) {
+    background-image:
+      linear-gradient(var(--accent-a5), var(--accent-a5)),
+      var(--slider-range-high-contrast-background-image);
+    background-color: var(--accent-6);
+  }
+
+  .st-SliderRoot:where(.st-variant-soft) :where(.st-SliderThumb) {
+    --slider-thumb-box-shadow:
+      0 0 0 1px var(--black-a3), 0 0 0 1px var(--gray-a2), 0 0 0 1px var(--accent-a2),
+      0 1px 2px var(--gray-a4), 0 1px 3px -0.5px var(--gray-a3);
+  }
+
+  /* High contrast darkens the range in light mode; the token is `none` in dark. */
+
+  .st-SliderRoot:where(:not(.st-high-contrast)) {
+    --slider-range-high-contrast-background-image: none;
+  }
+
+  /* Disabled, in every variant */
+
+  .st-SliderRoot:where([data-disabled]) {
+    cursor: var(--cursor-disabled);
+    mix-blend-mode: var(--slider-disabled-blend-mode);
+  }
+
+  .st-SliderRange:where([data-disabled]) {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .st-SliderThumb:where([data-disabled])::after {
+    background-color: var(--gray-1);
+    box-shadow: 0 0 0 1px var(--gray-6);
+    cursor: var(--cursor-disabled);
+  }
+
+  .st-SliderRoot:where(.st-variant-soft) :where(.st-SliderThumb[data-disabled])::after {
+    box-shadow: 0 0 0 1px var(--gray-5);
+  }
+
+  /* Invalid, in a Field: red, as Field.Control and Switch are.
+     Radix Themes has no invalid state. */
+
+  .st-SliderRoot:where([data-invalid]:not([data-disabled])) {
+    --slider-focus-color: var(--red-8);
+  }
+
+  .st-SliderRoot:where(.st-variant-surface):where([data-invalid]:not([data-disabled]))
+    :where(.st-SliderTrack) {
+    box-shadow: inset 0 0 0 1px var(--red-a8);
+  }
+
+  .st-SliderRoot:where(.st-variant-classic):where([data-invalid]:not([data-disabled]))
+    :where(.st-SliderTrack)::before {
+    box-shadow:
+      inset 0 0 0 1px var(--red-a8),
+      var(--shadow-1);
+  }
+
+  .st-SliderRoot:where(.st-variant-soft):where([data-invalid]:not([data-disabled]))
+    :where(.st-SliderTrack) {
+    background-color: var(--red-a5);
+  }
+}

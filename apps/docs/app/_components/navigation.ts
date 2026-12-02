@@ -64,6 +64,7 @@ export const navigation: NavGroup[] = [
       { title: 'Scroll Area', href: '/components/scroll-area' },
       { title: 'Segmented Control', href: '/components/segmented-control' },
       { title: 'Separator', href: '/components/separator' },
+      { title: 'Slider', href: '/components/slider' },
       { title: 'Spinner', href: '/components/spinner' },
       { title: 'Switch', href: '/components/switch' },
       { title: 'Table', href: '/components/table' },

@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `TextArea`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -427,6 +427,25 @@ import { Separator } from 'stomme';
 
 <Separator my="3" size="4" />;
 <Separator orientation="vertical" decorative={false} />;
+```
+
+### Sliders
+
+`Slider` is Base UI's Slider with the props and look of
+[Radix Themes' Slider](https://www.radix-ui.com/themes/docs/components/slider):
+`size` (`"1"` to `"3"`, 6px to 10px tracks; responsive), `variant` (`surface`,
+`classic`, `soft`), `color`, `highContrast`, `radius` and the margin props.
+State follows Base UI (`value`, `defaultValue`, `onValueChange`,
+`onValueCommitted`, `min`, `max`, `step`, `orientation`, …): a number gives one
+thumb, an array a range with a thumb per entry. `aria-label`, `tabIndex`,
+`getAriaLabel` and `getAriaValueText` go to the thumbs. Radix's `inverted` has
+no Base UI equivalent.
+
+```tsx
+import { Slider } from 'stomme';
+
+<Slider defaultValue={50} aria-label="Volume" />;
+<Slider defaultValue={[20, 80]} getAriaLabel={(i) => (i ? 'Maximum' : 'Minimum')} />;
 ```
 
 ### Switches

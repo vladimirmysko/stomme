@@ -378,6 +378,15 @@
       )
       var(--stomme-dark, var(--white-a3), var(--white-a6), var(--white-a3));
 
+    /* Slider: high contrast darkens the range in light mode; a disabled slider
+       blends into the background. */
+    --slider-range-high-contrast-background-image: var(
+        --stomme-light,
+        linear-gradient(var(--black-a8), var(--black-a8))
+      )
+      var(--stomme-dark, none);
+    --slider-disabled-blend-mode: var(--stomme-light, multiply) var(--stomme-dark, screen);
+
     /* Spinner */
     --spinner-animation-duration: 800ms;
     --spinner-opacity: 0.65;
@@ -518,6 +527,7 @@
     --cursor-menu-item: default;
     --cursor-radio: default;
     --cursor-slider-thumb: default;
+    --cursor-slider-thumb-active: default;
     --cursor-switch: default;
   }
 
