@@ -52,6 +52,7 @@ export const navigation: NavGroup[] = [
       { title: 'Checkbox', href: '/components/checkbox' },
       { title: 'Checkbox Cards', href: '/components/checkbox-cards' },
       { title: 'Checkbox Group', href: '/components/checkbox-group' },
+      { title: 'Data List', href: '/components/data-list' },
       { title: 'Radio', href: '/components/radio' },
       { title: 'Radio Cards', href: '/components/radio-cards' },
       { title: 'Radio Group', href: '/components/radio-group' },

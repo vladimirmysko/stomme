@@ -8,6 +8,7 @@ import { CalloutIcon, CalloutRoot, CalloutText } from './callout/callout';
 import { Box } from './box/box';
 import { Code } from './code/code';
 import { Container } from './container/container';
+import { DataListItem, DataListLabel, DataListRoot, DataListValue } from './data-list/data-list';
 import { Em } from './em/em';
 import { Flex } from './flex/flex';
 import { Grid } from './grid/grid';
@@ -31,9 +32,9 @@ import * as icons from '../icons';
 
 /*
  * The layout, typography and static components (AspectRatio, Spinner,
- * VisuallyHidden, icons, Callout, the parts of Table inside the table) have no
- * 'use client' and must stay server components. Calling one as a plain function, outside any React
- * render, throws if it calls a hook. Without `document`, Base UI's `useRender`
+ * VisuallyHidden, icons, Callout, DataList, the parts of Table inside the
+ * table) have no 'use client' and must stay server components. Calling one as
+ * a plain function, outside any React render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none.
  */
 describe('components on the server', () => {
@@ -100,6 +101,18 @@ describe('components on the server', () => {
     const leaf = (text.type as (props: object) => React.ReactElement)(text.props as object);
     expect(leaf.type).toBe('p');
     expect((leaf.props as { className: string }).className).toBe('st-Text st-CalloutText');
+  });
+
+  it('renders the parts of DataList without hooks', () => {
+    expect((DataListRoot({}).props as { className: string }).className).toBe(
+      'st-Text st-DataListRoot st-r-orientation-horizontal st-r-size-2',
+    );
+    expect(DataListRoot({}).type).toBe('dl');
+    expect((DataListItem({ align: 'center' }).props as { className: string }).className).toBe(
+      'st-DataListItem st-r-ai-center',
+    );
+    expect(DataListLabel({}).type).toBe('dt');
+    expect(DataListValue({}).type).toBe('dd');
   });
 
   it('renders AspectRatio without hooks', () => {

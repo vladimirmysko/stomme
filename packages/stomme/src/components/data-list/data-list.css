@@ -1,0 +1,110 @@
+/*
+ * Radix Themes' DataList. The root is also a Text, so `size` sets the font
+ * size through Text's size utility and the gap through its own. Orientation
+ * sets `--data-list-*` properties on the root (data-list.props.ts) that the
+ * parts read here; the values below are the horizontal defaults.
+ */
+@layer stomme.tokens, stomme.base, stomme.components, stomme.utilities;
+
+@layer stomme.components {
+  .st-DataListRoot {
+    --data-list-item-display: grid;
+    --data-list-item-align: baseline;
+    --data-list-label-min-width: 120px;
+    --data-list-value-trim: 1;
+
+    /* What `trim` sets the first and last items' outer margins to. */
+    --data-list-leading-trim-start: calc(
+      var(--default-leading-trim-start) - var(--line-height) / 2
+    );
+    --data-list-leading-trim-end: calc(var(--default-leading-trim-end) - var(--line-height) / 2);
+    --data-list-trim-start: initial;
+    --data-list-trim-end: initial;
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    overflow-wrap: anywhere;
+    font-family: var(--default-font-family);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    text-align: start;
+  }
+
+  /*
+   * One row of a horizontal grid, or a column of label and value in a vertical
+   * list. Grid properties do nothing to a flex item and flex ones nothing to a
+   * grid, so both are always set and orientation only picks the display.
+   */
+  .st-DataListItem {
+    /* How far the value may reach past the row; `align` changes them. */
+    --data-list-value-trim-start: -0.25em;
+    --data-list-value-trim-end: -0.25em;
+    --data-list-first-item-value-trim-start: 0px;
+    --data-list-last-item-value-trim-end: 0px;
+
+    display: var(--data-list-item-display);
+    flex-direction: column;
+    grid-column: span 2;
+    /* Columns of their own where subgrid is missing, so labels don't line up there. */
+    grid-template-columns: inherit;
+    align-items: var(--data-list-item-align);
+    /* The root's gap between label and value in a row, space-1 in a column. */
+    column-gap: inherit;
+    row-gap: var(--space-1);
+  }
+
+  @supports (grid-template-columns: subgrid) {
+    .st-DataListItem {
+      /* The labels of every row share one column. */
+      grid-template-columns: subgrid;
+    }
+  }
+
+  .st-DataListItem:where(:first-child) {
+    margin-top: var(--data-list-trim-start, 0px);
+  }
+
+  .st-DataListItem:where(:last-child) {
+    margin-bottom: var(--data-list-trim-end, 0px);
+  }
+
+  .st-DataListLabel {
+    display: flex;
+    min-width: var(--data-list-label-min-width);
+    color: var(--gray-a11);
+  }
+
+  .st-DataListLabel:where(.st-high-contrast) {
+    color: var(--gray-12);
+  }
+
+  .st-DataListLabel:where([data-accent-color]) {
+    color: var(--accent-a11);
+  }
+
+  .st-DataListLabel:where([data-accent-color].st-high-contrast) {
+    color: var(--accent-12);
+  }
+
+  .st-DataListValue {
+    display: flex;
+    /* Lets the value truncate. */
+    min-width: 0;
+    margin: calc(var(--data-list-value-trim-start) * var(--data-list-value-trim)) 0
+      calc(var(--data-list-value-trim-end) * var(--data-list-value-trim));
+  }
+
+  :where(.st-DataListItem:first-child) > .st-DataListValue {
+    margin-top: calc(var(--data-list-first-item-value-trim-start) * var(--data-list-value-trim));
+  }
+
+  :where(.st-DataListItem:last-child) > .st-DataListValue {
+    margin-bottom: calc(var(--data-list-last-item-value-trim-end) * var(--data-list-value-trim));
+  }
+
+  /* An empty line box gives a flex label or value a baseline when it has no text of its own. */
+  .st-DataListLabel::before,
+  .st-DataListValue::before {
+    content: '';
+  }
+}
