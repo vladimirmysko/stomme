@@ -369,6 +369,15 @@
     --switch-surface-checked-active-filter: var(--stomme-light, brightness(0.92) saturate(1.1))
       var(--stomme-dark, brightness(1.08));
 
+    /* Progress: the shine that sweeps over an indeterminate bar. */
+    --progress-indicator-shine-gradient: var(
+        --stomme-light,
+        var(--white-a5),
+        var(--white-a9),
+        var(--white-a5)
+      )
+      var(--stomme-dark, var(--white-a3), var(--white-a6), var(--white-a3));
+
     /* Spinner */
     --spinner-animation-duration: 800ms;
     --spinner-opacity: 0.65;

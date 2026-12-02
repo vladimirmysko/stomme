@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `TextArea`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `TextArea`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -357,6 +357,23 @@ import { Radio, RadioCards, RadioGroup, Text } from 'stomme';
   <RadioCards.Item value="8">8-core CPU</RadioCards.Item>
   <RadioCards.Item value="16">16-core CPU</RadioCards.Item>
 </RadioCards.Root>;
+```
+
+### Progress bars
+
+`Progress` is Base UI's Progress with the props and look of
+[Radix Themes' Progress](https://www.radix-ui.com/themes/docs/components/progress):
+`value` (with `min` and `max`, 0 and 100 by default), `size` (`"1"` to `"3"`,
+4px to 8px tall; responsive), `variant` (`surface`, `classic`, `soft`),
+`color`, `highContrast`, `radius`, `duration` and the margin props. Without a
+`value` it is indeterminate: it fills up over `duration` (`5s` by default),
+then pulses.
+
+```tsx
+import { Progress } from 'stomme';
+
+<Progress value={40} aria-label="Uploading" />;
+<Progress duration="30s" aria-label="Preparing the export" />;
 ```
 
 ### Scroll areas
