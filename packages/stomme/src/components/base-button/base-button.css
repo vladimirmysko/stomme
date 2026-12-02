@@ -20,7 +20,7 @@
     vertical-align: top;
     font-family: var(--default-font-family);
     font-style: normal;
-    font-weight: normal;
+    font-weight: var(--font-weight-regular);
     text-align: center;
     text-indent: initial;
     cursor: var(--cursor-button);

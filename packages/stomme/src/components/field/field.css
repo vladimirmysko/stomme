@@ -76,7 +76,7 @@
     padding-bottom: var(--field-input-padding-bottom);
     /* Clips the text to the box's corners. */
     border-radius: calc(var(--field-border-radius) - var(--field-border-width));
-    font-weight: normal;
+    font-weight: var(--font-weight-regular);
     font-style: normal;
     /* Follows the box, in case its alignment is overridden. */
     text-align: inherit;

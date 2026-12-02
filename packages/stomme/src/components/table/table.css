@@ -67,11 +67,11 @@
   }
 
   .st-TableColumnHeaderCell {
-    font-weight: bold;
+    font-weight: var(--font-weight-bold);
   }
 
   .st-TableRowHeaderCell {
-    font-weight: normal;
+    font-weight: var(--font-weight-regular);
   }
 
   /* surface: a translucent panel in a frame, the header filled. */

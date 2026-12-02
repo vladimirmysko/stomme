@@ -21,7 +21,7 @@
     vertical-align: text-top;
     font-family: var(--default-font-family);
     font-size: 0.75em;
-    font-weight: normal;
+    font-weight: var(--font-weight-regular);
     line-height: 1.7em;
     letter-spacing: var(--letter-spacing, var(--default-letter-spacing));
     word-spacing: -0.1em;
