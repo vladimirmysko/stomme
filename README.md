@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Switch`, `Table`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -176,6 +176,25 @@ import { Button, Dialog, Flex } from 'stomme';
     </Flex>
   </Dialog.Content>
 </Dialog.Root>;
+```
+
+### Hover cards
+
+`HoverCard` is Base UI's Preview Card with the parts and look of
+[Radix Themes' Hover Card](https://www.radix-ui.com/themes/docs/components/hover-card).
+It opens 200ms after the pointer reaches the trigger, or when it is focused.
+`HoverCard.Content` takes `size` (`1` to `3`), the width and height props and
+Base UI's positioning props (`side`, `align`, `sideOffset` and so on).
+
+```tsx
+import { HoverCard, Link, Text } from 'stomme';
+
+<HoverCard.Root>
+  <HoverCard.Trigger render={<Link href="/people/mira" />}>@mira</HoverCard.Trigger>
+  <HoverCard.Content maxWidth="300px">
+    <Text size="2">Designs type systems and the tools that set them.</Text>
+  </HoverCard.Content>
+</HoverCard.Root>;
 ```
 
 ### Tables

@@ -7,4 +7,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  /* The Theme that carries the tokens into a popup's portal. It has no box of its own. */
+  .st-PortalTheme {
+    display: contents;
+  }
 }

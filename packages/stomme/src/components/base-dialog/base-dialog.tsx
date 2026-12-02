@@ -10,7 +10,7 @@ import type { Responsive } from '../../props/breakpoints';
 import { extractProps } from '../../props/extract-props';
 import { sizePropDefs } from '../../props/layout.props';
 import type { PropsOf } from '../../props/prop-def';
-import { Theme, useOptionalThemeContext } from '../theme/theme';
+import { PortalTheme } from '../theme/portal-theme';
 import {
   baseDialogPopupPropDefs,
   dialogDefaults,
@@ -75,7 +75,6 @@ export function BaseDialogContent(
     style,
     ...rest
   } = props;
-  const theme = useOptionalThemeContext();
   const own = extractProps(
     { ...rest, size, className: undefined, style: undefined },
     popupPropDefs,
@@ -83,16 +82,7 @@ export function BaseDialogContent(
   );
   return (
     <BaseUIDialog.Portal container={container} keepMounted={keepMounted}>
-      {/* The portal leaves the Theme's element behind; this one brings its
-          tokens back. A nested Theme only sets the appearance class when told
-          to, so it gets the resolved appearance of the Theme around it, and the
-          direction a Theme set, which the portal's new parent doesn't have. */}
-      <Theme
-        appearance={theme?.appearance ?? 'inherit'}
-        dir={theme?.dir}
-        hasBackground={false}
-        className="st-BaseDialogTheme"
-      >
+      <PortalTheme className="st-BaseDialogTheme">
         {modal === true && (
           <BaseUIDialog.Backdrop className={`st-BaseDialogBackdrop st-${name}Backdrop`} />
         )}
@@ -117,7 +107,7 @@ export function BaseDialogContent(
             />
           </div>
         </BaseUIDialog.Viewport>
-      </Theme>
+      </PortalTheme>
     </BaseUIDialog.Portal>
   );
 }

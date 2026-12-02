@@ -35,6 +35,7 @@
 @import '../components/radio-cards/radio-cards.css';
 @import '../components/field/field.css';
 @import '../components/base-dialog/base-dialog.css';
+@import '../components/hover-card/hover-card.css';
 @import '../components/scroll-area/scroll-area.css';
 @import '../components/segmented-control/segmented-control.css';
 @import '../components/separator/separator.css';

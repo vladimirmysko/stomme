@@ -109,7 +109,7 @@ describe('AlertDialog', () => {
     const dialog = open();
     const theme = dialog.closest('.stomme');
     expect(theme).not.toBeNull();
-    expect(theme?.className).toBe('stomme dark st-BaseDialogTheme');
+    expect(theme?.className).toBe('stomme dark st-PortalTheme st-BaseDialogTheme');
     expect(theme?.getAttribute('data-accent-color')).toBe('crimson');
     expect(theme?.getAttribute('data-radius')).toBe('large');
     expect(theme?.getAttribute('data-scaling')).toBe('90%');
@@ -141,7 +141,7 @@ describe('AlertDialog', () => {
         <Example />
       </Theme>,
     );
-    expect(open().closest('.stomme')?.className).toBe('stomme st-BaseDialogTheme');
+    expect(open().closest('.stomme')?.className).toBe('stomme st-PortalTheme st-BaseDialogTheme');
   });
 
   it('renders the title as a size 5 heading and the description as size 3 text', () => {

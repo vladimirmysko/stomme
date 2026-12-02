@@ -89,7 +89,7 @@ describe('Dialog', () => {
       </Theme>,
     );
     const theme = open().closest('.stomme');
-    expect(theme?.className).toBe('stomme dark st-BaseDialogTheme');
+    expect(theme?.className).toBe('stomme dark st-PortalTheme st-BaseDialogTheme');
     expect(theme?.getAttribute('data-accent-color')).toBe('crimson');
   });
 
