@@ -1,7 +1,8 @@
 /*
- * What Radix Themes' menus share (`rt-BaseMenu*`), on Base UI's Menu. The
- * popup is also `st-PopperContent` (base-popper.css) for the panel and its
- * entrance; sizes come from the size utilities as `--base-menu-*` properties.
+ * What Radix Themes' menus share (`rt-BaseMenu*`), on Base UI's Menu, for
+ * DropdownMenu and ContextMenu. The popup is also `st-PopperContent`
+ * (base-popper.css) for the panel and its entrance; sizes come from the size
+ * utilities as `--base-menu-*` properties.
  * Radix's ScrollArea viewport inside the content holds the padding, as here.
  * Radix's `[data-state='open']` on a submenu trigger is Base UI's
  * `[data-popup-open]`, and Radix's `:has()` switch for the check's room

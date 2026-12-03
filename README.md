@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `ContextMenu`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -239,6 +239,27 @@ import { Button, DropdownMenu } from 'stomme';
     <DropdownMenu.Item color="red">Delete</DropdownMenu.Item>
   </DropdownMenu.Content>
 </DropdownMenu.Root>;
+```
+
+### Context menus
+
+`ContextMenu` is Base UI's ContextMenu with the parts and look of
+[Radix Themes' ContextMenu](https://www.radix-ui.com/themes/docs/components/context-menu),
+and the same `Content`, item and submenu props as `DropdownMenu`. Its trigger
+is an area, a `div`, that opens the menu at the pointer on a right click or a
+long press.
+
+```tsx
+import { ContextMenu } from 'stomme';
+
+<ContextMenu.Root>
+  <ContextMenu.Trigger>Right-click here</ContextMenu.Trigger>
+  <ContextMenu.Content>
+    <ContextMenu.Item shortcut="⌘ E">Edit</ContextMenu.Item>
+    <ContextMenu.Separator />
+    <ContextMenu.Item color="red">Delete</ContextMenu.Item>
+  </ContextMenu.Content>
+</ContextMenu.Root>;
 ```
 
 ### Hover cards

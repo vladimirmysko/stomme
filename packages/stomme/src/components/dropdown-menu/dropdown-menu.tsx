@@ -1,58 +1,44 @@
 'use client';
 
 import { Menu as BaseUIMenu } from '@base-ui/react/menu';
-import { useRender } from '@base-ui/react/use-render';
-import * as React from 'react';
+import type * as React from 'react';
 
-import type { AccentColor } from '../../colors';
-import { classNames } from '../../helpers/class-names';
-import { mergeClassName, mergeStyle } from '../../helpers/state-props';
+import { ThickChevronDownIcon, type ThickIconProps } from '../../helpers/thick-icons';
 import {
-  ThickCheckIcon,
-  ThickChevronDownIcon,
-  ThickChevronRightIcon,
-  type ThickIconProps,
-} from '../../helpers/thick-icons';
-import type { Responsive } from '../../props/breakpoints';
-import { extractProps } from '../../props/extract-props';
-import { sizePropDefs } from '../../props/layout.props';
-import type { PropsOf } from '../../props/prop-def';
-import { baseMenuContentPropDefs } from '../base-menu/base-menu.props';
-import { splitPositioningProps, type PopperPositioningProps } from '../base-popper/base-popper';
-import { ScrollArea } from '../scroll-area/scroll-area';
-import { PortalTheme } from '../theme/portal-theme';
-import {
-  dropdownMenuDefaults,
-  type DropdownMenuSize,
-  type DropdownMenuVariant,
-} from './dropdown-menu.props';
+  BaseMenuCheckboxItem,
+  type BaseMenuCheckboxItemProps,
+  BaseMenuContent,
+  type BaseMenuContentProps,
+  BaseMenuGroup,
+  type BaseMenuGroupProps,
+  BaseMenuItem,
+  type BaseMenuItemProps,
+  BaseMenuLabel,
+  type BaseMenuLabelProps,
+  BaseMenuLinkItem,
+  type BaseMenuLinkItemProps,
+  type BaseMenuPlacement,
+  BaseMenuRadioGroup,
+  type BaseMenuRadioGroupProps,
+  BaseMenuRadioItem,
+  type BaseMenuRadioItemProps,
+  BaseMenuSeparator,
+  type BaseMenuSeparatorProps,
+  BaseMenuSubContent,
+  BaseMenuSubTrigger,
+  type BaseMenuSubTriggerProps,
+} from '../base-menu/base-menu';
+import { dropdownMenuDefaults } from './dropdown-menu.props';
 
 /*
- * Radix Themes' DropdownMenu on Base UI's Menu. Root, Trigger, Group,
- * RadioGroup and Sub (Base UI's SubmenuRoot) are Base UI's; Content and
- * SubContent bundle the portal, positioner and popup, with the items in a
- * ScrollArea, as in Radix. Radix's Label is Base UI's GroupLabel inside a
- * Group and a plain label outside one. SubContent takes its menu's size,
- * variant, colour and contrast, as in Radix. LinkItem is Base UI's, which
- * Radix has no part for.
+ * Radix Themes' DropdownMenu on Base UI's Menu. Root, Trigger and Sub (Base
+ * UI's SubmenuRoot) are Base UI's; the other parts are base-menu's, which
+ * ContextMenu shares. Content and SubContent bundle the portal, positioner
+ * and popup, with the items in a ScrollArea, as in Radix. Radix's Label is
+ * Base UI's GroupLabel inside a Group and a plain label outside one.
+ * SubContent takes its menu's size, variant, colour and contrast, as in
+ * Radix. LinkItem is Base UI's, which Radix has no part for.
  */
-
-interface ContentLook {
-  size: Responsive<DropdownMenuSize>;
-  variant: DropdownMenuVariant;
-  color: AccentColor | undefined;
-  highContrast: boolean | undefined;
-}
-
-const ContentContext = React.createContext<ContentLook>({
-  size: dropdownMenuDefaults.size,
-  variant: dropdownMenuDefaults.variant,
-  color: undefined,
-  highContrast: undefined,
-});
-
-/** Whether a Label is inside a Group or RadioGroup, which it then labels. */
-const GroupContext = React.createContext(false);
 
 // Root and Trigger
 
@@ -93,95 +79,13 @@ export const createDropdownMenuHandle: typeof BaseUIMenu.createHandle = BaseUIMe
 
 // Content and SubContent
 
-const contentPropDefs = { ...baseMenuContentPropDefs, ...sizePropDefs };
+export type DropdownMenuContentProps = BaseMenuContentProps;
 
-type ContentOwnProps = PropsOf<typeof sizePropDefs> &
-  PopperPositioningProps & {
-    /** `1` or `2`, responsive: padding, item height, type and corner radii. `2` by default. */
-    size?: Responsive<DropdownMenuSize> | undefined;
-    /** How the highlighted item is filled: `solid` (the default) or `soft`. */
-    variant?: DropdownMenuVariant | undefined;
-    /** An accent colour for this menu only; it fills the highlighted item. */
-    color?: AccentColor | undefined;
-    /** Fill a solid highlight with step 12 of the accent, for more contrast. */
-    highContrast?: boolean | undefined;
-    /** The element to portal into; `document.body` by default. */
-    container?: BaseUIMenu.Portal.Props['container'];
-    /** Keep the menu in the DOM while closed, hidden. */
-    keepMounted?: boolean | undefined;
-  };
-
-export interface DropdownMenuContentProps
-  extends Omit<BaseUIMenu.Popup.Props, keyof ContentOwnProps>, ContentOwnProps {}
-
-function MenuContent(
-  props: DropdownMenuContentProps & { look: ContentLook; sub: boolean },
-): React.ReactElement {
-  const { look, sub, ...contentProps } = props;
-  // The viewport, whose padding a submenu is pulled up by, so its first item
-  // lines up with its trigger, as Radix's -4px per size. Read when placed.
-  const [viewport, setViewport] = React.useState<HTMLDivElement | null>(null);
-  const [
-    positioning,
-    {
-      container,
-      keepMounted,
-      size: _size,
-      variant: _variant,
-      color: _color,
-      highContrast: _highContrast,
-      className,
-      style,
-      children,
-      ...rest
-    },
-  ] = splitPositioningProps(
-    contentProps,
-    sub
-      ? {
-          alignOffset: () => -viewportPadding(viewport),
-          // Past the parent's solid outer shadow.
-          sideOffset: 1,
-          collisionPadding: dropdownMenuDefaults.collisionPadding,
-        }
-      : dropdownMenuDefaults,
-  );
-  const own = extractProps(
-    { ...rest, size: look.size, className: undefined, style: undefined },
-    contentPropDefs,
-    classNames(
-      'st-PopperContent st-BaseMenuContent st-DropdownMenuContent',
-      sub && 'st-BaseMenuSubContent st-DropdownMenuSubContent',
-      `st-variant-${look.variant}`,
-      look.highContrast && 'st-high-contrast',
-    ),
-  );
-  return (
-    <BaseUIMenu.Portal container={container} keepMounted={keepMounted}>
-      <PortalTheme className="st-DropdownMenuTheme">
-        <BaseUIMenu.Positioner className="st-DropdownMenuPositioner" {...positioning}>
-          <BaseUIMenu.Popup
-            data-accent-color={look.color}
-            {...own}
-            className={mergeClassName(own.className, className)}
-            style={mergeStyle(own.style, style)}
-          >
-            {/* Focus moves through the items, so the viewport isn't a tab stop. */}
-            <ScrollArea ref={setViewport} type="auto" tabIndex={-1}>
-              <ContentContext.Provider value={look}>{children}</ContentContext.Provider>
-            </ScrollArea>
-          </BaseUIMenu.Popup>
-        </BaseUIMenu.Positioner>
-      </PortalTheme>
-    </BaseUIMenu.Portal>
-  );
-}
-
-/** The viewport's top padding in pixels, which the size and `--scaling` set. */
-function viewportPadding(viewport: HTMLElement | null): number {
-  if (!viewport) return 0;
-  return Number.parseFloat(getComputedStyle(viewport).paddingTop);
-}
+const placement: BaseMenuPlacement = {
+  align: dropdownMenuDefaults.align,
+  sideOffset: dropdownMenuDefaults.sideOffset,
+  collisionPadding: dropdownMenuDefaults.collisionPadding,
+};
 
 /**
  * The menu, in a portal, below the trigger. As in Radix Themes it sits 4px
@@ -195,13 +99,7 @@ function viewportPadding(viewport: HTMLElement | null): number {
  * popup, `ref` and `render` included.
  */
 export function DropdownMenuContent(props: DropdownMenuContentProps): React.ReactElement {
-  const {
-    size = dropdownMenuDefaults.size,
-    variant = dropdownMenuDefaults.variant,
-    color,
-    highContrast,
-  } = props;
-  return <MenuContent {...props} look={{ size, variant, color, highContrast }} sub={false} />;
+  return <BaseMenuContent {...props} menu="DropdownMenu" placement={placement} />;
 }
 
 export type DropdownMenuSubContentProps = DropdownMenuContentProps;
@@ -213,40 +111,12 @@ export type DropdownMenuSubContentProps = DropdownMenuContentProps;
  * as `DropdownMenu.Content`.
  */
 export function DropdownMenuSubContent(props: DropdownMenuSubContentProps): React.ReactElement {
-  const parent = React.useContext(ContentContext);
-  const {
-    size = parent.size,
-    variant = parent.variant,
-    color = parent.color,
-    highContrast = parent.highContrast,
-  } = props;
-  return <MenuContent {...props} look={{ size, variant, color, highContrast }} sub />;
+  return <BaseMenuSubContent {...props} menu="DropdownMenu" />;
 }
 
 // Items
 
-type ItemOwnProps = {
-  /** An accent colour for this item: its text, and its fill while highlighted. */
-  color?: AccentColor | undefined;
-  /** A keyboard shortcut to show at the item's end, such as `⌘ E`. It isn't bound to the key. */
-  shortcut?: React.ReactNode;
-};
-
-function Shortcut(props: { children: React.ReactNode }): React.ReactElement | null {
-  if (props.children === undefined || props.children === null || props.children === false) {
-    return null;
-  }
-  return <div className="st-BaseMenuShortcut st-DropdownMenuShortcut">{props.children}</div>;
-}
-
-function ItemIndicator(): React.ReactElement {
-  return (
-    <ThickCheckIcon className="st-BaseMenuItemIndicatorIcon st-DropdownMenuItemIndicatorIcon" />
-  );
-}
-
-export interface DropdownMenuItemProps
-  extends Omit<BaseUIMenu.Item.Props, keyof ItemOwnProps>, ItemOwnProps {}
+export type DropdownMenuItemProps = BaseMenuItemProps;
 
 /**
  * Base UI's Menu.Item: an action, a row the height the size sets, filled
@@ -255,21 +125,10 @@ export interface DropdownMenuItemProps
  * sit in a row, 8px apart; `shortcut` goes at the end.
  */
 export function DropdownMenuItem(props: DropdownMenuItemProps): React.ReactElement {
-  const { className, color, shortcut, children, ...rest } = props;
-  return (
-    <BaseUIMenu.Item
-      data-accent-color={color}
-      {...rest}
-      className={mergeClassName('st-BaseMenuItem st-DropdownMenuItem', className)}
-    >
-      {children}
-      <Shortcut>{shortcut}</Shortcut>
-    </BaseUIMenu.Item>
-  );
+  return <BaseMenuItem {...props} menu="DropdownMenu" />;
 }
 
-export interface DropdownMenuLinkItemProps
-  extends Omit<BaseUIMenu.LinkItem.Props, keyof ItemOwnProps>, ItemOwnProps {}
+export type DropdownMenuLinkItemProps = BaseMenuLinkItemProps;
 
 /**
  * Base UI's Menu.LinkItem: an item that is an `a`, for a menu of pages. Give
@@ -277,21 +136,10 @@ export interface DropdownMenuLinkItemProps
  * unless `closeOnClick` is set. Otherwise as `DropdownMenu.Item`.
  */
 export function DropdownMenuLinkItem(props: DropdownMenuLinkItemProps): React.ReactElement {
-  const { className, color, shortcut, children, ...rest } = props;
-  return (
-    <BaseUIMenu.LinkItem
-      data-accent-color={color}
-      {...rest}
-      className={mergeClassName('st-BaseMenuItem st-DropdownMenuItem', className)}
-    >
-      {children}
-      <Shortcut>{shortcut}</Shortcut>
-    </BaseUIMenu.LinkItem>
-  );
+  return <BaseMenuLinkItem {...props} menu="DropdownMenu" />;
 }
 
-export interface DropdownMenuCheckboxItemProps
-  extends Omit<BaseUIMenu.CheckboxItem.Props, keyof ItemOwnProps>, ItemOwnProps {}
+export type DropdownMenuCheckboxItemProps = BaseMenuCheckboxItemProps;
 
 /**
  * Base UI's Menu.CheckboxItem: an item that is ticked or not (`checked`,
@@ -300,26 +148,10 @@ export interface DropdownMenuCheckboxItemProps
  * set. Takes `shortcut` and `color` as `DropdownMenu.Item` does.
  */
 export function DropdownMenuCheckboxItem(props: DropdownMenuCheckboxItemProps): React.ReactElement {
-  const { className, color, shortcut, children, ...rest } = props;
-  return (
-    <BaseUIMenu.CheckboxItem
-      data-accent-color={color}
-      {...rest}
-      className={mergeClassName(
-        'st-BaseMenuItem st-BaseMenuCheckboxItem st-DropdownMenuItem st-DropdownMenuCheckboxItem',
-        className,
-      )}
-    >
-      {children}
-      <BaseUIMenu.CheckboxItemIndicator className="st-BaseMenuItemIndicator st-DropdownMenuItemIndicator">
-        <ItemIndicator />
-      </BaseUIMenu.CheckboxItemIndicator>
-      <Shortcut>{shortcut}</Shortcut>
-    </BaseUIMenu.CheckboxItem>
-  );
+  return <BaseMenuCheckboxItem {...props} menu="DropdownMenu" />;
 }
 
-export type DropdownMenuRadioGroupProps = BaseUIMenu.RadioGroup.Props;
+export type DropdownMenuRadioGroupProps = BaseMenuRadioGroupProps;
 
 /**
  * Base UI's Menu.RadioGroup: holds which of its `DropdownMenu.RadioItem`s is
@@ -327,19 +159,10 @@ export type DropdownMenuRadioGroupProps = BaseUIMenu.RadioGroup.Props;
  * inside labels it.
  */
 export function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps): React.ReactElement {
-  const { className, children, ...rest } = props;
-  return (
-    <BaseUIMenu.RadioGroup
-      {...rest}
-      className={mergeClassName('st-BaseMenuRadioGroup st-DropdownMenuRadioGroup', className)}
-    >
-      <GroupContext.Provider value>{children}</GroupContext.Provider>
-    </BaseUIMenu.RadioGroup>
-  );
+  return <BaseMenuRadioGroup {...props} menu="DropdownMenu" />;
 }
 
-export interface DropdownMenuRadioItemProps
-  extends Omit<BaseUIMenu.RadioItem.Props, 'color'>, Omit<ItemOwnProps, 'shortcut'> {}
+export type DropdownMenuRadioItemProps = BaseMenuRadioItemProps;
 
 /**
  * Base UI's Menu.RadioItem: one choice of its RadioGroup, its `value`, with
@@ -348,42 +171,19 @@ export interface DropdownMenuRadioItemProps
  * `DropdownMenu.Item` does.
  */
 export function DropdownMenuRadioItem(props: DropdownMenuRadioItemProps): React.ReactElement {
-  const { className, color, children, ...rest } = props;
-  return (
-    <BaseUIMenu.RadioItem
-      data-accent-color={color}
-      {...rest}
-      className={mergeClassName(
-        'st-BaseMenuItem st-BaseMenuRadioItem st-DropdownMenuItem st-DropdownMenuRadioItem',
-        className,
-      )}
-    >
-      {children}
-      <BaseUIMenu.RadioItemIndicator className="st-BaseMenuItemIndicator st-DropdownMenuItemIndicator">
-        <ItemIndicator />
-      </BaseUIMenu.RadioItemIndicator>
-    </BaseUIMenu.RadioItem>
-  );
+  return <BaseMenuRadioItem {...props} menu="DropdownMenu" />;
 }
 
 // Groups, labels and separators
 
-export type DropdownMenuGroupProps = BaseUIMenu.Group.Props;
+export type DropdownMenuGroupProps = BaseMenuGroupProps;
 
 /** Base UI's Menu.Group: items that belong together, labelled by a `DropdownMenu.Label` inside. */
 export function DropdownMenuGroup(props: DropdownMenuGroupProps): React.ReactElement {
-  const { className, children, ...rest } = props;
-  return (
-    <BaseUIMenu.Group
-      {...rest}
-      className={mergeClassName('st-BaseMenuGroup st-DropdownMenuGroup', className)}
-    >
-      <GroupContext.Provider value>{children}</GroupContext.Provider>
-    </BaseUIMenu.Group>
-  );
+  return <BaseMenuGroup {...props} menu="DropdownMenu" />;
 }
 
-export type DropdownMenuLabelProps = BaseUIMenu.GroupLabel.Props;
+export type DropdownMenuLabelProps = BaseMenuLabelProps;
 
 /**
  * A heading among the items, in gray, which can't be chosen. In a
@@ -391,42 +191,14 @@ export type DropdownMenuLabelProps = BaseUIMenu.GroupLabel.Props;
  * the group for screen readers; outside one it is only text, as in Radix.
  */
 export function DropdownMenuLabel(props: DropdownMenuLabelProps): React.ReactElement {
-  const inGroup = React.useContext(GroupContext);
-  const { className, ...rest } = props;
-  const ownClassName = mergeClassName('st-BaseMenuLabel st-DropdownMenuLabel', className);
-  return inGroup ? (
-    <BaseUIMenu.GroupLabel {...rest} className={ownClassName} />
-  ) : (
-    <LooseLabel {...rest} className={ownClassName} />
-  );
+  return <BaseMenuLabel {...props} menu="DropdownMenu" />;
 }
 
-function LooseLabel(props: DropdownMenuLabelProps): React.ReactElement {
-  const { render, ref, className, style, ...rest } = props;
-  return useRender({
-    defaultTagName: 'div',
-    render,
-    ref,
-    state: {},
-    props: {
-      ...rest,
-      className: typeof className === 'function' ? className({}) : className,
-      style: typeof style === 'function' ? style({}) : style,
-    },
-  });
-}
-
-export type DropdownMenuSeparatorProps = BaseUIMenu.Separator.Props;
+export type DropdownMenuSeparatorProps = BaseMenuSeparatorProps;
 
 /** Base UI's Separator: a rule between items or groups, lined up with the items' text. */
 export function DropdownMenuSeparator(props: DropdownMenuSeparatorProps): React.ReactElement {
-  const { className, ...rest } = props;
-  return (
-    <BaseUIMenu.Separator
-      {...rest}
-      className={mergeClassName('st-BaseMenuSeparator st-DropdownMenuSeparator', className)}
-    />
-  );
+  return <BaseMenuSeparator {...props} menu="DropdownMenu" />;
 }
 
 // Submenus
@@ -440,7 +212,7 @@ export type DropdownMenuSubProps = BaseUIMenu.SubmenuRoot.Props;
  */
 export const DropdownMenuSub: typeof BaseUIMenu.SubmenuRoot = BaseUIMenu.SubmenuRoot;
 
-export type DropdownMenuSubTriggerProps = BaseUIMenu.SubmenuTrigger.Props;
+export type DropdownMenuSubTriggerProps = BaseMenuSubTriggerProps;
 
 /**
  * Base UI's Menu.SubmenuTrigger: an item that opens its submenu, on hover,
@@ -448,19 +220,5 @@ export type DropdownMenuSubTriggerProps = BaseUIMenu.SubmenuTrigger.Props;
  * filled, more faintly, while the submenu is open.
  */
 export function DropdownMenuSubTrigger(props: DropdownMenuSubTriggerProps): React.ReactElement {
-  const { className, children, ...rest } = props;
-  return (
-    <BaseUIMenu.SubmenuTrigger
-      {...rest}
-      className={mergeClassName(
-        'st-BaseMenuItem st-BaseMenuSubTrigger st-DropdownMenuItem st-DropdownMenuSubTrigger',
-        className,
-      )}
-    >
-      {children}
-      <div className="st-BaseMenuShortcut st-DropdownMenuShortcut">
-        <ThickChevronRightIcon className="st-BaseMenuSubTriggerIcon st-DropdownMenuSubTriggerIcon" />
-      </div>
-    </BaseUIMenu.SubmenuTrigger>
-  );
+  return <BaseMenuSubTrigger {...props} menu="DropdownMenu" />;
 }

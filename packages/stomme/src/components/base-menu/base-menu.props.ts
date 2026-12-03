@@ -2,8 +2,7 @@ import type { PropDef } from '../../props/prop-def';
 
 /*
  * What Radix Themes' menus (`rt-BaseMenu*`) share: the content's sizes and
- * how the highlighted item is filled. DropdownMenu reads them; a ContextMenu
- * would too.
+ * how the highlighted item is filled. DropdownMenu and ContextMenu read them.
  */
 
 export const baseMenuSizes = ['1', '2'] as const;
