@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -209,6 +209,36 @@ import { Button, Dialog, Flex } from 'stomme';
     </Flex>
   </Dialog.Content>
 </Dialog.Root>;
+```
+
+### Dropdown menus
+
+`DropdownMenu` is Base UI's Menu with the parts and look of
+[Radix Themes' DropdownMenu](https://www.radix-ui.com/themes/docs/components/dropdown-menu).
+`DropdownMenu.Content` takes `size` (`1` or `2`), `variant` (`solid` or
+`soft`), `color` and `highContrast`, which its submenus share; items take
+`color` and `shortcut`. Base UI's `LinkItem` is there too.
+
+```tsx
+import { Button, DropdownMenu } from 'stomme';
+
+<DropdownMenu.Root>
+  <DropdownMenu.Trigger render={<Button variant="soft" />}>
+    Options
+    <DropdownMenu.TriggerIcon />
+  </DropdownMenu.Trigger>
+  <DropdownMenu.Content>
+    <DropdownMenu.Item shortcut="⌘ E">Edit</DropdownMenu.Item>
+    <DropdownMenu.Sub>
+      <DropdownMenu.SubTrigger>More</DropdownMenu.SubTrigger>
+      <DropdownMenu.SubContent>
+        <DropdownMenu.Item>Archive</DropdownMenu.Item>
+      </DropdownMenu.SubContent>
+    </DropdownMenu.Sub>
+    <DropdownMenu.Separator />
+    <DropdownMenu.Item color="red">Delete</DropdownMenu.Item>
+  </DropdownMenu.Content>
+</DropdownMenu.Root>;
 ```
 
 ### Hover cards

@@ -57,6 +57,7 @@ export const navigation: NavGroup[] = [
       { title: 'Checkbox Group', href: '/components/checkbox-group' },
       { title: 'Data List', href: '/components/data-list' },
       { title: 'Dialog', href: '/components/dialog' },
+      { title: 'Dropdown Menu', href: '/components/dropdown-menu' },
       { title: 'Hover Card', href: '/components/hover-card' },
       { title: 'Popover', href: '/components/popover' },
       { title: 'Progress', href: '/components/progress' },

@@ -1,0 +1,191 @@
+/*
+ * What Radix Themes' menus share (`rt-BaseMenu*`), on Base UI's Menu. The
+ * popup is also `st-PopperContent` (base-popper.css) for the panel and its
+ * entrance; sizes come from the size utilities as `--base-menu-*` properties.
+ * Radix's ScrollArea viewport inside the content holds the padding, as here.
+ * Radix's `[data-state='open']` on a submenu trigger is Base UI's
+ * `[data-popup-open]`, and Radix's `:has()` switch for the check's room
+ * chooses between two paddings the size sets.
+ */
+@layer stomme.components {
+  .st-BaseMenuContent {
+    --scrollarea-scrollbar-vertical-margin-top: var(--base-menu-content-padding);
+    --scrollarea-scrollbar-vertical-margin-bottom: var(--base-menu-content-padding);
+    --scrollarea-scrollbar-horizontal-margin-left: var(--base-menu-content-padding);
+    --scrollarea-scrollbar-horizontal-margin-right: var(--base-menu-content-padding);
+    --base-menu-item-padding-start: var(--base-menu-item-padding-start-plain);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: var(--available-height);
+    border-radius: var(--base-menu-content-border-radius);
+    box-shadow: var(--shadow-5);
+    font-family: var(--default-font-family);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    text-align: start;
+    color: var(--gray-12);
+  }
+
+  /* Room for the check, when any item can have one. */
+  .st-BaseMenuContent:where(:has(.st-BaseMenuCheckboxItem, .st-BaseMenuRadioItem)) {
+    --base-menu-item-padding-start: var(--base-menu-item-padding-start-indicator);
+  }
+
+  .st-BaseMenuContent > :where(.st-ScrollAreaRoot) {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-BaseMenuContent :where(.st-ScrollAreaViewport) {
+    box-sizing: border-box;
+    padding: var(--base-menu-content-padding);
+  }
+
+  /* Clear of the scrollbar, as Radix's viewport. */
+  .st-BaseMenuContent :where(.st-ScrollAreaViewport[data-has-overflow-y]) {
+    padding-inline-end: var(--space-3);
+  }
+
+  /* Items */
+
+  .st-BaseMenuItem {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--base-menu-item-height);
+    padding-inline-start: var(--base-menu-item-padding-start);
+    padding-inline-end: var(--base-menu-item-padding-end);
+    border-radius: var(--base-menu-item-border-radius);
+    outline: none;
+    scroll-margin-block: var(--base-menu-content-padding);
+    color: inherit;
+    text-decoration: none;
+    /* Fixes sticky text highlighting after a choice in Firefox. */
+    user-select: none;
+    cursor: var(--cursor-menu-item);
+  }
+
+  .st-BaseMenuItem:where([data-accent-color]) {
+    color: var(--accent-a11);
+  }
+
+  .st-BaseMenuItem:where([data-disabled]) {
+    color: var(--gray-a8);
+    cursor: default;
+  }
+
+  .st-BaseMenuShortcut {
+    display: flex;
+    align-items: center;
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-4);
+    color: var(--gray-a11);
+  }
+
+  .st-BaseMenuItem:where([data-disabled], [data-highlighted]) :where(.st-BaseMenuShortcut),
+  .st-BaseMenuSubTrigger:where([data-popup-open]) :where(.st-BaseMenuShortcut) {
+    color: inherit;
+  }
+
+  .st-BaseMenuSubTriggerIcon {
+    width: var(--base-menu-icon-size);
+    height: var(--base-menu-icon-size);
+    margin-inline-end: calc(-2px * var(--scaling));
+    color: var(--gray-12);
+    /* Points the way the submenu opens: `--stomme-rtl` is 0 or 1. */
+    scale: calc(1 - 2 * var(--stomme-rtl, 0)) 1;
+  }
+
+  .st-BaseMenuItemIndicator {
+    position: absolute;
+    inset-inline-start: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--base-menu-item-padding-start);
+  }
+
+  .st-BaseMenuItemIndicatorIcon {
+    width: var(--base-menu-icon-size);
+    height: var(--base-menu-icon-size);
+  }
+
+  .st-BaseMenuSeparator {
+    height: 1px;
+    margin-block: var(--space-2);
+    margin-inline-start: var(--base-menu-item-padding-start);
+    margin-inline-end: var(--base-menu-item-padding-end);
+    background-color: var(--gray-a6);
+  }
+
+  .st-BaseMenuLabel {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: var(--base-menu-item-height);
+    padding-inline-start: var(--base-menu-item-padding-start);
+    padding-inline-end: var(--base-menu-item-padding-end);
+    color: var(--gray-a10);
+    user-select: none;
+    cursor: default;
+  }
+
+  /* Room above a label that follows items, as Radix's. A label that heads a
+     group is the group's first child, so the room goes above the group. */
+  :where(.st-BaseMenuItem, .st-BaseMenuGroup, .st-BaseMenuRadioGroup) + .st-BaseMenuLabel,
+  :where(.st-BaseMenuItem, .st-BaseMenuGroup, .st-BaseMenuRadioGroup)
+    + :is(.st-BaseMenuGroup, .st-BaseMenuRadioGroup):where(:has(> .st-BaseMenuLabel:first-child)) {
+    margin-top: var(--space-2);
+  }
+
+  /* Solid */
+
+  .st-BaseMenuContent:where(.st-variant-solid) :where(.st-BaseMenuSubTrigger[data-popup-open]) {
+    background-color: var(--gray-a3);
+  }
+
+  .st-BaseMenuContent:where(.st-variant-solid) :where(.st-BaseMenuItem[data-highlighted]) {
+    background-color: var(--accent-9);
+    color: var(--accent-contrast);
+  }
+
+  .st-BaseMenuContent:where(.st-variant-solid)
+    :where(.st-BaseMenuItem[data-highlighted])
+    :where(.st-BaseMenuSubTriggerIcon) {
+    color: var(--accent-contrast);
+  }
+
+  .st-BaseMenuContent:where(.st-variant-solid.st-high-contrast)
+    :where(.st-BaseMenuItem[data-highlighted]) {
+    background-color: var(--accent-12);
+    color: var(--accent-1);
+  }
+
+  .st-BaseMenuContent:where(.st-variant-solid.st-high-contrast)
+    :where(.st-BaseMenuItem[data-highlighted])
+    :where(.st-BaseMenuSubTriggerIcon) {
+    color: var(--accent-1);
+  }
+
+  /* An item with its own colour keeps the accent fill under high contrast. */
+  .st-BaseMenuContent:where(.st-variant-solid.st-high-contrast)
+    :where(.st-BaseMenuItem[data-highlighted][data-accent-color]) {
+    background-color: var(--accent-9);
+    color: var(--accent-contrast);
+  }
+
+  /* Soft */
+
+  .st-BaseMenuContent:where(.st-variant-soft) :where(.st-BaseMenuSubTrigger[data-popup-open]) {
+    background-color: var(--accent-a3);
+  }
+
+  .st-BaseMenuContent:where(.st-variant-soft) :where(.st-BaseMenuItem[data-highlighted]) {
+    background-color: var(--accent-a4);
+  }
+}

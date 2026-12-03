@@ -40,6 +40,7 @@
 @import '../components/base-popper/base-popper.css';
 @import '../components/hover-card/hover-card.css';
 @import '../components/popover/popover.css';
+@import '../components/base-menu/base-menu.css';
 @import '../components/autocomplete/autocomplete.css';
 @import '../components/progress/progress.css';
 @import '../components/scroll-area/scroll-area.css';
