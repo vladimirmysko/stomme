@@ -69,6 +69,7 @@ export const navigation: NavGroup[] = [
       { title: 'Switch', href: '/components/switch' },
       { title: 'Table', href: '/components/table' },
       { title: 'Text Area', href: '/components/text-area' },
+      { title: 'Tooltip', href: '/components/tooltip' },
     ],
   },
 ];

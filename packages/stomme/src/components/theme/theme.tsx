@@ -1,11 +1,13 @@
 'use client';
 
 import { DirectionProvider, useDirection } from '@base-ui/react/direction-provider';
+import { Tooltip as BaseUITooltip } from '@base-ui/react/tooltip';
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
 import { getNaturalGray, type GrayColor } from '../../colors';
 import { classNames } from '../../helpers/class-names';
+import { tooltipDefaults } from '../tooltip/tooltip.props';
 import { themeDefaults, type ThemeDirection, type ThemeOptions } from './theme.props';
 
 export interface ThemeContextValue extends ThemeOptions {
@@ -122,10 +124,20 @@ export function Theme(props: ThemeProps): React.ReactElement {
     },
   });
 
+  // Always rendered, so setting `dir` later doesn't remount the subtree.
+  const directed = (
+    <DirectionProvider direction={dir ?? outerDirection}>{element}</DirectionProvider>
+  );
   return (
     <ThemeContext.Provider value={context}>
-      {/* Always rendered, so setting `dir` later doesn't remount the subtree. */}
-      <DirectionProvider direction={dir ?? outerDirection}>{element}</DirectionProvider>
+      {isRoot ? (
+        // As in Radix Themes, the root Theme sets the tooltips' delay and groups them.
+        <BaseUITooltip.Provider delay={tooltipDefaults.delay} timeout={tooltipDefaults.timeout}>
+          {directed}
+        </BaseUITooltip.Provider>
+      ) : (
+        directed
+      )}
     </ThemeContext.Provider>
   );
 }

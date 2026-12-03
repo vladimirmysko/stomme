@@ -1,0 +1,113 @@
+/*
+ * Radix Themes' Tooltip on Base UI's: a small inverted panel (gray-12 on
+ * gray-1 in either appearance) with an arrow. Radix animates a delayed open
+ * with keyframes per side and shows an instant one (focus, or a tooltip
+ * opening right after another closed) without; here that is a transition on
+ * Base UI's `data-starting-style`, skipped under `data-instant`. As in Radix
+ * there is no closing animation.
+ */
+@layer stomme.components {
+  .st-TooltipPopup {
+    box-sizing: border-box;
+    max-width: 360px;
+    padding: var(--space-1) var(--space-2);
+    background-color: var(--gray-12);
+    border-radius: var(--radius-2);
+    transform-origin: var(--transform-origin);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .st-TooltipPopup {
+      /* Where the tooltip comes from: 4px towards the trigger. */
+      --st-tooltip-from-x: 0px;
+      --st-tooltip-from-y: 0px;
+    }
+
+    .st-TooltipPopup:where([data-side='top']) {
+      --st-tooltip-from-y: 4px;
+    }
+
+    .st-TooltipPopup:where([data-side='bottom']) {
+      --st-tooltip-from-y: -4px;
+    }
+
+    .st-TooltipPopup:where([data-side='left']) {
+      --st-tooltip-from-x: 4px;
+    }
+
+    .st-TooltipPopup:where([data-side='right']) {
+      --st-tooltip-from-x: -4px;
+    }
+
+    /* The inline sides flip in right-to-left text: `--stomme-rtl` is 0 or 1. */
+    .st-TooltipPopup:where([data-side='inline-start']) {
+      --st-tooltip-from-x: calc(4px * (1 - 2 * var(--stomme-rtl, 0)));
+    }
+
+    .st-TooltipPopup:where([data-side='inline-end']) {
+      --st-tooltip-from-x: calc(-4px * (1 - 2 * var(--stomme-rtl, 0)));
+    }
+
+    .st-TooltipPopup:where(:not([data-instant])) {
+      transition-property: opacity, transform;
+      transition-duration: 140ms;
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .st-TooltipPopup:where([data-starting-style]) {
+      opacity: 0;
+      transform: translate(var(--st-tooltip-from-x), var(--st-tooltip-from-y)) scale(0.97);
+    }
+  }
+
+  .st-TooltipText {
+    color: var(--gray-1);
+    user-select: none;
+    cursor: default;
+  }
+
+  /*
+   * A 10 × 5 triangle pointing down, turned towards the trigger. Base UI
+   * places it along the edge; this puts it on the edge. Turned a quarter, its
+   * box still measures 10 × 5, so the sides pull it in by half the difference.
+   */
+  .st-TooltipArrow {
+    display: flex;
+    width: 10px;
+    height: 5px;
+    fill: var(--gray-12);
+  }
+
+  .st-TooltipArrow:where([data-uncentered]) {
+    visibility: hidden;
+  }
+
+  .st-TooltipArrow:where([data-side='top']) {
+    top: 100%;
+  }
+
+  .st-TooltipArrow:where([data-side='bottom']) {
+    bottom: 100%;
+    rotate: 180deg;
+  }
+
+  .st-TooltipArrow:where([data-side='left']) {
+    left: calc(100% - 2.5px);
+    rotate: -90deg;
+  }
+
+  .st-TooltipArrow:where([data-side='right']) {
+    right: calc(100% - 2.5px);
+    rotate: 90deg;
+  }
+
+  .st-TooltipArrow:where([data-side='inline-start']) {
+    inset-inline-start: calc(100% - 2.5px);
+    rotate: calc(-90deg * (1 - 2 * var(--stomme-rtl, 0)));
+  }
+
+  .st-TooltipArrow:where([data-side='inline-end']) {
+    inset-inline-end: calc(100% - 2.5px);
+    rotate: calc(90deg * (1 - 2 * var(--stomme-rtl, 0)));
+  }
+}

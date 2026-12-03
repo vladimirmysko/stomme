@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -214,6 +214,22 @@ import { Button, Popover } from 'stomme';
     <Popover.Close render={<Button size="1" />}>Comment</Popover.Close>
   </Popover.Content>
 </Popover.Root>;
+```
+
+### Tooltips
+
+`Tooltip` is Base UI's Tooltip with the API and look of
+[Radix Themes' Tooltip](https://www.radix-ui.com/themes/docs/components/tooltip):
+one component that wraps its trigger and takes `content`, the width props
+(`maxWidth` 360px by default) and Base UI's positioning props. The root `Theme`
+gives tooltips Radix Themes' 200ms delay.
+
+```tsx
+import { IconButton, Tooltip } from 'stomme';
+
+<Tooltip content="Add to library">
+  <IconButton aria-label="Add to library">{/* … */}</IconButton>
+</Tooltip>;
 ```
 
 ### Tables

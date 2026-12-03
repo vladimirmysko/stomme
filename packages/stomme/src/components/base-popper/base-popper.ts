@@ -1,7 +1,7 @@
 import type { Popover as BaseUIPopover } from '@base-ui/react/popover';
 
 /*
- * What the popper parts (HoverCard, Popover) share: the positioner's props
+ * What the popper parts (HoverCard, Popover, Tooltip) share: the positioner's props
  * that their Content takes, and Radix Themes' defaults for them.
  */
 
@@ -39,12 +39,14 @@ export const popperPositioningDefaults: {
 
 /**
  * Splits a Content's props into the positioner's, with Radix Themes'
- * defaults, and the rest, for the popup.
+ * defaults (`popperPositioningDefaults` unless given others), and the rest,
+ * for the popup.
  */
 export function splitPositioningProps<Props extends PopperPositioningProps>(
   props: Props,
+  defaults: PopperPositioningProps = popperPositioningDefaults,
 ): [PopperPositioningProps, Omit<Props, keyof PopperPositioningProps>] {
-  const positioning: Record<string, unknown> = { ...popperPositioningDefaults };
+  const positioning: Record<string, unknown> = { ...defaults };
   const rest: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(props as Record<string, unknown>)) {
     if ((positioningKeys as readonly string[]).includes(key)) {
