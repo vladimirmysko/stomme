@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -230,6 +230,29 @@ import { IconButton, Tooltip } from 'stomme';
 <Tooltip content="Add to library">
   <IconButton aria-label="Add to library">{/* … */}</IconButton>
 </Tooltip>;
+```
+
+### Accordions
+
+`Accordion` is Base UI's Accordion in Radix Themes' manner (Radix Themes has
+none; its rows follow Table's): `size` (`"1"` to `"3"`, responsive), `variant`
+(`ghost`, the default, rules the items apart; `surface` frames them in a
+panel), `trim` (`start`, `end`, `both`, `normal`; responsive), `radius` and the
+margin props. The root's `value` is an array of the open items' values; one
+item is open at a time unless `multiple` is set. `hiddenUntilFound` lets the
+browser's find in page open a closed item.
+
+```tsx
+import { Accordion } from 'stomme';
+
+<Accordion.Root defaultValue={['shipping']}>
+  <Accordion.Item value="shipping">
+    <Accordion.Header>
+      <Accordion.Trigger>How long does shipping take?</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Content>Two to five working days.</Accordion.Content>
+  </Accordion.Item>
+</Accordion.Root>;
 ```
 
 ### Tables

@@ -1,0 +1,189 @@
+/*
+ * Accordion, on Base UI's. Radix Themes has none, so the look is Table's: its
+ * sizes, a `--gray-a5` rule under each item and, for the surface variant, its
+ * framed panel. Sizes come from the size utilities as `--accordion-*`
+ * properties (accordion.props.ts). Base UI's `[data-open]` marks an open
+ * item, `[data-panel-open]` its trigger; the panel's height animates through
+ * `--accordion-panel-height`, which Base UI sets.
+ */
+@layer stomme.components {
+  /*
+   * The inline padding at the start and end of the triggers and content, which
+   * `trim` sets to zero. Set `--accordion-padding-start` / `-end` on an
+   * Accordion.Root for any other value.
+   */
+  .st-AccordionRoot {
+    --accordion-padding-start: initial;
+    --accordion-padding-end: initial;
+    --accordion-focus-ring-offset: initial;
+    --accordion-chevron-pull: 0;
+
+    box-sizing: border-box;
+    color: var(--gray-12);
+    font-family: var(--default-font-family);
+    font-style: normal;
+  }
+
+  /* A rule under every item, as under every row of a Table. */
+  .st-AccordionItem {
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--gray-a5);
+  }
+
+  /* An `h3` that takes the root's type: the trigger sets the weight. */
+  .st-AccordionHeader {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    border-radius: inherit;
+  }
+
+  /* Trigger */
+
+  /* Starts from no browser styles. */
+  :where(.st-AccordionTrigger) {
+    all: unset;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .st-AccordionTrigger {
+    display: flex;
+    /* The chevron centres on the label's first line (below), so a label that
+       wraps keeps it at the top. */
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--accordion-gap);
+    box-sizing: border-box;
+    width: 100%;
+    padding-block: var(--accordion-padding-y);
+    padding-inline: var(--accordion-padding-start, var(--accordion-padding-x))
+      var(--accordion-padding-end, var(--accordion-padding-x));
+    border-radius: inherit;
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+    color: var(--gray-12);
+    cursor: var(--cursor-button);
+    user-select: none;
+  }
+
+  .st-AccordionTriggerLabel {
+    flex-grow: 1;
+    min-width: 0;
+    /* Link's underline, shown on hover. */
+    text-decoration-line: none;
+    text-decoration-style: solid;
+    text-decoration-thickness: min(2px, max(1px, 0.05em));
+    text-underline-offset: calc(0.025em + 2px);
+    text-decoration-color: var(--gray-a8);
+  }
+
+  /* No fill on hover: it would end where the content starts and crowd it. */
+  @media (hover: hover) {
+    .st-AccordionTrigger:where(:not([data-disabled]):hover) .st-AccordionTriggerLabel {
+      text-decoration-line: underline;
+    }
+
+    .st-AccordionTrigger:where(:not([data-disabled]):hover) .st-AccordionChevron {
+      color: var(--gray-12);
+    }
+  }
+
+  .st-AccordionTrigger:where(:focus-visible) {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--focus-8);
+    outline-offset: var(--accordion-focus-ring-offset, -2px);
+  }
+
+  /* With no frame to follow, the ring is rounded like other controls'. */
+  .st-AccordionRoot:where(.st-variant-ghost) .st-AccordionTrigger:where(:focus-visible) {
+    border-radius: var(--radius-2);
+  }
+
+  .st-AccordionTrigger:where([data-disabled]) {
+    color: var(--gray-a8);
+    cursor: var(--cursor-disabled);
+  }
+
+  .st-AccordionChevron {
+    flex-shrink: 0;
+    --accordion-chevron-size: calc(15px * var(--scaling));
+    width: var(--accordion-chevron-size);
+    height: var(--accordion-chevron-size);
+    margin-block: calc((var(--accordion-line-height) - var(--accordion-chevron-size)) / 2);
+    /* `--icon-inset-right` (icon.tsx) is in units of the 15-unit grid. */
+    margin-inline-end: calc(
+      var(--accordion-chevron-pull) * var(--icon-inset-right, 0) * var(--accordion-chevron-size) /
+        -15
+    );
+    color: var(--gray-a11);
+    /* The drawing spans 6 to 10.6 of the 15-unit grid: turning on its centre keeps it in place. */
+    transform-origin: 50% 55.4%;
+  }
+
+  .st-AccordionTrigger:where([data-disabled]) .st-AccordionChevron {
+    color: var(--gray-a8);
+  }
+
+  .st-AccordionTrigger:where([data-panel-open]) .st-AccordionChevron {
+    transform: rotate(180deg);
+  }
+
+  /* Content */
+
+  .st-AccordionContent {
+    box-sizing: border-box;
+    height: var(--accordion-panel-height);
+    overflow: hidden;
+  }
+
+  .st-AccordionContent:where([data-starting-style], [data-ending-style]) {
+    height: 0;
+  }
+
+  /* Under the trigger's label: the trigger's bottom padding is the gap. */
+  .st-AccordionContentInner {
+    padding-inline: var(--accordion-padding-start, var(--accordion-padding-x))
+      var(--accordion-padding-end, var(--accordion-padding-x));
+    padding-block-end: var(--accordion-padding-y);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .st-AccordionContent {
+      transition: height var(--accordion-transition-duration) var(--accordion-transition-easing);
+    }
+
+    .st-AccordionChevron {
+      transition: transform var(--accordion-transition-duration) var(--accordion-transition-easing);
+    }
+  }
+
+  /* surface: a translucent panel in a frame, as Table's. */
+
+  .st-AccordionRoot:where(.st-variant-surface) {
+    border: 1px solid color-mix(in oklab, var(--gray-a5), var(--gray-6));
+    border-radius: var(--accordion-border-radius);
+    background-color: var(--color-panel);
+    background-clip: padding-box;
+    backdrop-filter: var(--backdrop-filter-panel);
+  }
+
+  /* The edge items follow the frame's corners, so a focus ring does too. */
+  .st-AccordionRoot:where(.st-variant-surface) > .st-AccordionItem:where(:first-child) {
+    border-start-start-radius: calc(var(--accordion-border-radius) - 1px);
+    border-start-end-radius: calc(var(--accordion-border-radius) - 1px);
+  }
+
+  /* The frame closes the accordion, so the last item has no rule of its own. */
+  .st-AccordionRoot:where(.st-variant-surface) > .st-AccordionItem:where(:last-child) {
+    border-bottom: none;
+    border-end-start-radius: calc(var(--accordion-border-radius) - 1px);
+    border-end-end-radius: calc(var(--accordion-border-radius) - 1px);
+  }
+
+  /* An open last item's trigger sits above its content: no bottom corners. */
+  .st-AccordionItem:where([data-open]) > .st-AccordionHeader {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
