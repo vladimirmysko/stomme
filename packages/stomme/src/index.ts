@@ -1,5 +1,6 @@
 export * from './colors';
 export * from './components/accordion';
+export * from './components/autocomplete';
 export * from './components/alert-dialog';
 export * from './components/aspect-ratio';
 export * from './components/avatar';

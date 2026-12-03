@@ -176,9 +176,10 @@ const endSlotSelector =
 /**
  * A press on the box or a slot focuses the input, with the caret at the start
  * for a start slot and at the end for an end slot. Presses on the input itself
- * or on a button or link in a slot are left alone.
+ * or on a button or link in a slot are left alone. Autocomplete.Input's box
+ * does the same. Not exported from the package.
  */
-function focusInput(event: React.PointerEvent<HTMLDivElement>): void {
+export function focusInput(event: React.PointerEvent<HTMLDivElement>): void {
   const target = event.target as Element;
   if (target.closest('input, button, a')) return;
   const input = event.currentTarget.querySelector<HTMLInputElement>(':scope > .st-FieldInput');

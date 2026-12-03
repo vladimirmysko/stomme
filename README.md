@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -125,6 +125,39 @@ import { MagnifyingGlassIcon } from 'stomme/icons';
   <Field.Description>We never share it</Field.Description>
   <Field.Error match="typeMismatch">That doesn't look like an email address</Field.Error>
 </Field.Root>;
+```
+
+### Autocompletes
+
+`Autocomplete` is Base UI's Autocomplete in Radix Themes' manner (Radix Themes
+has none): `Autocomplete.Input` is a `Field.Control`'s text field, with
+`variant`, `color`, `radius` and `Autocomplete.Slot`s, and
+`Autocomplete.Content` is Select's list, with `variant` (`solid`, `soft`) and
+`highContrast` for the highlighted item. `size` (`"1"` to `"3"`, responsive)
+on the root sizes both. The root's `items` are filtered as you type, and the
+value stays free text. `Autocomplete.Clear` and `Autocomplete.Trigger` are
+ghost icon buttons for a slot; `Autocomplete.Empty` says when nothing matches.
+
+```tsx
+import { Autocomplete } from 'stomme';
+
+<Autocomplete.Root items={['Apple', 'Banana', 'Cherry']}>
+  <Autocomplete.Input aria-label="Fruit" placeholder="Search fruit…">
+    <Autocomplete.Slot>
+      <Autocomplete.Clear />
+    </Autocomplete.Slot>
+  </Autocomplete.Input>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No fruit found.</Autocomplete.Empty>
+    <Autocomplete.List>
+      {(fruit: string) => (
+        <Autocomplete.Item key={fruit} value={fruit}>
+          {fruit}
+        </Autocomplete.Item>
+      )}
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete.Root>;
 ```
 
 ### Alert dialogs

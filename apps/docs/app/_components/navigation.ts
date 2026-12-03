@@ -48,6 +48,7 @@ export const navigation: NavGroup[] = [
       { title: 'Field', href: '/components/field' },
       { title: 'Accordion', href: '/components/accordion' },
       { title: 'Alert Dialog', href: '/components/alert-dialog' },
+      { title: 'Autocomplete', href: '/components/autocomplete' },
       { title: 'Avatar', href: '/components/avatar' },
       { title: 'Badge', href: '/components/badge' },
       { title: 'Callout', href: '/components/callout' },

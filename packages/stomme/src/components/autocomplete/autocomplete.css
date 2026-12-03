@@ -1,0 +1,166 @@
+/*
+ * Autocomplete: Base UI's parts in Radix Themes' manner. The input group is
+ * a Field.Control box (field.css) and needs nothing more here. The popup is
+ * Radix's Select content: `st-PopperContent` (base-popper.css) for the panel
+ * and its entrance, with a ScrollArea around the list whose viewport holds
+ * the padding. Sizes come from the size utilities as `--autocomplete-*`
+ * properties. Radix's Select keeps room for a check before and after each
+ * item; an autocomplete selects nothing, so its items have its menus' padding.
+ */
+@layer stomme.components {
+  /* Base UI marks the clear button while the list is open, and a ghost
+     button is filled then, as an open trigger is. This one opens nothing. */
+
+  .st-AutocompleteClear:where([data-popup-open]) {
+    background-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .st-AutocompleteClear:where([data-popup-open]):where(:hover) {
+      background-color: var(--accent-a3);
+    }
+  }
+
+  .st-AutocompleteClear:where([data-popup-open]):where(:active) {
+    background-color: var(--accent-a4);
+  }
+
+  /* The popup: a column, so the scroll area takes what is left of its height. */
+
+  .st-AutocompleteContent {
+    --scrollarea-scrollbar-vertical-margin-top: var(--autocomplete-content-padding);
+    --scrollarea-scrollbar-vertical-margin-bottom: var(--autocomplete-content-padding);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: var(--anchor-width);
+    max-height: min(var(--available-height), 384px);
+    border-radius: var(--autocomplete-content-border-radius);
+    box-shadow: var(--shadow-5);
+    font-family: var(--default-font-family);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    text-align: start;
+    color: var(--gray-12);
+  }
+
+  .st-AutocompleteContent > :where(.st-ScrollAreaRoot) {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-AutocompleteContent :where(.st-ScrollAreaViewport) {
+    box-sizing: border-box;
+    padding: var(--autocomplete-content-padding);
+  }
+
+  /* Clear of the scrollbar, as Radix's Select viewport. */
+  .st-AutocompleteContent :where(.st-ScrollAreaViewport[data-has-overflow-y]) {
+    padding-inline-end: var(--space-3);
+  }
+
+  /* Nothing to show: no padding, so a popup without an Empty takes no room. */
+  .st-AutocompleteContent:where([data-empty]):where(
+      :not(:has(.st-AutocompleteEmpty:not(:empty), .st-AutocompleteStatus:not(:empty)))
+    ) {
+    box-shadow: none;
+  }
+
+  .st-AutocompleteContent:where([data-empty]):where(
+      :not(:has(.st-AutocompleteEmpty:not(:empty), .st-AutocompleteStatus:not(:empty)))
+    )
+    :where(.st-ScrollAreaViewport) {
+    padding: 0;
+  }
+
+  /* Items */
+
+  .st-AutocompleteItem {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--autocomplete-item-height);
+    padding-inline: var(--autocomplete-item-padding);
+    border-radius: var(--autocomplete-item-border-radius);
+    outline: none;
+    scroll-margin-block: var(--autocomplete-content-padding);
+    /* Fixes sticky text highlighting after a choice in Firefox. */
+    user-select: none;
+    cursor: var(--cursor-menu-item);
+  }
+
+  .st-AutocompleteItem:where([data-disabled]) {
+    color: var(--gray-a8);
+    cursor: default;
+  }
+
+  /* Solid */
+
+  .st-AutocompleteContent:where(.st-variant-solid) :where(.st-AutocompleteItem[data-highlighted]) {
+    background-color: var(--accent-9);
+    color: var(--accent-contrast);
+  }
+
+  .st-AutocompleteContent:where(.st-variant-solid.st-high-contrast)
+    :where(.st-AutocompleteItem[data-highlighted]) {
+    background-color: var(--accent-12);
+    color: var(--accent-1);
+  }
+
+  /* Soft */
+
+  .st-AutocompleteContent:where(.st-variant-soft) :where(.st-AutocompleteItem[data-highlighted]) {
+    background-color: var(--accent-a4);
+  }
+
+  .st-AutocompleteRow {
+    display: flex;
+  }
+
+  /* Groups, labels and separators, as Select's */
+
+  .st-AutocompleteGroupLabel {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: var(--autocomplete-item-height);
+    padding-inline: var(--autocomplete-item-padding);
+    font-size: var(--autocomplete-label-font-size);
+    line-height: var(--autocomplete-label-line-height);
+    letter-spacing: var(--autocomplete-label-letter-spacing);
+    color: var(--gray-a10);
+    user-select: none;
+    cursor: default;
+  }
+
+  /* Room above a group that follows items, as Radix's above a label. */
+  :where(.st-AutocompleteItem, .st-AutocompleteGroup) + .st-AutocompleteGroup {
+    margin-top: var(--space-2);
+  }
+
+  .st-AutocompleteSeparator {
+    height: 1px;
+    margin-block: var(--space-2);
+    margin-inline: var(--autocomplete-item-padding);
+    background-color: var(--gray-a6);
+  }
+
+  /* Empty and Status: gray text in an item's place. They stay mounted for
+     screen readers, so they take room only while they have something to say. */
+
+  .st-AutocompleteEmpty:where(:not(:empty)),
+  .st-AutocompleteStatus:where(:not(:empty)) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--autocomplete-item-height);
+    padding-inline: var(--autocomplete-item-padding);
+    color: var(--gray-a11);
+    cursor: default;
+  }
+}
