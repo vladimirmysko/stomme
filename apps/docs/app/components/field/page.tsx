@@ -1,6 +1,20 @@
 import type { Metadata } from 'next';
-import { Code, Field, fieldSizes, fieldVariants, Flex, Grid, IconButton, Kbd } from 'stomme';
-import { BookmarkIcon, Cross2Icon, DotsHorizontalIcon, MagnifyingGlassIcon } from 'stomme/icons';
+import {
+  Code,
+  Field,
+  fieldSizes,
+  fieldVariants,
+  Flex,
+  Grid,
+  IconButton,
+  Kbd,
+} from '@vladimirmysko/stomme';
+import {
+  BookmarkIcon,
+  Cross2Icon,
+  DotsHorizontalIcon,
+  MagnifyingGlassIcon,
+} from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -30,7 +44,7 @@ export default function FieldPage() {
         </Field.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Field } from 'stomme';
+import { Field } from '@vladimirmysko/stomme';
 
 <Field.Root>
   <Field.Label />

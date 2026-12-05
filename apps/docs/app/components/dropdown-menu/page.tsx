@@ -7,7 +7,7 @@ import {
   dropdownMenuSizes,
   Flex,
   Strong,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -76,7 +76,7 @@ export default function DropdownMenuPage() {
         </DropdownMenu.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Button, DropdownMenu } from 'stomme';
+import { Button, DropdownMenu } from '@vladimirmysko/stomme';
 
 <DropdownMenu.Root>
   <DropdownMenu.Trigger render={<Button />}>

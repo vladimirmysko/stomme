@@ -13,8 +13,8 @@ import {
   Theme,
   themeRadii,
   themeScalings,
-} from 'stomme';
-import { ArrowLeftIcon, ArrowRightIcon } from 'stomme/icons';
+} from '@vladimirmysko/stomme';
+import { ArrowLeftIcon, ArrowRightIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section, SubHeading } from '../_components/docs-page';
 import { exampleStyles, Label } from '../_components/examples';

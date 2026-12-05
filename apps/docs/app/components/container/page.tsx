@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, Container, containerSizes, Flex } from 'stomme';
+import { Code, Container, containerSizes, Flex } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { Outline, Tile } from '../../_components/examples';
@@ -26,7 +26,7 @@ export default function ContainerPage() {
           default: 448px, 688px, 880px or 1136px.
         </P>
         <CodeBlock>{`
-import { Container } from 'stomme';
+import { Container } from '@vladimirmysko/stomme';
 
 <Container size="2" px="5">…</Container>
 `}</CodeBlock>

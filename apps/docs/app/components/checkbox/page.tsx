@@ -1,5 +1,13 @@
 import type { Metadata } from 'next';
-import { Checkbox, checkboxSizes, checkboxVariants, Code, Field, Flex, Text } from 'stomme';
+import {
+  Checkbox,
+  checkboxSizes,
+  checkboxVariants,
+  Code,
+  Field,
+  Flex,
+  Text,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -30,7 +38,7 @@ export default function CheckboxPage() {
         </Text>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Checkbox } from 'stomme';
+import { Checkbox } from '@vladimirmysko/stomme';
 
 <Checkbox defaultChecked />
 `}</CodeBlock>

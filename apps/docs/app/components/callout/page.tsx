@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Callout, calloutSizes, calloutVariants, Code, Flex, Link } from 'stomme';
-import { ExclamationTriangleIcon, InfoCircledIcon } from 'stomme/icons';
+import { Callout, calloutSizes, calloutVariants, Code, Flex, Link } from '@vladimirmysko/stomme';
+import { ExclamationTriangleIcon, InfoCircledIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -32,8 +32,8 @@ export default function CalloutPage() {
         </Callout.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Callout } from 'stomme';
-import { InfoCircledIcon } from 'stomme/icons';
+import { Callout } from '@vladimirmysko/stomme';
+import { InfoCircledIcon } from '@vladimirmysko/stomme/icons';
 
 <Callout.Root>
   <Callout.Icon>

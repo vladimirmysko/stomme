@@ -8,7 +8,7 @@ import {
   Flex,
   Grid,
   Text,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -59,7 +59,7 @@ export default function CheckboxCardsPage() {
         </CheckboxCards.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { CheckboxCards } from 'stomme';
+import { CheckboxCards } from '@vladimirmysko/stomme';
 
 <CheckboxCards.Root>
   <CheckboxCards.Item />

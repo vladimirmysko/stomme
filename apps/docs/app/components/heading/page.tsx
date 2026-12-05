@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, Flex, Grid, Heading, textSizes } from 'stomme';
+import { Code, Flex, Grid, Heading, textSizes } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { exampleStyles } from '../../_components/examples';
@@ -24,7 +24,7 @@ export default function HeadingPage() {
           of the page stays right whatever size a heading needs.
         </P>
         <CodeBlock>{`
-import { Heading } from 'stomme';
+import { Heading } from '@vladimirmysko/stomme';
 
 <Heading render={<h2 />} size="4">…</Heading>
 `}</CodeBlock>

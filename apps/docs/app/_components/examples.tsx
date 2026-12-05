@@ -1,4 +1,4 @@
-import { Text } from 'stomme';
+import { Text } from '@vladimirmysko/stomme';
 
 import styles from './examples.module.css';
 

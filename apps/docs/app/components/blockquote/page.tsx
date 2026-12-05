@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Blockquote, Code } from 'stomme';
+import { Blockquote, Code } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -23,7 +23,7 @@ export default function BlockquotePage() {
           <Code>color</Code> props.
         </P>
         <CodeBlock>{`
-import { Blockquote } from 'stomme';
+import { Blockquote } from '@vladimirmysko/stomme';
 
 <Blockquote>…</Blockquote>
 `}</CodeBlock>

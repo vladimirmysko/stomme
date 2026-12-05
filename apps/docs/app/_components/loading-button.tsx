@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, type ButtonVariant } from 'stomme';
-import { BookmarkIcon } from 'stomme/icons';
+import { Button, type ButtonVariant } from '@vladimirmysko/stomme';
+import { BookmarkIcon } from '@vladimirmysko/stomme/icons';
 
 /** Loads for two seconds after a click; focus stays on the button meanwhile. */
 export function LoadingButton({ variant }: { variant: ButtonVariant }) {

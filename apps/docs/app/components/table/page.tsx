@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, Flex, Table, tableSizes, Text } from 'stomme';
+import { Code, Flex, Table, tableSizes, Text } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -56,7 +56,7 @@ export default function TablePage() {
         <People aria-label="People" />
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Table } from 'stomme';
+import { Table } from '@vladimirmysko/stomme';
 
 <Table.Root>
   <Table.Header>

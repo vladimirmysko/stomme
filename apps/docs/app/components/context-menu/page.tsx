@@ -6,7 +6,7 @@ import {
   contextMenuSizes,
   Grid,
   Strong,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { exampleStyles } from '../../_components/examples';
@@ -75,7 +75,7 @@ export default function ContextMenuPage() {
         </ContextMenu.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { ContextMenu } from 'stomme';
+import { ContextMenu } from '@vladimirmysko/stomme';
 
 <ContextMenu.Root>
   <ContextMenu.Trigger />

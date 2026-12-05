@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, Field, Flex, RadioGroup, radioSizes, radioVariants } from 'stomme';
+import { Code, Field, Flex, RadioGroup, radioSizes, radioVariants } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -31,7 +31,7 @@ export default function RadioGroupPage() {
         </RadioGroup.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { RadioGroup } from 'stomme';
+import { RadioGroup } from '@vladimirmysko/stomme';
 
 <RadioGroup.Root>
   <RadioGroup.Item />

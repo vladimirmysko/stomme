@@ -3,8 +3,8 @@
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { IconButton } from 'stomme';
-import { Cross2Icon, HamburgerMenuIcon } from 'stomme/icons';
+import { IconButton } from '@vladimirmysko/stomme';
+import { Cross2Icon, HamburgerMenuIcon } from '@vladimirmysko/stomme/icons';
 
 import { AppearanceToggle } from './appearance-toggle';
 import styles from './docs.module.css';

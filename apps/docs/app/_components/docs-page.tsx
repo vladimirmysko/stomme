@@ -1,4 +1,4 @@
-import { Heading, Text } from 'stomme';
+import { Heading, Text } from '@vladimirmysko/stomme';
 
 import styles from './docs.module.css';
 

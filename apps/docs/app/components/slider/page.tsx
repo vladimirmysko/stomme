@@ -1,5 +1,13 @@
 import type { Metadata } from 'next';
-import { Code, Field, Flex, Slider, sliderSizes, sliderVariants, themeRadii } from 'stomme';
+import {
+  Code,
+  Field,
+  Flex,
+  Slider,
+  sliderSizes,
+  sliderVariants,
+  themeRadii,
+} from '@vladimirmysko/stomme';
 
 import { PriceRangeSlider } from '../../_components/price-range-slider';
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
@@ -34,7 +42,7 @@ export default function SliderPage() {
         </Flex>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Slider } from 'stomme';
+import { Slider } from '@vladimirmysko/stomme';
 
 <Slider defaultValue={50} aria-label="Volume" />
 `}</CodeBlock>

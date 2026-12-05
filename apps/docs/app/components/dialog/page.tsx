@@ -1,5 +1,15 @@
 import type { Metadata } from 'next';
-import { Button, Code, Dialog, dialogAligns, dialogSizes, Field, Flex, Strong, Text } from 'stomme';
+import {
+  Button,
+  Code,
+  Dialog,
+  dialogAligns,
+  dialogSizes,
+  Field,
+  Flex,
+  Strong,
+  Text,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -64,7 +74,7 @@ export default function DialogPage() {
         </Dialog.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Button, Dialog } from 'stomme';
+import { Button, Dialog } from '@vladimirmysko/stomme';
 
 <Dialog.Root>
   <Dialog.Trigger render={<Button />} />

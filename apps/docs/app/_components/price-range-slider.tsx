@@ -1,6 +1,6 @@
 'use client';
 
-import { Slider } from 'stomme';
+import { Slider } from '@vladimirmysko/stomme';
 
 /** The Slider page's range demo: `getAriaLabel` is a function, so it runs on the client. */
 export function PriceRangeSlider() {

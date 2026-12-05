@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from 'next-themes';
-import { Theme } from 'stomme';
-import 'stomme/styles.css';
+import { Theme } from '@vladimirmysko/stomme';
+import '@vladimirmysko/stomme/styles.css';
 
 import styles from './_components/docs.module.css';
 import { Sidebar } from './_components/sidebar';

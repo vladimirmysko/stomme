@@ -8,7 +8,7 @@ import {
   textAreaResizes,
   textAreaSizes,
   textAreaVariants,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -34,7 +34,7 @@ export default function TextAreaPage() {
         <TextArea placeholder="Reply to comment…" />
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { TextArea } from 'stomme';
+import { TextArea } from '@vladimirmysko/stomme';
 
 <TextArea placeholder="Reply to comment…" />
 `}</CodeBlock>

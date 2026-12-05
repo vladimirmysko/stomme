@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, Strong } from 'stomme';
+import { Code, Strong } from '@vladimirmysko/stomme';
 
 import {
   AsyncDemo,
@@ -41,7 +41,7 @@ export default function AutocompletePage() {
         <BasicDemo />
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Autocomplete } from 'stomme';
+import { Autocomplete } from '@vladimirmysko/stomme';
 
 <Autocomplete.Root items={fruits}>
   <Autocomplete.Input>

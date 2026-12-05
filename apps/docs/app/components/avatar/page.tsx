@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Avatar, avatarSizes, Code, Flex, Text, themeRadii } from 'stomme';
-import { PersonIcon } from 'stomme/icons';
+import { Avatar, avatarSizes, Code, Flex, Text, themeRadii } from '@vladimirmysko/stomme';
+import { PersonIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -35,7 +35,7 @@ export default function AvatarPage() {
         <Avatar fallback="A" />
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Avatar } from 'stomme';
+import { Avatar } from '@vladimirmysko/stomme';
 
 <Avatar src="/people/ada.png" alt="Ada Lovelace" fallback="AL" />
 `}</CodeBlock>
@@ -125,7 +125,7 @@ import { Avatar } from 'stomme';
           </Flex>
         </Demo>
         <CodeBlock>{`
-import { PersonIcon } from 'stomme/icons';
+import { PersonIcon } from '@vladimirmysko/stomme/icons';
 
 <Avatar fallback={<PersonIcon />} />
 `}</CodeBlock>

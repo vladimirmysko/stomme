@@ -52,7 +52,16 @@ if (isWatch) {
   });
 }
 
-await build({ watch: isWatch });
+await build(
+  isWatch
+    ? { watch: true }
+    : {
+        // Check the package as npm will see it: exports, files and types.
+        publint: { level: 'suggestion', strict: true },
+        // Stylesheets are exports too, but have no types to check.
+        attw: { profile: 'esm-only', level: 'error', excludeEntrypoints: [/\.css$/] },
+      },
+);
 
 if (!isWatch) {
   await assertClientDirectives();

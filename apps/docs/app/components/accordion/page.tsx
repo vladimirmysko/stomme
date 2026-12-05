@@ -1,5 +1,13 @@
 import type { Metadata } from 'next';
-import { Accordion, accordionSizes, accordionVariants, Code, Flex, Text, themeRadii } from 'stomme';
+import {
+  Accordion,
+  accordionSizes,
+  accordionVariants,
+  Code,
+  Flex,
+  Text,
+  themeRadii,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -63,7 +71,7 @@ export default function AccordionPage() {
         <Faq defaultValue={['shipping']} />
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Accordion } from 'stomme';
+import { Accordion } from '@vladimirmysko/stomme';
 
 <Accordion.Root>
   <Accordion.Item>

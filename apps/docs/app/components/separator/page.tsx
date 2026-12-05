@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Box, Code, Flex, Separator, separatorSizes, Text } from 'stomme';
+import { Box, Code, Flex, Separator, separatorSizes, Text } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -33,7 +33,7 @@ export default function SeparatorPage() {
         </Box>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Separator } from 'stomme';
+import { Separator } from '@vladimirmysko/stomme';
 
 <Separator my="3" size="4" />
 `}</CodeBlock>

@@ -9,7 +9,7 @@ import {
   scrollAreaTypes,
   Text,
   themeRadii,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -89,7 +89,7 @@ export default function ScrollAreaPage() {
         </ScrollArea>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { ScrollArea } from 'stomme';
+import { ScrollArea } from '@vladimirmysko/stomme';
 
 <ScrollArea type="always" scrollbars="vertical" style={{ height: 180 }}>
   {/* … */}

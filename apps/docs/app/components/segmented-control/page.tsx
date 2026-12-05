@@ -6,8 +6,8 @@ import {
   segmentedControlSizes,
   segmentedControlVariants,
   themeRadii,
-} from 'stomme';
-import { GearIcon, MoonIcon, SunIcon } from 'stomme/icons';
+} from '@vladimirmysko/stomme';
+import { GearIcon, MoonIcon, SunIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -43,7 +43,7 @@ export default function SegmentedControlPage() {
         <Mailbox />
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { SegmentedControl } from 'stomme';
+import { SegmentedControl } from '@vladimirmysko/stomme';
 
 <SegmentedControl.Root>
   <SegmentedControl.Item />

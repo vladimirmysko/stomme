@@ -1,5 +1,13 @@
 import type { Metadata } from 'next';
-import { AlertDialog, Button, Code, dialogAligns, dialogSizes, Flex, Strong } from 'stomme';
+import {
+  AlertDialog,
+  Button,
+  Code,
+  dialogAligns,
+  dialogSizes,
+  Flex,
+  Strong,
+} from '@vladimirmysko/stomme';
 
 import { DeleteProjectDialog } from '../../_components/delete-project-dialog';
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
@@ -47,7 +55,7 @@ export default function AlertDialogPage() {
         </AlertDialog.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { AlertDialog, Button } from 'stomme';
+import { AlertDialog, Button } from '@vladimirmysko/stomme';
 
 <AlertDialog.Root>
   <AlertDialog.Trigger render={<Button />} />

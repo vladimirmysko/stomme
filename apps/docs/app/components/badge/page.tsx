@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
-import { Badge, badgeSizes, badgeVariants, Code, Flex, Text, themeRadii } from 'stomme';
-import { CheckIcon } from 'stomme/icons';
+import {
+  Badge,
+  badgeSizes,
+  badgeVariants,
+  Code,
+  Flex,
+  Text,
+  themeRadii,
+} from '@vladimirmysko/stomme';
+import { CheckIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -31,7 +39,7 @@ export default function BadgePage() {
         <Badge color="green">Complete</Badge>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Badge } from 'stomme';
+import { Badge } from '@vladimirmysko/stomme';
 
 <Badge color="green">Complete</Badge>
 `}</CodeBlock>

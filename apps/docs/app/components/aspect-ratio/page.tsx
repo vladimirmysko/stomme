@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- the demos show AspectRatio around a plain img. */
 import type { Metadata } from 'next';
-import { AspectRatio, Box, Code, Flex, Text } from 'stomme';
+import { AspectRatio, Box, Code, Flex, Text } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -39,7 +39,7 @@ export default function AspectRatioPage() {
         </Box>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { AspectRatio } from 'stomme';
+import { AspectRatio } from '@vladimirmysko/stomme';
 
 <AspectRatio ratio={16 / 8}>
   <img

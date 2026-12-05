@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Box, Code, Flex } from 'stomme';
+import { Box, Code, Flex } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { Tile } from '../../_components/examples';
@@ -25,7 +25,7 @@ export default function FlexPage() {
           Children take Box&apos;s flex props, such as <Code>flexGrow</Code>.
         </P>
         <CodeBlock>{`
-import { Box, Flex } from 'stomme';
+import { Box, Flex } from '@vladimirmysko/stomme';
 
 <Flex gap="3">
   <Tile>fixed</Tile>

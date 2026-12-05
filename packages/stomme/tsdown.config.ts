@@ -1,7 +1,7 @@
 import { defineConfig, type UserConfig } from 'tsdown';
 
 const config: UserConfig = defineConfig({
-  // `stomme/icons` is its own entry, so the main barrel stays small as icons are added.
+  // `@vladimirmysko/stomme/icons` is its own entry, so the main barrel stays small as icons are added.
   entry: ['src/index.ts', 'src/icons/index.ts'],
   // One output file per source file, so each module keeps its own
   // `'use client'` directive and server components can import the rest.

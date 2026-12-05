@@ -5,7 +5,7 @@
  *   bun run icons arrow-right cross-2     add icons, by their Radix Icons name
  *
  * Each Radix icon is rendered to markup and its shapes are written out as JSX,
- * so `stomme/icons` has no runtime dependency on @radix-ui/react-icons and the
+ * so `@vladimirmysko/stomme/icons` has no runtime dependency on @radix-ui/react-icons and the
  * icons stay plain function components that render on the server. Each icon
  * also gets the empty space beside its drawing (scripts/icon-bounds.ts), which
  * buttons use for optical alignment. The files

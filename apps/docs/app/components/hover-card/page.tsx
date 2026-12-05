@@ -10,7 +10,7 @@ import {
   Link,
   Strong,
   Text,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -68,7 +68,7 @@ export default function HoverCardPage() {
         </Text>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { HoverCard, Link } from 'stomme';
+import { HoverCard, Link } from '@vladimirmysko/stomme';
 
 <HoverCard.Root>
   <HoverCard.Trigger render={<Link href="/people/mira" />} />

@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
 import type * as React from 'react';
-import { Code, Flex, Radio, RadioGroup, radioSizes, radioVariants, Text } from 'stomme';
+import {
+  Code,
+  Flex,
+  Radio,
+  RadioGroup,
+  radioSizes,
+  radioVariants,
+  Text,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -47,7 +55,7 @@ export default function RadioPage() {
         </RadioGroup.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Radio, RadioGroup } from 'stomme';
+import { Radio, RadioGroup } from '@vladimirmysko/stomme';
 
 <RadioGroup.Root>
   <Radio value="1" />

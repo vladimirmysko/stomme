@@ -1,8 +1,8 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { IconButton } from 'stomme';
-import { MoonIcon, SunIcon } from 'stomme/icons';
+import { IconButton } from '@vladimirmysko/stomme';
+import { MoonIcon, SunIcon } from '@vladimirmysko/stomme/icons';
 
 import styles from './docs.module.css';
 

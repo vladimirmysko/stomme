@@ -12,7 +12,7 @@ import {
   Strong,
   Text,
   themeRadii,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 import {
   ArrowRightIcon,
   BookmarkIcon,
@@ -20,7 +20,7 @@ import {
   GearIcon,
   HeartIcon,
   MagnifyingGlassIcon,
-} from 'stomme/icons';
+} from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { exampleStyles, Label } from '../../_components/examples';
@@ -49,8 +49,8 @@ export default function IconButtonPage() {
         </IconButton>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { IconButton } from 'stomme';
-import { BookmarkIcon } from 'stomme/icons';
+import { IconButton } from '@vladimirmysko/stomme';
+import { BookmarkIcon } from '@vladimirmysko/stomme/icons';
 
 <IconButton aria-label="Bookmark">
   <BookmarkIcon />

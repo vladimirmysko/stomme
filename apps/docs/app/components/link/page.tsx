@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, Link, linkUnderlines, Text } from 'stomme';
+import { Code, Link, linkUnderlines, Text } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -24,7 +24,7 @@ export default function LinkPage() {
           <Code>hover</Code> or <Code>none</Code>.
         </P>
         <CodeBlock>{`
-import { Link } from 'stomme';
+import { Link } from '@vladimirmysko/stomme';
 
 <Link href="/docs" underline="always">Read the docs</Link>
 `}</CodeBlock>

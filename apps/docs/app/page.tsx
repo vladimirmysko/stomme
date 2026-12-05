@@ -1,6 +1,6 @@
 import NextLink from 'next/link';
-import { Button, Code, Flex, Link } from 'stomme';
-import { ArrowRightIcon } from 'stomme/icons';
+import { Button, Code, Flex, Link } from '@vladimirmysko/stomme';
+import { ArrowRightIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from './_components/docs-page';
 
@@ -21,7 +21,7 @@ export default function QuickStart() {
     >
       <Section {...toc[0]}>
         <P>Stomme ships its components, design tokens and CSS together in one package.</P>
-        <CodeBlock title="Terminal">bun add stomme</CodeBlock>
+        <CodeBlock title="Terminal">bun add @vladimirmysko/stomme</CodeBlock>
       </Section>
 
       <Section {...toc[1]}>
@@ -30,7 +30,7 @@ export default function QuickStart() {
           styles and the layout utilities, each in its own cascade layer, so your own CSS wins
           without fighting specificity.
         </P>
-        <CodeBlock title="app/layout.tsx">{`import 'stomme/styles.css';`}</CodeBlock>
+        <CodeBlock title="app/layout.tsx">{`import '@vladimirmysko/stomme/styles.css';`}</CodeBlock>
       </Section>
 
       <Section {...toc[2]}>
@@ -40,8 +40,8 @@ export default function QuickStart() {
           <Link render={<NextLink href="/theming" />}>Theming</Link> for every option.
         </P>
         <CodeBlock title="app/layout.tsx">{`
-import { Theme } from 'stomme';
-import 'stomme/styles.css';
+import { Theme } from '@vladimirmysko/stomme';
+import '@vladimirmysko/stomme/styles.css';
 
 export default function RootLayout({ children }) {
   return (
@@ -58,8 +58,8 @@ export default function RootLayout({ children }) {
       <Section {...toc[3]}>
         <P>Components come from the package root; icons from their own entry point.</P>
         <CodeBlock title="page.tsx">{`
-import { Button, Flex } from 'stomme';
-import { ArrowRightIcon } from 'stomme/icons';
+import { Button, Flex } from '@vladimirmysko/stomme';
+import { ArrowRightIcon } from '@vladimirmysko/stomme/icons';
 
 export default function Page() {
   return (

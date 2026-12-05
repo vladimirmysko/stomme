@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
-import { Code, Flex, Progress, progressSizes, progressVariants, themeRadii } from 'stomme';
+import {
+  Code,
+  Flex,
+  Progress,
+  progressSizes,
+  progressVariants,
+  themeRadii,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -30,7 +37,7 @@ export default function ProgressPage() {
         </Flex>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Progress } from 'stomme';
+import { Progress } from '@vladimirmysko/stomme';
 
 <Progress value={40} aria-label="Uploading" />
 `}</CodeBlock>

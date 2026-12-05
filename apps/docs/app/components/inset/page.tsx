@@ -13,7 +13,7 @@ import {
   Link,
   Strong,
   Text,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -88,7 +88,7 @@ export default function InsetPage() {
         </Panel>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Inset } from 'stomme';
+import { Inset } from '@vladimirmysko/stomme';
 
 <Inset clip="padding-box" side="top" pb="current">
   <img

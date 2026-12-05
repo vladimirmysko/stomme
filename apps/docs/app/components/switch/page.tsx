@@ -1,5 +1,14 @@
 import type { Metadata } from 'next';
-import { Code, Field, Flex, Switch, switchSizes, switchVariants, Text, themeRadii } from 'stomme';
+import {
+  Code,
+  Field,
+  Flex,
+  Switch,
+  switchSizes,
+  switchVariants,
+  Text,
+  themeRadii,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -30,7 +39,7 @@ export default function SwitchPage() {
         </Text>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Switch } from 'stomme';
+import { Switch } from '@vladimirmysko/stomme';
 
 <Switch defaultChecked />
 `}</CodeBlock>

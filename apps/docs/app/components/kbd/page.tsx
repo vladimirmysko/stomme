@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, Flex, Kbd, kbdVariants, Text } from 'stomme';
+import { Code, Flex, Kbd, kbdVariants, Text } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -22,7 +22,7 @@ export default function KbdPage() {
           <Code>variant</Code> is <Code>classic</Code> (the default) or <Code>soft</Code>.
         </P>
         <CodeBlock>{`
-import { Kbd } from 'stomme';
+import { Kbd } from '@vladimirmysko/stomme';
 
 <Kbd>⌘K</Kbd>
 `}</CodeBlock>

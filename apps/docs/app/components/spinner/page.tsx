@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Button, Code, Spinner, spinnerSizes, Text } from 'stomme';
+import { Button, Code, Spinner, spinnerSizes, Text } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -19,7 +19,7 @@ export default function SpinnerPage() {
           or <Code>&quot;3&quot;</Code>: 12px, 16px or 20px at 100% scaling.
         </P>
         <CodeBlock>{`
-import { Spinner } from 'stomme';
+import { Spinner } from '@vladimirmysko/stomme';
 
 <Spinner size="3" />
 `}</CodeBlock>

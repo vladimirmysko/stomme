@@ -8,7 +8,7 @@ import {
   radioCardsSizes,
   radioCardsVariants,
   Text,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -59,7 +59,7 @@ export default function RadioCardsPage() {
         </RadioCards.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { RadioCards } from 'stomme';
+import { RadioCards } from '@vladimirmysko/stomme';
 
 <RadioCards.Root>
   <RadioCards.Item />

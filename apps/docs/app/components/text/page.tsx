@@ -1,5 +1,16 @@
 import type { Metadata } from 'next';
-import { Box, Code, Em, Flex, Kbd, Link, Quote, Strong, Text, textSizes } from 'stomme';
+import {
+  Box,
+  Code,
+  Em,
+  Flex,
+  Kbd,
+  Link,
+  Quote,
+  Strong,
+  Text,
+  textSizes,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -25,7 +36,7 @@ export default function TextPage() {
           <Code>&quot;9&quot;</Code>. Without it, Text inherits the size around it.
         </P>
         <CodeBlock>{`
-import { Text } from 'stomme';
+import { Text } from '@vladimirmysko/stomme';
 
 <Text render={<p />} size="3">…</Text>
 `}</CodeBlock>
@@ -82,7 +93,8 @@ import { Text } from 'stomme';
             Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to search, or <Kbd variant="soft">Shift</Kbd> +{' '}
             <Kbd variant="soft">?</Kbd> for shortcuts. <Strong>Strong text</Strong> stands out,{' '}
             <Em>emphasis</Em> leans, and <Quote>a short quote</Quote> keeps its marks. Install with{' '}
-            <Code>bun add stomme</Code>, then read the <Link href="#size">guide</Link>.
+            <Code>bun add @vladimirmysko/stomme</Code>, then read the{' '}
+            <Link href="#size">guide</Link>.
           </Text>
         </Demo>
       </Section>

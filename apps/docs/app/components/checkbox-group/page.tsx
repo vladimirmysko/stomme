@@ -1,5 +1,12 @@
 import type { Metadata } from 'next';
-import { CheckboxGroup, checkboxSizes, checkboxVariants, Code, Field, Flex } from 'stomme';
+import {
+  CheckboxGroup,
+  checkboxSizes,
+  checkboxVariants,
+  Code,
+  Field,
+  Flex,
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -32,7 +39,7 @@ export default function CheckboxGroupPage() {
         </CheckboxGroup.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { CheckboxGroup } from 'stomme';
+import { CheckboxGroup } from '@vladimirmysko/stomme';
 
 <CheckboxGroup.Root>
   <CheckboxGroup.Item />

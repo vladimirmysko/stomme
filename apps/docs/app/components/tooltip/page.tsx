@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Button, Code, Flex, IconButton, Strong, Tooltip } from 'stomme';
-import { InfoCircledIcon, PlusIcon } from 'stomme/icons';
+import { Button, Code, Flex, IconButton, Strong, Tooltip } from '@vladimirmysko/stomme';
+import { InfoCircledIcon, PlusIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -28,7 +28,7 @@ export default function TooltipPage() {
         </Tooltip>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { IconButton, Tooltip } from 'stomme';
+import { IconButton, Tooltip } from '@vladimirmysko/stomme';
 
 <Tooltip content="Add to library">
   <IconButton aria-label="Add to library" />

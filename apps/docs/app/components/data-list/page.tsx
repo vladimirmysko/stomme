@@ -1,6 +1,14 @@
 import type { Metadata } from 'next';
-import { Badge, Code, DataList, dataListSizes, Flex, IconButton, Link } from 'stomme';
-import { CopyIcon } from 'stomme/icons';
+import {
+  Badge,
+  Code,
+  DataList,
+  dataListSizes,
+  Flex,
+  IconButton,
+  Link,
+} from '@vladimirmysko/stomme';
+import { CopyIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -92,7 +100,7 @@ export default function DataListPage() {
         </DataList.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { DataList } from 'stomme';
+import { DataList } from '@vladimirmysko/stomme';
 
 <DataList.Root>
   <DataList.Item>

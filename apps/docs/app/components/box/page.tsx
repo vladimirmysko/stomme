@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Box, Code, Flex } from 'stomme';
+import { Box, Code, Flex } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { Tile } from '../../_components/examples';
@@ -29,7 +29,7 @@ export default function BoxPage() {
           CSS length.
         </P>
         <CodeBlock>{`
-import { Box } from 'stomme';
+import { Box } from '@vladimirmysko/stomme';
 
 <Box p="4" maxWidth="320px">…</Box>
 `}</CodeBlock>

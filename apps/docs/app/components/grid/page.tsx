@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Box, Code, Grid } from 'stomme';
+import { Box, Code, Grid } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { Tile } from '../../_components/examples';
@@ -25,7 +25,7 @@ export default function GridPage() {
           the count with the viewport.
         </P>
         <CodeBlock>{`
-import { Grid } from 'stomme';
+import { Grid } from '@vladimirmysko/stomme';
 
 <Grid columns={{ initial: '1', sm: '2', md: '4' }} gap="3">…</Grid>
 `}</CodeBlock>

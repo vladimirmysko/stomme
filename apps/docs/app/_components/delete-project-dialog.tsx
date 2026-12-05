@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertDialog, Button, Flex } from 'stomme';
+import { AlertDialog, Button, Flex } from '@vladimirmysko/stomme';
 
 /**
  * Keeps the dialog open while the deletion runs: a controlled Root, and a

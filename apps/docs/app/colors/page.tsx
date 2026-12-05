@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { accentColors, Code, grayColors, Theme } from 'stomme';
+import { accentColors, Code, grayColors, Theme } from '@vladimirmysko/stomme';
 
 import { DocsPage, P, Section } from '../_components/docs-page';
 import { Scale, ScaleSteps } from '../_components/examples';

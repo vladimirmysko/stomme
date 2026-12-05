@@ -11,7 +11,7 @@ import {
   popoverSizes,
   Strong,
   Text,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -69,7 +69,7 @@ export default function PopoverPage() {
         </Popover.Root>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Button, Popover } from 'stomme';
+import { Button, Popover } from '@vladimirmysko/stomme';
 
 <Popover.Root>
   <Popover.Trigger render={<Button />} />

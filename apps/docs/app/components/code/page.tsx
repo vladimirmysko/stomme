@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Code, codeVariants, Link } from 'stomme';
+import { Code, codeVariants, Link } from '@vladimirmysko/stomme';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 
@@ -24,9 +24,9 @@ export default function CodePage() {
           <Code>outline</Code> or <Code>ghost</Code>.
         </P>
         <CodeBlock>{`
-import { Code } from 'stomme';
+import { Code } from '@vladimirmysko/stomme';
 
-<Code variant="soft">bun add stomme</Code>
+<Code variant="soft">bun add @vladimirmysko/stomme</Code>
 `}</CodeBlock>
         <Demo>
           {codeVariants.map((variant) => (

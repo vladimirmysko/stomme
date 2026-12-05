@@ -11,8 +11,8 @@ import {
   type AutocompleteContentVariant,
   type AutocompleteSize,
   type FieldVariant,
-} from 'stomme';
-import { MagnifyingGlassIcon } from 'stomme/icons';
+} from '@vladimirmysko/stomme';
+import { MagnifyingGlassIcon } from '@vladimirmysko/stomme/icons';
 
 const fruits = [
   'Apple',

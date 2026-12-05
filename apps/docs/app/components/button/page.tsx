@@ -12,7 +12,7 @@ import {
   Strong,
   Text,
   themeRadii,
-} from 'stomme';
+} from '@vladimirmysko/stomme';
 import {
   ArrowRightIcon,
   BookmarkIcon,
@@ -20,7 +20,7 @@ import {
   Cross2Icon,
   Pencil1Icon,
   PlusIcon,
-} from 'stomme/icons';
+} from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from '../../_components/docs-page';
 import { exampleStyles, Label } from '../../_components/examples';
@@ -52,7 +52,7 @@ export default function ButtonPage() {
         </Button>
       </Demo>
       <CodeBlock title="Anatomy">{`
-import { Button } from 'stomme';
+import { Button } from '@vladimirmysko/stomme';
 
 <Button />
 `}</CodeBlock>
