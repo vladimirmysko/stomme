@@ -20,6 +20,7 @@ export * from './components/container';
 export * from './components/context-menu';
 export * from './components/data-list';
 export * from './components/dialog';
+export * from './components/drawer';
 export * from './components/dropdown-menu';
 export * from './components/em';
 export * from './components/field';

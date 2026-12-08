@@ -1,0 +1,296 @@
+/*
+ * Base UI's Drawer, in the look of Radix Themes' Dialog (which has no drawer).
+ * The backdrop, popup and sizes are base-dialog.css's, adapted: the popup sits
+ * on the edge its swipe direction names, with the corners on the other side
+ * rounded, and slides in and out with Base UI's `data-starting-style` /
+ * `data-ending-style`, following a swipe through `--drawer-swipe-movement-*`.
+ * Sizes come from the size utilities as `--drawer-content-*` properties.
+ */
+@layer stomme.components {
+  .st-DrawerBackdrop {
+    position: fixed;
+    inset: 0;
+    min-height: 100dvh;
+    background-color: var(--color-overlay);
+    /* Base UI sets `--drawer-swipe-progress`: 0 open, 1 swiped away. */
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  }
+
+  /* iOS 26+: covers the whole visible viewport, as Base UI's docs recommend. */
+  @supports (-webkit-touch-callout: none) {
+    .st-DrawerBackdrop {
+      position: absolute;
+    }
+  }
+
+  .st-DrawerViewport {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .st-DrawerViewport:where(.st-swipe-down) {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .st-DrawerViewport:where(.st-swipe-up) {
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .st-DrawerViewport:where(.st-swipe-right) {
+    justify-content: flex-end;
+  }
+
+  .st-DrawerViewport:where(.st-swipe-left) {
+    justify-content: flex-start;
+  }
+
+  /* A non-modal drawer leaves the page usable around the popup. */
+  .st-DrawerViewport:where(.st-non-modal) {
+    pointer-events: none;
+  }
+
+  .st-DrawerViewport:where(.st-non-modal) .st-DrawerPopup {
+    pointer-events: auto;
+  }
+
+  .st-DrawerPopup {
+    /* How far the popup's background runs past its edge, so a swipe past it or a snap point never shows a gap. */
+    --st-drawer-bleed: 3rem;
+    --st-drawer-x: 0px;
+    --st-drawer-y: 0px;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    /* Each nested drawer open in front of this one shrinks it a step. */
+    transform: translate(var(--st-drawer-x), var(--st-drawer-y))
+      scale(calc(1 - var(--nested-drawers, 0) * 0.05));
+    /* What an Inset inside bleeds into. */
+    --inset-padding-top: var(--drawer-content-padding);
+    --inset-padding-right: var(--drawer-content-padding);
+    --inset-padding-bottom: var(--drawer-content-padding);
+    --inset-padding-left: var(--drawer-content-padding);
+    --inset-border-radius: var(--drawer-content-border-radius);
+    background-color: var(--color-panel-solid);
+    box-shadow: var(--shadow-6);
+    outline: none;
+  }
+
+  .st-DrawerPopup::after {
+    content: '';
+    position: absolute;
+    background-color: inherit;
+  }
+
+  /* Top and bottom: as wide as the viewport, up to 600px. Left and right: as tall as it, up to 420px wide. */
+  .st-DrawerPopup:where(.st-swipe-down, .st-swipe-up) {
+    width: 100%;
+    max-width: 600px;
+    max-height: calc(100dvh - var(--space-8));
+  }
+
+  .st-DrawerPopup:where(.st-swipe-left, .st-swipe-right) {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .st-DrawerPopup:where(.st-swipe-down) {
+    --st-drawer-y: calc(
+      var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) +
+        (
+          var(--drawer-height, var(--drawer-frontmost-height, 0px)) -
+            var(--drawer-frontmost-height, 0px)
+        ) -
+        var(--nested-drawers, 0) * 1rem
+    );
+    transform-origin: center bottom;
+    border-radius: var(--drawer-content-border-radius) var(--drawer-content-border-radius) 0 0;
+  }
+
+  .st-DrawerPopup:where(.st-swipe-down)::after {
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: var(--st-drawer-bleed);
+  }
+
+  .st-DrawerPopup:where(.st-swipe-up) {
+    --st-drawer-y: calc(
+      var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px) -
+        (
+          var(--drawer-height, var(--drawer-frontmost-height, 0px)) -
+            var(--drawer-frontmost-height, 0px)
+        ) +
+        var(--nested-drawers, 0) * 1rem
+    );
+    transform-origin: center top;
+    border-radius: 0 0 var(--drawer-content-border-radius) var(--drawer-content-border-radius);
+  }
+
+  .st-DrawerPopup:where(.st-swipe-up)::after {
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: var(--st-drawer-bleed);
+  }
+
+  .st-DrawerPopup:where(.st-swipe-right) {
+    --st-drawer-x: calc(var(--drawer-swipe-movement-x, 0px) - var(--nested-drawers, 0) * 1rem);
+    transform-origin: right center;
+    border-radius: var(--drawer-content-border-radius) 0 0 var(--drawer-content-border-radius);
+  }
+
+  .st-DrawerPopup:where(.st-swipe-right)::after {
+    left: 100%;
+    top: 0;
+    bottom: 0;
+    width: var(--st-drawer-bleed);
+  }
+
+  .st-DrawerPopup:where(.st-swipe-left) {
+    --st-drawer-x: calc(var(--drawer-swipe-movement-x, 0px) + var(--nested-drawers, 0) * 1rem);
+    transform-origin: left center;
+    border-radius: 0 var(--drawer-content-border-radius) var(--drawer-content-border-radius) 0;
+  }
+
+  .st-DrawerPopup:where(.st-swipe-left)::after {
+    right: 100%;
+    top: 0;
+    bottom: 0;
+    width: var(--st-drawer-bleed);
+  }
+
+  /* Off the edge it comes from, with room for its shadow. */
+  .st-DrawerPopup:where([data-starting-style], [data-ending-style]) {
+    --st-drawer-x: 0px;
+    --st-drawer-y: 0px;
+  }
+
+  .st-DrawerPopup:where(.st-swipe-down):where([data-starting-style], [data-ending-style]) {
+    --st-drawer-y: calc(100% + var(--st-drawer-bleed));
+  }
+
+  .st-DrawerPopup:where(.st-swipe-up):where([data-starting-style], [data-ending-style]) {
+    --st-drawer-y: calc(-100% - var(--st-drawer-bleed));
+  }
+
+  .st-DrawerPopup:where(.st-swipe-right):where([data-starting-style], [data-ending-style]) {
+    --st-drawer-x: calc(100% + var(--st-drawer-bleed));
+  }
+
+  .st-DrawerPopup:where(.st-swipe-left):where([data-starting-style], [data-ending-style]) {
+    --st-drawer-x: calc(-100% - var(--st-drawer-bleed));
+  }
+
+  /* The scrolling body: Base UI's Content, with the size's padding. */
+  .st-DrawerContent {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--drawer-content-padding);
+    border-radius: inherit;
+  }
+
+  .st-DrawerPopup:where(.st-swipe-down) .st-DrawerContent {
+    padding-bottom: calc(var(--drawer-content-padding) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* With snap points, the body scrolls only once the drawer is fully open, so a drag moves the drawer first. */
+  .st-DrawerPopup:where(.st-has-snap-points):not([data-expanded]) .st-DrawerContent {
+    overflow-y: hidden;
+  }
+
+  /* The edge strip that opens the drawer when swiped. */
+  .st-DrawerSwipeArea {
+    position: fixed;
+  }
+
+  .st-DrawerSwipeArea:where(.st-swipe-down, .st-swipe-up) {
+    left: 0;
+    right: 0;
+    height: 1.25rem;
+  }
+
+  .st-DrawerSwipeArea:where(.st-swipe-left, .st-swipe-right) {
+    top: 0;
+    bottom: 0;
+    width: 1.25rem;
+  }
+
+  .st-DrawerSwipeArea:where(.st-swipe-down) {
+    bottom: 0;
+  }
+
+  .st-DrawerSwipeArea:where(.st-swipe-up) {
+    top: 0;
+  }
+
+  .st-DrawerSwipeArea:where(.st-swipe-right) {
+    right: 0;
+  }
+
+  .st-DrawerSwipeArea:where(.st-swipe-left) {
+    left: 0;
+  }
+
+  /*
+   * The page stepping back. `--drawer-swipe-progress` is Base UI's, set on the
+   * Indent as on the backdrop: the page returns as the drawer is swiped away.
+   */
+  .st-DrawerIndentBackground {
+    position: absolute;
+    inset: 0;
+    background-color: black;
+  }
+
+  .st-DrawerIndent {
+    --st-indent-step: calc(1 - var(--drawer-swipe-progress, 0));
+    position: relative;
+    background-color: var(--color-background);
+    transform-origin: center top;
+  }
+
+  .st-DrawerIndent:where([data-active]) {
+    overflow: hidden;
+    transform: translateY(calc(var(--st-indent-step) * 0.5rem))
+      scale(calc(1 - var(--st-indent-step) * 0.05));
+    border-radius: calc(var(--st-indent-step) * var(--radius-5));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .st-DrawerBackdrop {
+      transition: opacity 450ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .st-DrawerBackdrop:where([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+
+    .st-DrawerPopup {
+      transition: transform 450ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* Released after a swipe: the faster the swipe, the shorter this is. */
+    .st-DrawerPopup:where([data-ending-style][data-swipe-direction]) {
+      transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+    }
+
+    .st-DrawerIndent {
+      transition:
+        transform 450ms cubic-bezier(0.32, 0.72, 0, 1),
+        border-radius 450ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* While a finger drags, the drawer, the backdrop and the page follow it with no delay. */
+    .st-DrawerPopup:where([data-swiping]),
+    .st-DrawerTheme:has(.st-DrawerPopup[data-swiping]) .st-DrawerBackdrop {
+      transition-duration: 0ms;
+    }
+  }
+}
