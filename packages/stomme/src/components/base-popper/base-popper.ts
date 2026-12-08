@@ -46,10 +46,14 @@ export function splitPositioningProps<Props extends PopperPositioningProps>(
   props: Props,
   defaults: PopperPositioningProps = popperPositioningDefaults,
 ): [PopperPositioningProps, Omit<Props, keyof PopperPositioningProps>] {
-  const positioning: Record<string, unknown> = { ...defaults };
+  const isPositioningKey = (key: string) => (positioningKeys as readonly string[]).includes(key);
+  // A component's defaults may hold more than placement (Autocomplete's do).
+  const positioning: Record<string, unknown> = Object.fromEntries(
+    Object.entries(defaults).filter(([key]) => isPositioningKey(key)),
+  );
   const rest: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(props as Record<string, unknown>)) {
-    if ((positioningKeys as readonly string[]).includes(key)) {
+    if (isPositioningKey(key)) {
       if (value !== undefined) positioning[key] = value;
     } else {
       rest[key] = value;

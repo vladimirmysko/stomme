@@ -171,6 +171,16 @@ describe('Autocomplete.Content', () => {
     expect(content?.parentElement?.className).toBe('st-AutocompletePositioner');
   });
 
+  it('keeps its defaults that are not for placement off the positioner', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(<Example root={{ defaultOpen: true }} />);
+    const positioner = popup()?.parentElement;
+    expect(positioner?.hasAttribute('contentvariant')).toBe(false);
+    expect(positioner?.hasAttribute('size')).toBe(false);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   it('takes its own size, variant, colour, high contrast and the width props', () => {
     render(
       <Example
