@@ -1,5 +1,18 @@
 # @vladimirmysko/stomme
 
+## 0.2.0
+
+### Minor Changes
+
+- 4df0078: Add Card, with the props and look of Radix Themes' Card: `size` (`1` to `5`, responsive), `variant` (`surface`, `classic`, `ghost`, and `soft`, a grey tint of Stomme's own) and the margin props. Built on Base UI's `useRender`, it renders any element with `render`; as a link, button or label it reacts to hover and press, and as a Base UI trigger it stays highlighted while its popup is open.
+- 09110b6: Add tabs to CodeBlock: `CodeBlock.Tabs`, `TabList`, `Tab` and `TabPanel`, on Base UI's Tabs, switch between versions of the code, such as the install command for each package manager. Blocks with the same `syncKey` switch together and remember the choice in local storage. `CodeBlock.CopyButton` copies the active tab's code.
+- 18d61c6: Add CodeBlock: Root, Header, Title, Content and CopyButton. Content takes plain text or a highlighter's output, with line numbers, highlighted lines and wrapping, and styles Shiki's and rehype-pretty-code's conventions, including Shiki's dual themes for light and dark. Every part but CopyButton is a server component.
+- f0b63b1: Add Combobox, on Base UI's Combobox with the look of Autocomplete: a `Field.Control` text field that filters Select's list, with a check before the selected item. `multiple` selects many, shown as `Combobox.Chips` in a `Combobox.InputGroup`, which grows as they wrap. Root, InputGroup, Input, Chips, Chip, ChipRemove, Clear, Trigger, Content, List, Item, Group, GroupLabel, Separator, Row, Empty, Status, Value, Collection and Slot, with `useFilter`, `useFilteredItems` and `createItems`.
+
+### Patch Changes
+
+- 1747daa: Autocomplete.Content no longer passes its `size` and `contentVariant` defaults to the positioner's element, which made React warn about an unknown `contentVariant` prop.
+
 ## 0.1.0
 
 ### Minor Changes
