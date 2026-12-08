@@ -13,7 +13,7 @@ import { codeBlockDefaults } from './code-block.props';
 type CodeBlockCopyButtonOwnProps = {
   /**
    * The text to copy. By default, the text of the CodeBlock.Content in the
-   * same CodeBlock.Root, without its line numbers.
+   * same CodeBlock.Root, or of the active tab's, without its line numbers.
    */
   code?: string | undefined;
   /** Called with the text once it is on the clipboard. */
@@ -68,10 +68,13 @@ export function CodeBlockCopyButton(props: CodeBlockCopyButtonProps): React.Reac
   const handleClick: IconButtonProps['onClick'] = (event) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
+    // The content in view: a hidden tab panel's stays in the DOM when it is kept mounted.
+    const contents = buttonRef.current
+      ?.closest('.st-CodeBlockRoot')
+      ?.querySelectorAll('.st-CodeBlockContent');
     const text =
       code ??
-      buttonRef.current?.closest('.st-CodeBlockRoot')?.querySelector('.st-CodeBlockContent')
-        ?.textContent ??
+      [...(contents ?? [])].find((content) => !content.closest('[hidden]'))?.textContent ??
       '';
     // The clipboard is missing outside secure contexts and can refuse; the
     // button then just doesn't confirm.

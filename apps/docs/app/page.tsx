@@ -3,6 +3,7 @@ import { Button, Code, Flex, Link } from '@vladimirmysko/stomme';
 import { ArrowRightIcon } from '@vladimirmysko/stomme/icons';
 
 import { CodeBlock, Demo, DocsPage, P, Section } from './_components/docs-page';
+import { InstallCommand } from './_components/install-command';
 
 const toc = [
   { id: 'install', title: 'Install' },
@@ -21,7 +22,7 @@ export default function QuickStart() {
     >
       <Section {...toc[0]}>
         <P>Stomme ships its components, design tokens and CSS together in one package.</P>
-        <CodeBlock title="Terminal">bun add @vladimirmysko/stomme</CodeBlock>
+        <InstallCommand packages="@vladimirmysko/stomme" />
       </Section>
 
       <Section {...toc[1]}>

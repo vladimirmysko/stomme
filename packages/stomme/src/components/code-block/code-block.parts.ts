@@ -12,3 +12,13 @@ export {
   CodeBlockCopyButton as CopyButton,
   type CodeBlockCopyButtonProps as CopyButtonProps,
 } from './code-block-copy-button';
+export {
+  CodeBlockTab as Tab,
+  CodeBlockTabList as TabList,
+  CodeBlockTabPanel as TabPanel,
+  CodeBlockTabs as Tabs,
+  type CodeBlockTabListProps as TabListProps,
+  type CodeBlockTabPanelProps as TabPanelProps,
+  type CodeBlockTabProps as TabProps,
+  type CodeBlockTabsProps as TabsProps,
+} from './code-block-tabs';

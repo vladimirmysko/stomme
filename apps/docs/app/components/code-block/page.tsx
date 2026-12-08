@@ -10,6 +10,7 @@ import {
   SubHeading,
 } from '../../_components/docs-page';
 import { HighlightedCode } from '../../_components/highlighted-code';
+import { InstallCommand } from '../../_components/install-command';
 
 export const metadata: Metadata = { title: 'Code Block' };
 
@@ -17,6 +18,7 @@ const toc = [
   { id: 'size', title: 'Size' },
   { id: 'variant', title: 'Variant' },
   { id: 'copy-button', title: 'Copy button' },
+  { id: 'tabs', title: 'Tabs' },
   { id: 'line-numbers', title: 'Line numbers' },
   { id: 'highlighted-lines', title: 'Highlighted lines' },
   { id: 'long-code', title: 'Long code' },
@@ -40,7 +42,7 @@ export default function CodeBlockPage() {
   return (
     <DocsPage
       title="Code Block"
-      description="A block of code with an optional title and a copy button. Bring your own highlighter."
+      description="A block of code with an optional title, tabs and a copy button. Bring your own highlighter."
       toc={toc}
     >
       <Demo layout="stretch">
@@ -144,6 +146,54 @@ import { CodeBlock } from '@vladimirmysko/stomme';
 
       <Section {...toc[3]}>
         <P>
+          Tabs switch between versions of the same code, such as the command for each package
+          manager. <Code>CodeBlock.Tabs</Code>, <Code>TabList</Code>, <Code>Tab</Code> and{' '}
+          <Code>TabPanel</Code> are Base UI&apos;s Tabs: arrow keys move between the tabs, and only
+          the active panel is mounted. Give <Code>CodeBlock.Tabs</Code> a <Code>defaultValue</Code>,
+          so the server renders that panel. The copy button copies the active one.
+        </P>
+        <P>
+          Blocks with the same <Code>syncKey</Code> switch together, and the choice is remembered in
+          local storage, so a reader who picks pnpm once sees pnpm everywhere. Try it here and on
+          the Quick start page.
+        </P>
+        <Demo layout="stretch">
+          <Flex direction="column" gap="4" width="100%">
+            <InstallCommand packages="@vladimirmysko/stomme" className="" />
+            <InstallCommand packages="shiki hast-util-to-jsx-runtime" className="" />
+          </Flex>
+        </Demo>
+        <DocsCodeBlock>{`
+<CodeBlock.Root>
+  <CodeBlock.Tabs defaultValue="npm" syncKey="package-manager">
+    <CodeBlock.Header>
+      <CodeBlock.TabList aria-label="Package manager">
+        <CodeBlock.Tab value="npm">npm</CodeBlock.Tab>
+        <CodeBlock.Tab value="pnpm">pnpm</CodeBlock.Tab>
+        <CodeBlock.Tab value="bun">bun</CodeBlock.Tab>
+      </CodeBlock.TabList>
+      <CodeBlock.CopyButton />
+    </CodeBlock.Header>
+    <CodeBlock.TabPanel value="npm">
+      <CodeBlock.Content>npm install @vladimirmysko/stomme</CodeBlock.Content>
+    </CodeBlock.TabPanel>
+    <CodeBlock.TabPanel value="pnpm">
+      <CodeBlock.Content>pnpm add @vladimirmysko/stomme</CodeBlock.Content>
+    </CodeBlock.TabPanel>
+    <CodeBlock.TabPanel value="bun">
+      <CodeBlock.Content>bun add @vladimirmysko/stomme</CodeBlock.Content>
+    </CodeBlock.TabPanel>
+  </CodeBlock.Tabs>
+</CodeBlock.Root>
+`}</DocsCodeBlock>
+        <P>
+          Tabs can hold files too, such as a component and its stylesheet; a Tab&apos;s text names
+          its panel.
+        </P>
+      </Section>
+
+      <Section {...toc[4]}>
+        <P>
           <Code>lineNumbers</Code> numbers the lines with a CSS counter, so the numbers can&apos;t
           be selected or copied.
         </P>
@@ -154,7 +204,7 @@ import { CodeBlock } from '@vladimirmysko/stomme';
         </Demo>
       </Section>
 
-      <Section {...toc[4]}>
+      <Section {...toc[5]}>
         <P>
           For a string, <Code>highlightLines</Code> takes the lines to highlight, counted from 1, in
           the accent colour. Highlighted code marks lines itself: Stomme styles Shiki&apos;s{' '}
@@ -176,7 +226,7 @@ import { CodeBlock } from '@vladimirmysko/stomme';
 `}</DocsCodeBlock>
       </Section>
 
-      <Section {...toc[5]}>
+      <Section {...toc[6]}>
         <P>
           Long lines scroll sideways; <Code>wrap</Code> wraps them instead. Give Content a{' '}
           <Code>maxHeight</Code> in <Code>style</Code> to scroll tall code too.
@@ -195,7 +245,7 @@ import { CodeBlock } from '@vladimirmysko/stomme';
         </Demo>
       </Section>
 
-      <Section {...toc[6]}>
+      <Section {...toc[7]}>
         <P>
           Highlight on the server, so the highlighter never reaches the browser. With Shiki, render
           its HTML tree to React and let its <Code>pre</Code> become <Code>CodeBlock.Content</Code>.
@@ -236,7 +286,7 @@ export async function HighlightedCode({ code, lang }: { code: string; lang: Bund
         </P>
       </Section>
 
-      <Section {...toc[7]}>
+      <Section {...toc[8]}>
         <P>
           Content is in the tab order, so keyboard users can reach it and scroll code that
           overflows, as WCAG asks of a scrolling region. Pass <Code>tabIndex={'{-1}'}</Code> to take

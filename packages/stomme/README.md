@@ -431,8 +431,11 @@ and `variant` (`surface`, `soft`, `outline`); `CodeBlock.Title` is its
 `figcaption`, in `CodeBlock.Header`. `CodeBlock.Content`, a `pre` in the tab
 order so the keyboard can scroll it, takes a string or the `code` element a
 highlighter renders, plus `lineNumbers`, `highlightLines` and `wrap`.
-`CodeBlock.CopyButton` copies the code and announces it; it is the only client
-part.
+`CodeBlock.CopyButton` copies the code and announces it. `CodeBlock.Tabs`,
+`TabList`, `Tab` and `TabPanel`, on Base UI's Tabs, switch between versions of
+the code, such as one command per package manager; blocks with the same
+`syncKey` switch together and remember the choice in local storage. The copy
+button and the tabs are the only client parts.
 
 Stomme doesn't highlight code. It styles what highlighters share: Shiki's
 `.line`, `highlighted`, `highlighted-word` and `diff` classes,

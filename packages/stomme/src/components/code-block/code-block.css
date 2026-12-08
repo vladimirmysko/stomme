@@ -48,8 +48,11 @@
     color: var(--gray-11);
   }
 
-  /* A copy button at the end of the header, with or without a title before it. */
-  .st-CodeBlockHeader > :where(.st-CodeBlockCopyButton) {
+  /*
+   * A copy button at the end of the header, after a title, tabs or nothing.
+   * Two classes, to win over the ghost IconButton's margins, which come later.
+   */
+  .st-CodeBlockHeader > .st-CodeBlockCopyButton {
     margin-inline-start: auto;
   }
 
@@ -67,11 +70,122 @@
   }
 
   /* A copy button straight in the root floats in the corner of the code. */
-  .st-CodeBlockRoot > .st-CodeBlockCopyButton {
+  :where(.st-CodeBlockRoot, .st-CodeBlockTabs) > .st-CodeBlockCopyButton {
     position: absolute;
     z-index: 1;
     top: var(--code-block-control-inset);
     inset-inline-end: var(--code-block-control-inset);
+  }
+
+  /* Tabs */
+
+  /* The root of the tabs adds no box: the header and the panels stay the root's children. */
+  .st-CodeBlockTabs {
+    display: contents;
+  }
+
+  /*
+   * From the block's edge to the end of the header, and 1px past its bottom,
+   * so the active tab's line covers the header's border.
+   */
+  .st-CodeBlockTabList {
+    display: flex;
+    align-self: stretch;
+    min-width: 0;
+    margin-inline-start: calc(-1 * var(--code-block-padding));
+    margin-bottom: -1px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  /*
+   * With its label's padding, padded like the code, so the first tab's text
+   * lines up with it.
+   */
+  .st-CodeBlockTab {
+    all: unset;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 calc(var(--code-block-padding) - var(--space-2));
+    font-size: var(--code-block-font-size);
+    line-height: var(--code-block-title-line-height);
+    letter-spacing: calc(
+      var(--code-block-title-letter-spacing) + var(--letter-spacing, var(--default-letter-spacing))
+    );
+    white-space: nowrap;
+    color: var(--gray-a11);
+    cursor: default;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /*
+   * The active label is medium weight. A hidden medium copy below the label
+   * keeps every tab as wide as its active text, so the tabs don't shift, as in
+   * Radix's Tabs.
+   */
+  .st-CodeBlockTab:where([data-active]) > .st-CodeBlockTabLabel,
+  .st-CodeBlockTabLabelHidden {
+    font-weight: var(--font-weight-medium);
+  }
+
+  /* The label is a pill, filled on hover and outlined on focus, as in Radix's Tabs. */
+  .st-CodeBlockTabLabel {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-2);
+    text-align: center;
+  }
+
+  .st-CodeBlockTabLabelHidden {
+    height: 0;
+    padding: 0 var(--space-2);
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  @media (hover: hover) {
+    .st-CodeBlockTab:where(:hover) {
+      color: var(--gray-12);
+    }
+
+    .st-CodeBlockTab:where(:hover) > .st-CodeBlockTabLabel {
+      background-color: var(--gray-a3);
+    }
+  }
+
+  .st-CodeBlockTab:where([data-active]) {
+    color: var(--gray-12);
+  }
+
+  .st-CodeBlockTab:where([data-active])::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background-color: var(--accent-9);
+  }
+
+  .st-CodeBlockTab:where(:focus-visible) > .st-CodeBlockTabLabel {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -2px;
+  }
+
+  .st-CodeBlockTab:where([data-disabled]) {
+    color: var(--gray-a8);
+  }
+
+  .st-CodeBlockTab:where([data-disabled]) > .st-CodeBlockTabLabel {
+    background-color: transparent;
+  }
+
+  .st-CodeBlockTabPanel {
+    outline: none;
   }
 
   /* Content */

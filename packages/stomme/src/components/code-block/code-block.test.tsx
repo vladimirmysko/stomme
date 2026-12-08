@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { addStyles, margins } from '../../test/styles';
@@ -143,6 +143,97 @@ describe('CodeBlock', () => {
       fireEvent.click(prevented.button);
       expect(prevented.writeText).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('CodeBlock tabs', () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
+  function PackageManagers({ syncKey, testId }: { syncKey?: string; testId?: string }) {
+    return (
+      <CodeBlock.Root data-testid={testId}>
+        <CodeBlock.Tabs defaultValue="npm" syncKey={syncKey}>
+          <CodeBlock.Header>
+            <CodeBlock.TabList>
+              <CodeBlock.Tab value="npm">npm</CodeBlock.Tab>
+              <CodeBlock.Tab value="bun">bun</CodeBlock.Tab>
+            </CodeBlock.TabList>
+            <CodeBlock.CopyButton />
+          </CodeBlock.Header>
+          <CodeBlock.TabPanel value="npm">
+            <CodeBlock.Content>npm install stomme</CodeBlock.Content>
+          </CodeBlock.TabPanel>
+          <CodeBlock.TabPanel value="bun" keepMounted>
+            <CodeBlock.Content>bun add stomme</CodeBlock.Content>
+          </CodeBlock.TabPanel>
+        </CodeBlock.Tabs>
+      </CodeBlock.Root>
+    );
+  }
+
+  it('renders the default tab and switches on click', () => {
+    render(<PackageManagers />);
+    const npm = screen.getByRole('tab', { name: 'npm' });
+    expect(npm.className).toBe('st-CodeBlockTab');
+    expect(npm.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('tablist').className).toBe('st-CodeBlockTabList');
+    const panel = screen.getByRole('tabpanel');
+    expect(panel.className).toBe('st-CodeBlockTabPanel');
+    // The content inside is focusable, so the panel isn't.
+    expect(panel.tabIndex).toBe(-1);
+    expect(panel.textContent).toBe('npm install stomme');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'bun' }));
+    expect(screen.getByRole('tabpanel').textContent).toBe('bun add stomme');
+  });
+
+  it('copies the active tab, skipping a hidden panel kept mounted', async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    render(<PackageManagers />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+      await Promise.resolve();
+    });
+    expect(writeText).toHaveBeenLastCalledWith('npm install stomme');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'bun' }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+      await Promise.resolve();
+    });
+    expect(writeText).toHaveBeenLastCalledWith('bun add stomme');
+  });
+
+  it('switches blocks with the same sync key together and remembers the choice', () => {
+    render(
+      <>
+        <PackageManagers syncKey="pm" testId="first" />
+        <PackageManagers syncKey="pm" testId="second" />
+        <PackageManagers testId="unsynced" />
+      </>,
+    );
+    const tab = (block: string, name: string) =>
+      within(screen.getByTestId(block)).getByRole('tab', { name });
+    act(() => {
+      fireEvent.click(tab('first', 'bun'));
+    });
+    expect(tab('first', 'bun').getAttribute('aria-selected')).toBe('true');
+    expect(tab('second', 'bun').getAttribute('aria-selected')).toBe('true');
+    expect(tab('unsynced', 'npm').getAttribute('aria-selected')).toBe('true');
+    expect(localStorage.getItem('stomme-code-block:pm')).toBe('bun');
+
+    cleanup();
+    render(<PackageManagers syncKey="pm" testId="later" />);
+    expect(tab('later', 'bun').getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('falls back to the first tab when the remembered one is missing', () => {
+    localStorage.setItem('stomme-code-block:pm', 'yarn');
+    render(<PackageManagers syncKey="pm" />);
+    expect(screen.getByRole('tab', { name: 'npm' }).getAttribute('aria-selected')).toBe('true');
   });
 });
 
