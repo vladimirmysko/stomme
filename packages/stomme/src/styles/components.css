@@ -39,6 +39,7 @@
 @import '../components/field/field.css';
 @import '../components/text-area/text-area.css';
 @import '../components/base-dialog/base-dialog.css';
+@import '../components/drawer/drawer.css';
 @import '../components/base-popper/base-popper.css';
 @import '../components/hover-card/hover-card.css';
 @import '../components/popover/popover.css';

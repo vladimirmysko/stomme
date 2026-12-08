@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Combobox`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Card`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `ContextMenu`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Combobox`, `Dialog`, `Drawer`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Card`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `ContextMenu`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -241,6 +241,32 @@ import { Button, Dialog, Flex } from '@vladimirmysko/stomme';
     </Flex>
   </Dialog.Content>
 </Dialog.Root>;
+```
+
+### Drawers
+
+`Drawer` is Base UI's Drawer with the look of
+[Radix Themes' Dialog](https://www.radix-ui.com/themes/docs/components/dialog),
+which has no drawer of its own. `swipeDirection` on the Root is the way it is
+swiped away and so the edge it comes from: `"down"` (the default) is a bottom
+sheet, then `"up"`, `"left"` and `"right"`. `Drawer.Content` takes `size`
+(`"1"` to `"4"`, responsive) and the width and height props; `snapPoints`,
+nested drawers, `modal={false}`, `Drawer.SwipeArea`, and `Drawer.Provider` with
+`Drawer.Indent` work as in Base UI.
+
+```tsx
+import { Button, Drawer, Flex } from '@vladimirmysko/stomme';
+
+<Drawer.Root swipeDirection="right">
+  <Drawer.Trigger render={<Button />}>Open drawer</Drawer.Trigger>
+  <Drawer.Content>
+    <Drawer.Title>Notifications</Drawer.Title>
+    <Drawer.Description size="2">You are all caught up.</Drawer.Description>
+    <Flex mt="4" justify="end">
+      <Drawer.Close render={<Button variant="soft" color="gray" />}>Close</Drawer.Close>
+    </Flex>
+  </Drawer.Content>
+</Drawer.Root>;
 ```
 
 ### Dropdown menus

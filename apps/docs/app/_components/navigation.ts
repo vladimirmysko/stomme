@@ -61,6 +61,7 @@ export const navigation: NavGroup[] = [
       { title: 'Context Menu', href: '/components/context-menu' },
       { title: 'Data List', href: '/components/data-list' },
       { title: 'Dialog', href: '/components/dialog' },
+      { title: 'Drawer', href: '/components/drawer' },
       { title: 'Dropdown Menu', href: '/components/dropdown-menu' },
       { title: 'Hover Card', href: '/components/hover-card' },
       { title: 'Popover', href: '/components/popover' },
