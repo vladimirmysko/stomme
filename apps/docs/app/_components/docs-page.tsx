@@ -1,6 +1,7 @@
-import { Heading, Text } from '@vladimirmysko/stomme';
+import { CodeBlock as StommeCodeBlock, Heading, Text } from '@vladimirmysko/stomme';
 
 import styles from './docs.module.css';
+import { HighlightedCode, type CodeLanguage } from './highlighted-code';
 
 export interface TocEntry {
   id: string;
@@ -104,14 +105,31 @@ export function Demo({
   );
 }
 
-/** A block of code, with an optional file name or label above it. */
-export function CodeBlock({ title, children }: { title?: string; children: string }) {
+/**
+ * A block of code, highlighted on the server, with an optional file name or
+ * label above it and a copy button. The language follows the title: `bash`
+ * for a terminal, `css` for a stylesheet, `tsx` otherwise.
+ */
+export function CodeBlock({
+  title,
+  lang = title === 'Terminal' ? 'bash' : title?.endsWith('.css') ? 'css' : 'tsx',
+  children,
+}: {
+  title?: string;
+  lang?: CodeLanguage;
+  children: string;
+}) {
   return (
-    <figure className={styles.codeBlock}>
-      {title !== undefined && <figcaption className={styles.codeBlockTitle}>{title}</figcaption>}
-      <pre className={styles.codeBlockPre}>
-        <code>{children.trim()}</code>
-      </pre>
-    </figure>
+    <StommeCodeBlock.Root className={styles.codeBlock}>
+      {title === undefined ? (
+        <StommeCodeBlock.CopyButton />
+      ) : (
+        <StommeCodeBlock.Header>
+          <StommeCodeBlock.Title>{title}</StommeCodeBlock.Title>
+          <StommeCodeBlock.CopyButton />
+        </StommeCodeBlock.Header>
+      )}
+      <HighlightedCode code={children.trim()} lang={lang} />
+    </StommeCodeBlock.Root>
   );
 }

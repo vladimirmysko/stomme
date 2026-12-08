@@ -13,6 +13,7 @@ export * from './components/checkbox-group';
 export * from './components/box';
 export * from './components/button';
 export * from './components/code';
+export * from './components/code-block';
 export * from './components/container';
 export * from './components/context-menu';
 export * from './components/data-list';

@@ -12,6 +12,7 @@
 @import '../components/heading/heading.css';
 @import '../components/blockquote/blockquote.css';
 @import '../components/code/code.css';
+@import '../components/code-block/code-block.css';
 @import '../components/em/em.css';
 @import '../components/kbd/kbd.css';
 @import '../components/link/link.css';

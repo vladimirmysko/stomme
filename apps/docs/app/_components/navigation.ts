@@ -35,6 +35,7 @@ export const navigation: NavGroup[] = [
       { title: 'Text', href: '/components/text' },
       { title: 'Heading', href: '/components/heading' },
       { title: 'Code', href: '/components/code' },
+      { title: 'Code Block', href: '/components/code-block' },
       { title: 'Link', href: '/components/link' },
       { title: 'Kbd', href: '/components/kbd' },
       { title: 'Blockquote', href: '/components/blockquote' },

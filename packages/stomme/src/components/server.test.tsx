@@ -7,6 +7,12 @@ import { Blockquote } from './blockquote/blockquote';
 import { CalloutIcon, CalloutRoot, CalloutText } from './callout/callout';
 import { Box } from './box/box';
 import { Code } from './code/code';
+import {
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockRoot,
+  CodeBlockTitle,
+} from './code-block/code-block';
 import { Container } from './container/container';
 import { DataListItem, DataListLabel, DataListRoot, DataListValue } from './data-list/data-list';
 import { Em } from './em/em';
@@ -33,7 +39,7 @@ import * as icons from '../icons';
 
 /*
  * The layout, typography and static components (AspectRatio, Inset, Spinner,
- * VisuallyHidden, icons, Callout, DataList, the parts of Table inside the
+ * VisuallyHidden, icons, Callout, DataList, CodeBlock but its copy button, the parts of Table inside the
  * table) have no 'use client' and must stay server components. Calling one as
  * a plain function, outside any React render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none.
@@ -90,6 +96,19 @@ describe('components on the server', () => {
     );
     expect((TableColumnHeaderCell({}).props as { scope: string }).scope).toBe('col');
     expect((TableRowHeaderCell({}).props as { scope: string }).scope).toBe('row');
+  });
+
+  it('renders the parts of CodeBlock but the copy button without hooks', () => {
+    expect((CodeBlockRoot({ mt: '3' }).props as { className: string }).className).toBe(
+      'st-CodeBlockRoot st-variant-surface st-r-size-2 st-r-mt-3',
+    );
+    expect(CodeBlockHeader({}).type).toBe('div');
+    expect(CodeBlockTitle({}).type).toBe('figcaption');
+    const content = CodeBlockContent({ children: 'a\nb', lineNumbers: true });
+    expect(content.type).toBe('pre');
+    expect((content.props as { className: string }).className).toBe(
+      'st-CodeBlockContent st-line-numbers',
+    );
   });
 
   it('renders the parts of Callout without hooks', () => {

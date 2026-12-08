@@ -214,7 +214,7 @@ import { Inset } from '@vladimirmysko/stomme';
           Inset reads its container&rsquo;s padding from custom properties, which Dialog, Hover Card
           and the cards set. Anything else can be a container by setting them too:
         </P>
-        <CodeBlock>{`
+        <CodeBlock lang="css">{`
 .my-panel {
   padding: 16px;
   border: 1px solid var(--gray-a6);

@@ -423,6 +423,35 @@ import { InfoCircledIcon } from '@vladimirmysko/stomme/icons';
 </Callout.Root>;
 ```
 
+### Code blocks
+
+`CodeBlock` shows a block of code in Radix Themes' manner; Radix has none.
+`CodeBlock.Root` is a `figure` that takes `size` (`"1"` to `"3"`, responsive)
+and `variant` (`surface`, `soft`, `outline`); `CodeBlock.Title` is its
+`figcaption`, in `CodeBlock.Header`. `CodeBlock.Content`, a `pre` in the tab
+order so the keyboard can scroll it, takes a string or the `code` element a
+highlighter renders, plus `lineNumbers`, `highlightLines` and `wrap`.
+`CodeBlock.CopyButton` copies the code and announces it; it is the only client
+part.
+
+Stomme doesn't highlight code. It styles what highlighters share: Shiki's
+`.line`, `highlighted`, `highlighted-word` and `diff` classes,
+rehype-pretty-code's `data-line` attributes, and the `--shiki-light` /
+`--shiki-dark` colours of Shiki's dual themes (`defaultColor: false`), which
+follow the nearest `.light` or `.dark`.
+
+```tsx
+import { CodeBlock } from '@vladimirmysko/stomme';
+
+<CodeBlock.Root>
+  <CodeBlock.Header>
+    <CodeBlock.Title>greet.ts</CodeBlock.Title>
+    <CodeBlock.CopyButton />
+  </CodeBlock.Header>
+  <CodeBlock.Content lineNumbers>{code}</CodeBlock.Content>
+</CodeBlock.Root>;
+```
+
 ### Checkboxes
 
 `Checkbox`, `CheckboxGroup` and `CheckboxCards` have the parts, props and look of

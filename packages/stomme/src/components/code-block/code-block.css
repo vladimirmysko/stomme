@@ -1,0 +1,186 @@
+/*
+ * A code block in Radix Themes' manner; Radix has none. Sizes come from the
+ * size utilities (code-block.props.ts), which set the radius and the
+ * `--code-block-*` properties read below.
+ *
+ * Lines are whatever the highlighter wraps each line in: Shiki's `.line`,
+ * rehype-pretty-code's `[data-line]`, or Content's own spans for a string.
+ */
+@layer stomme.components {
+  .st-CodeBlockRoot {
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    /* Clips the content's corners; `clip` rather than `hidden` keeps it from scrolling. */
+    overflow: clip;
+    color: var(--gray-12);
+    --code-block-border-color: var(--gray-a5);
+  }
+
+  /* Variants */
+
+  .st-CodeBlockRoot:where(.st-variant-surface) {
+    background-color: var(--gray-a2);
+    box-shadow: inset 0 0 0 1px var(--code-block-border-color);
+  }
+
+  .st-CodeBlockRoot:where(.st-variant-soft) {
+    --code-block-border-color: var(--gray-a4);
+    background-color: var(--gray-a3);
+  }
+
+  .st-CodeBlockRoot:where(.st-variant-outline) {
+    --code-block-border-color: var(--gray-a6);
+    box-shadow: inset 0 0 0 1px var(--code-block-border-color);
+  }
+
+  /* Header */
+
+  .st-CodeBlockHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    box-sizing: border-box;
+    min-height: var(--code-block-header-height);
+    padding: 0 var(--code-block-padding);
+    border-bottom: 1px solid var(--code-block-border-color);
+    color: var(--gray-11);
+  }
+
+  /* A copy button at the end of the header, with or without a title before it. */
+  .st-CodeBlockHeader > :where(.st-CodeBlockCopyButton) {
+    margin-inline-start: auto;
+  }
+
+  .st-CodeBlockTitle {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--code-block-font-size);
+    line-height: var(--code-block-title-line-height);
+    letter-spacing: calc(
+      var(--code-block-title-letter-spacing) + var(--letter-spacing, var(--default-letter-spacing))
+    );
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* A copy button straight in the root floats in the corner of the code. */
+  .st-CodeBlockRoot > .st-CodeBlockCopyButton {
+    position: absolute;
+    z-index: 1;
+    top: var(--code-block-control-inset);
+    inset-inline-end: var(--code-block-control-inset);
+  }
+
+  /* Content */
+
+  .st-CodeBlockContent {
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--code-block-padding) 0;
+    overflow: auto;
+    font-family: var(--code-font-family);
+    font-size: calc(var(--code-block-font-size) * var(--code-font-size-adjust));
+    line-height: 1.6;
+    letter-spacing: var(--code-letter-spacing);
+    tab-size: 2;
+    white-space: pre;
+    outline: none;
+  }
+
+  .st-CodeBlockContent:where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -2px;
+  }
+
+  /*
+   * A grid, so each line is a row as wide as the longest, and a highlighted
+   * line's background spans the whole scroll width. Grid items drop the
+   * whitespace-only text between them: the newlines are still copied, but
+   * draw no empty rows.
+   */
+  .st-CodeBlockContent > :where(code) {
+    display: grid;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 0 var(--code-block-padding);
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  .st-CodeBlockContent :where(.line, [data-line]) {
+    /* Reaches the edges of the content, for a highlight that does. */
+    margin: 0 calc(-1 * var(--code-block-padding));
+    padding: 0 var(--code-block-padding);
+  }
+
+  /* An empty line is still a line tall. */
+  .st-CodeBlockContent :where(.line, [data-line]):where(:empty)::after {
+    content: ' ';
+  }
+
+  .st-CodeBlockContent:where(.st-wrap) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Line numbers: counted in CSS, so they can't be selected or copied. */
+
+  .st-CodeBlockContent:where(.st-line-numbers) > code {
+    counter-reset: line;
+  }
+
+  .st-CodeBlockContent:where(.st-line-numbers) :where(.line, [data-line])::before {
+    content: counter(line);
+    counter-increment: line;
+    display: inline-block;
+    min-width: calc(var(--code-block-line-number-digits, 2) * 1ch);
+    margin-inline-end: var(--space-4);
+    color: var(--gray-a9);
+    text-align: end;
+    user-select: none;
+  }
+
+  /* Highlighted lines and words: Shiki's classes and rehype-pretty-code's attributes. */
+
+  .st-CodeBlockContent :where(.line.highlighted, [data-highlighted-line]) {
+    background-color: var(--accent-a3);
+  }
+
+  .st-CodeBlockContent :where(.highlighted-word, [data-highlighted-chars]) {
+    margin: 0 -0.15em;
+    padding: 0.05em 0.15em;
+    border-radius: calc(var(--radius-1) * 0.75);
+    background-color: var(--accent-a4);
+  }
+
+  /* Diff lines, from Shiki's `transformerNotationDiff`. */
+
+  .st-CodeBlockContent :where(.line.diff.add) {
+    background-color: var(--green-a3);
+  }
+
+  .st-CodeBlockContent :where(.line.diff.remove) {
+    background-color: var(--red-a3);
+    opacity: 0.8;
+  }
+
+  /*
+   * Shiki's dual themes (`themes: { light, dark }` with `defaultColor: false`)
+   * put each colour in `--shiki-light` and `--shiki-dark`. The appearance
+   * switches pick one. Where neither is set the value is invalid, so it
+   * falls back to inheriting: plain code keeps the root's colour.
+   */
+  .st-CodeBlockContent,
+  .st-CodeBlockContent :where(span) {
+    color: var(--stomme-light, var(--shiki-light)) var(--stomme-dark, var(--shiki-dark));
+    font-style: var(--stomme-light, var(--shiki-light-font-style))
+      var(--stomme-dark, var(--shiki-dark-font-style));
+    font-weight: var(--stomme-light, var(--shiki-light-font-weight))
+      var(--stomme-dark, var(--shiki-dark-font-weight));
+    text-decoration: var(--stomme-light, var(--shiki-light-text-decoration))
+      var(--stomme-dark, var(--shiki-dark-text-decoration));
+  }
+}
