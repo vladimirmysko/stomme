@@ -24,11 +24,11 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: bun install --frozen-lockfile
-      - uses: changesets/action@v1
+      # v2 reads Changesets 3's structured publish output to push tags and create
+      # GitHub releases; v1 looks for "New tag:" lines that Changesets 3 no longer prints.
+      - uses: changesets/action@v2
         with:
-          version: bun run version-packages
-          publish: bun run release
-          title: Version packages
-          commit: Version packages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: bun run version-packages
+          publish-script: bun run release
+          pr-title: Version packages
+          commit-message: Version packages
