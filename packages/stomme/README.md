@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Card`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `ContextMenu`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Combobox`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Card`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `ContextMenu`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -158,6 +158,38 @@ import { Autocomplete } from '@vladimirmysko/stomme';
     </Autocomplete.List>
   </Autocomplete.Content>
 </Autocomplete.Root>;
+```
+
+### Comboboxes
+
+`Combobox` is Base UI's Combobox in Radix Themes' manner (Radix Themes has
+none), for a choice from a list that you can type to filter. It reads as an
+`Autocomplete`: `Combobox.Input` is a `Field.Control`'s text field and
+`Combobox.Content` is Select's list, with a check before the selected item.
+`multiple` on the root selects many: `Combobox.Chips` in a
+`Combobox.InputGroup` show them, with the input after them.
+
+```tsx
+import { Combobox } from '@vladimirmysko/stomme';
+
+<Combobox.Root items={['Apple', 'Banana', 'Cherry']}>
+  <Combobox.Input aria-label="Fruit" placeholder="Choose a fruit">
+    <Combobox.Slot side="right">
+      <Combobox.Clear />
+      <Combobox.Trigger />
+    </Combobox.Slot>
+  </Combobox.Input>
+  <Combobox.Content>
+    <Combobox.Empty>No fruit found.</Combobox.Empty>
+    <Combobox.List>
+      {(fruit: string) => (
+        <Combobox.Item key={fruit} value={fruit}>
+          {fruit}
+        </Combobox.Item>
+      )}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox.Root>;
 ```
 
 ### Alert dialogs

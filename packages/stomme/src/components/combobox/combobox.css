@@ -1,0 +1,308 @@
+/*
+ * Combobox: Base UI's parts in Radix Themes' manner. The input group is a
+ * Field.Control box (field.css), which also reads an input inside the chips.
+ * The popup is Radix's Select content: `st-PopperContent` (base-popper.css)
+ * for the panel and its entrance, with a ScrollArea around the list whose
+ * viewport holds the padding, and room before and after each item for the
+ * check, as Select keeps. Sizes come from the size utilities as
+ * `--combobox-*` properties. Autocomplete's popup is the same but for the
+ * check's room.
+ */
+@layer stomme.components {
+  /* Base UI marks the clear button while the list is open, and a ghost
+     button is filled then, as an open trigger is. This one opens nothing. */
+
+  .st-ComboboxClear:where([data-popup-open]) {
+    background-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .st-ComboboxClear:where([data-popup-open]):where(:hover) {
+      background-color: var(--accent-a3);
+    }
+  }
+
+  .st-ComboboxClear:where([data-popup-open]):where(:active) {
+    background-color: var(--accent-a4);
+  }
+
+  /* Chips: a row in the box that wraps, with the input last. The box grows
+     with it, and the chips sit as far from its edge as from its top. */
+
+  .st-ComboboxInputGroup:where(:has(> .st-ComboboxChips)) {
+    height: auto;
+    min-height: var(--field-height);
+  }
+
+  .st-ComboboxChips {
+    --combobox-chips-padding: calc(
+      (var(--field-height) - var(--combobox-chip-height)) / 2 - var(--field-border-width)
+    );
+
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--combobox-chips-gap);
+    padding: var(--combobox-chips-padding);
+    cursor: text;
+  }
+
+  .st-ComboboxChips > .st-ComboboxInput {
+    flex: 1 1 0;
+    min-width: 4em;
+    height: var(--combobox-chip-height);
+    padding-bottom: 0;
+    border-radius: 0;
+    /* Its text where a field's would be, then close to the last chip. */
+    text-indent: calc(var(--field-padding) - var(--combobox-chips-padding));
+  }
+
+  .st-ComboboxChip ~ .st-ComboboxInput {
+    text-indent: var(--space-1);
+  }
+
+  /* A slot beside the chips meets them without its start padding. */
+  .st-ComboboxChips ~ :where(.st-FieldSlot) {
+    padding-inline-start: 0;
+  }
+
+  .st-ComboboxChip {
+    --combobox-chip-border-radius: max(
+      var(--radius-1),
+      calc(var(--field-border-radius) - var(--combobox-chips-padding) - var(--field-border-width))
+    );
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    height: var(--combobox-chip-height);
+    padding-inline-start: calc(var(--combobox-chip-height) / 3);
+    padding-inline-end: 2px;
+    border-radius: var(--combobox-chip-border-radius);
+    background-color: var(--accent-a3);
+    color: var(--accent-a11);
+    font-size: var(--combobox-chip-font-size);
+    line-height: var(--combobox-chip-line-height);
+    letter-spacing: var(--combobox-chip-letter-spacing);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    outline: none;
+    cursor: default;
+    user-select: none;
+  }
+
+  /* No remove button: as much room after the text as before it. */
+  .st-ComboboxChip:where(:not(:has(.st-ComboboxChipRemove))) {
+    padding-inline-end: calc(var(--combobox-chip-height) / 3);
+  }
+
+  .st-ComboboxChip:where(:focus-visible, :focus, [data-highlighted]) {
+    background-color: var(--accent-a5);
+  }
+
+  .st-ComboboxChip:where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -1px;
+  }
+
+  .st-ComboboxChip:where([data-disabled]) {
+    background-color: var(--gray-a3);
+    color: var(--gray-a8);
+  }
+
+  :where(.st-ComboboxChipRemove) {
+    all: unset;
+  }
+
+  .st-ComboboxChipRemove {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--combobox-chip-height) - 4px);
+    height: calc(var(--combobox-chip-height) - 4px);
+    border-radius: max(0px, calc(var(--combobox-chip-border-radius) - 2px));
+    color: inherit;
+    cursor: var(--cursor-button);
+  }
+
+  .st-ComboboxChipRemove :where(svg) {
+    width: calc(var(--combobox-chip-height) / 2);
+    height: calc(var(--combobox-chip-height) / 2);
+  }
+
+  @media (hover: hover) {
+    .st-ComboboxChipRemove:where(:hover) {
+      background-color: var(--accent-a4);
+    }
+  }
+
+  .st-ComboboxChipRemove:where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+  }
+
+  .st-ComboboxChipRemove:where(:disabled, [data-disabled]) {
+    cursor: var(--cursor-disabled);
+    background-color: transparent;
+  }
+
+  /* The popup: a column, so the scroll area takes what is left of its height. */
+
+  .st-ComboboxContent {
+    --scrollarea-scrollbar-vertical-margin-top: var(--combobox-content-padding);
+    --scrollarea-scrollbar-vertical-margin-bottom: var(--combobox-content-padding);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: var(--anchor-width);
+    max-height: min(var(--available-height), 384px);
+    border-radius: var(--combobox-content-border-radius);
+    box-shadow: var(--shadow-5);
+    font-family: var(--default-font-family);
+    font-weight: var(--font-weight-regular);
+    font-style: normal;
+    text-align: start;
+    color: var(--gray-12);
+  }
+
+  .st-ComboboxContent > :where(.st-ScrollAreaRoot) {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+  }
+
+  .st-ComboboxContent :where(.st-ScrollAreaViewport) {
+    box-sizing: border-box;
+    padding: var(--combobox-content-padding);
+  }
+
+  /* Clear of the scrollbar, as Radix's Select viewport. */
+  .st-ComboboxContent :where(.st-ScrollAreaViewport[data-has-overflow-y]) {
+    padding-inline-end: var(--space-3);
+  }
+
+  /* Nothing to show: no padding, so a popup without an Empty takes no room. */
+  .st-ComboboxContent:where([data-empty]):where(
+      :not(:has(.st-ComboboxEmpty:not(:empty), .st-ComboboxStatus:not(:empty)))
+    ) {
+    box-shadow: none;
+  }
+
+  .st-ComboboxContent:where([data-empty]):where(
+      :not(:has(.st-ComboboxEmpty:not(:empty), .st-ComboboxStatus:not(:empty)))
+    )
+    :where(.st-ScrollAreaViewport) {
+    padding: 0;
+  }
+
+  /* Items, with the check's room on both sides, as Select's. */
+
+  .st-ComboboxItem {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--combobox-item-height);
+    padding-inline: var(--combobox-item-padding);
+    border-radius: var(--combobox-item-border-radius);
+    outline: none;
+    scroll-margin-block: var(--combobox-content-padding);
+    /* Fixes sticky text highlighting after a choice in Firefox. */
+    user-select: none;
+    cursor: var(--cursor-menu-item);
+  }
+
+  .st-ComboboxItem:where([data-disabled]) {
+    color: var(--gray-a8);
+    cursor: default;
+  }
+
+  .st-ComboboxItemIndicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--combobox-item-padding);
+  }
+
+  .st-ComboboxItemIndicatorIcon {
+    width: var(--combobox-icon-size);
+    height: var(--combobox-icon-size);
+  }
+
+  /* Solid */
+
+  .st-ComboboxContent:where(.st-variant-solid) :where(.st-ComboboxItem[data-highlighted]) {
+    background-color: var(--accent-9);
+    color: var(--accent-contrast);
+  }
+
+  .st-ComboboxContent:where(.st-variant-solid.st-high-contrast)
+    :where(.st-ComboboxItem[data-highlighted]) {
+    background-color: var(--accent-12);
+    color: var(--accent-1);
+  }
+
+  /* Soft */
+
+  .st-ComboboxContent:where(.st-variant-soft) :where(.st-ComboboxItem[data-highlighted]) {
+    background-color: var(--accent-a4);
+  }
+
+  .st-ComboboxRow {
+    display: flex;
+  }
+
+  /* Groups, labels and separators, as Select's */
+
+  .st-ComboboxGroupLabel {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    height: var(--combobox-item-height);
+    padding-inline: var(--combobox-item-padding);
+    font-size: var(--combobox-label-font-size);
+    line-height: var(--combobox-label-line-height);
+    letter-spacing: var(--combobox-label-letter-spacing);
+    color: var(--gray-a10);
+    user-select: none;
+    cursor: default;
+  }
+
+  /* Room above a group that follows items, as Radix's above a label. */
+  :where(.st-ComboboxItem, .st-ComboboxGroup) + .st-ComboboxGroup {
+    margin-top: var(--space-2);
+  }
+
+  .st-ComboboxSeparator {
+    height: 1px;
+    margin-block: var(--space-2);
+    margin-inline: var(--combobox-item-padding);
+    background-color: var(--gray-a6);
+  }
+
+  /* Empty and Status: gray text in an item's place. They stay mounted for
+     screen readers, so they take room only while they have something to say. */
+
+  .st-ComboboxEmpty:where(:not(:empty)),
+  .st-ComboboxStatus:where(:not(:empty)) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--combobox-item-height);
+    padding-inline: var(--combobox-item-padding);
+    color: var(--gray-a11);
+    cursor: default;
+  }
+}

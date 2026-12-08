@@ -4,7 +4,8 @@
  * `.st-FieldControl` is the box (Radix's TextFieldRoot), `.st-FieldInput` the
  * input in it, `.st-FieldSlot` the slots beside it. Base UI puts the field's
  * state on the input (`data-invalid`, `data-disabled`, …), so the box reads it
- * through `:has()`. Sizes come from the size utilities as `--field-*`
+ * through `:has()`, as a child or, in a Combobox with chips, a child of its
+ * `.st-ComboboxChips`. Sizes come from the size utilities as `--field-*`
  * properties. Physical sides in Radix are logical here, so slots and padding
  * flip in right-to-left text.
  */
@@ -41,7 +42,9 @@
   }
 
   @supports selector(:has(*)) {
-    .st-FieldControl:where(:has(> .st-FieldInput:focus)) {
+    .st-FieldControl:where(
+      :has(> .st-FieldInput:focus, > .st-ComboboxChips > .st-FieldInput:focus)
+    ) {
       outline: 2px solid var(--field-focus-color);
       outline-offset: -1px;
     }
@@ -270,7 +273,7 @@
   }
 
   /* prettier-ignore */
-  .st-FieldControl:where(.st-variant-surface, .st-variant-classic):where(:has(> .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
+  .st-FieldControl:where(.st-variant-surface, .st-variant-classic):where(:has(> .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only), > .st-ComboboxChips > .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
     /* Blends with the focus colour. */
     background-image: linear-gradient(var(--focus-a2), var(--focus-a2));
     box-shadow:
@@ -298,7 +301,7 @@
   }
 
   /* prettier-ignore */
-  .st-FieldControl:where(.st-variant-soft):where(:has(> .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
+  .st-FieldControl:where(.st-variant-soft):where(:has(> .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only), > .st-ComboboxChips > .st-FieldInput:where(:autofill, [data-com-onepassword-filled]):not(:disabled, :read-only))) {
     box-shadow:
       inset 0 0 0 1px var(--accent-a5),
       inset 0 0 0 1px var(--gray-a4);
@@ -312,19 +315,30 @@
   /* Invalid: Base UI marks the input once validation fails. In red, like
      Field.Error. A disabled or read-only input isn't validated. */
 
-  .st-FieldControl:where(:has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))) {
+  .st-FieldControl:where(
+    :has(
+      > .st-FieldInput[data-invalid]:not(:disabled, :read-only),
+      > .st-ComboboxChips > .st-FieldInput[data-invalid]:not(:disabled, :read-only)
+    )
+  ) {
     --field-selection-color: var(--red-a5);
     --field-focus-color: var(--red-8);
   }
 
   .st-FieldControl:where(.st-variant-surface):where(
-      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+      :has(
+        > .st-FieldInput[data-invalid]:not(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput[data-invalid]:not(:disabled, :read-only)
+      )
     ) {
     box-shadow: inset 0 0 0 var(--field-border-width) var(--red-a8);
   }
 
   .st-FieldControl:where(.st-variant-classic):where(
-      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+      :has(
+        > .st-FieldInput[data-invalid]:not(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput[data-invalid]:not(:disabled, :read-only)
+      )
     ) {
     box-shadow:
       inset 0 0 0 var(--field-border-width) var(--red-a8),
@@ -333,18 +347,27 @@
   }
 
   .st-FieldControl:where(.st-variant-soft):where(
-      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+      :has(
+        > .st-FieldInput[data-invalid]:not(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput[data-invalid]:not(:disabled, :read-only)
+      )
     ) {
     background-color: var(--red-a3);
     color: var(--red-12);
   }
 
   .st-FieldControl:where(.st-variant-soft):where(
-      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+      :has(
+        > .st-FieldInput[data-invalid]:not(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput[data-invalid]:not(:disabled, :read-only)
+      )
     )
     :where(.st-FieldInput)::placeholder,
   .st-FieldControl:where(.st-variant-soft):where(
-      :has(> .st-FieldInput[data-invalid]:not(:disabled, :read-only))
+      :has(
+        > .st-FieldInput[data-invalid]:not(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput[data-invalid]:not(:disabled, :read-only)
+      )
     )
     :where(.st-FieldSlot:not([data-accent-color])) {
     color: var(--red-12);
@@ -352,26 +375,40 @@
 
   /* Disabled and read-only: gray, in every variant */
 
-  .st-FieldControl:where(:has(> .st-FieldInput:where(:disabled, :read-only))) {
+  .st-FieldControl:where(
+    :has(
+      > .st-FieldInput:where(:disabled, :read-only),
+      > .st-ComboboxChips > .st-FieldInput:where(:disabled, :read-only)
+    )
+  ) {
     --field-selection-color: var(--gray-a5);
     --field-focus-color: var(--gray-8);
   }
 
   .st-FieldControl:where(.st-variant-surface):where(
-      :has(> .st-FieldInput:where(:disabled, :read-only))
+      :has(
+        > .st-FieldInput:where(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput:where(:disabled, :read-only)
+      )
     ) {
     background-image: linear-gradient(var(--gray-a2), var(--gray-a2));
     box-shadow: inset 0 0 0 var(--field-border-width) var(--gray-a6);
   }
 
   .st-FieldControl:where(.st-variant-classic):where(
-      :has(> .st-FieldInput:where(:disabled, :read-only))
+      :has(
+        > .st-FieldInput:where(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput:where(:disabled, :read-only)
+      )
     ) {
     background-image: linear-gradient(var(--gray-a2), var(--gray-a2));
   }
 
   .st-FieldControl:where(.st-variant-soft):where(
-      :has(> .st-FieldInput:where(:disabled, :read-only))
+      :has(
+        > .st-FieldInput:where(:disabled, :read-only),
+        > .st-ComboboxChips > .st-FieldInput:where(:disabled, :read-only)
+      )
     ) {
     background-color: var(--gray-a3);
   }
