@@ -53,6 +53,7 @@ export const navigation: NavGroup[] = [
       { title: 'Avatar', href: '/components/avatar' },
       { title: 'Badge', href: '/components/badge' },
       { title: 'Callout', href: '/components/callout' },
+      { title: 'Card', href: '/components/card' },
       { title: 'Checkbox', href: '/components/checkbox' },
       { title: 'Checkbox Cards', href: '/components/checkbox-cards' },
       { title: 'Checkbox Group', href: '/components/checkbox-group' },

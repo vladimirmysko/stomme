@@ -5,7 +5,7 @@ A themeable design system for React, built on [Base UI](https://base-ui.com) and
 [Radix Themes](https://www.radix-ui.com/themes).
 
 > Early work in progress: tokens, `<Theme>`, the layout and typography components,
-> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `ContextMenu`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
+> `Button`, `IconButton`, `Field`, `Accordion`, `AlertDialog`, `Autocomplete`, `Dialog`, `DropdownMenu`, `HoverCard`, `Popover`, `Progress`, `Avatar`, `Badge`, `Callout`, `Card`, `Checkbox`, `CheckboxGroup`, `CheckboxCards`, `ContextMenu`, `Radio`, `RadioGroup`, `RadioCards`, `ScrollArea`, `SegmentedControl`, `Separator`, `Slider`, `Switch`, `Table`, `TextArea`, `Tooltip`, `Spinner`, `VisuallyHidden` and a first set of icons are in place.
 
 ## Usage
 
@@ -421,6 +421,25 @@ import { InfoCircledIcon } from '@vladimirmysko/stomme/icons';
   </Callout.Icon>
   <Callout.Text>Access denied.</Callout.Text>
 </Callout.Root>;
+```
+
+### Cards
+
+`Card` has the props and look of
+[Radix Themes' Card](https://www.radix-ui.com/themes/docs/components/card): a
+`div` that takes `size` (`"1"` to `"5"`, responsive), `variant` (`surface`,
+`classic`, `ghost`, and `soft`, a grey tint Radix doesn't have) and the margin
+props. An `Inset` inside bleeds into its
+padding. Rendered as a link, button or label it reacts to hover and press, and
+as a Base UI trigger it stays highlighted while its popup is open. Base UI has
+no card, so it is built on `useRender` and runs on the server.
+
+```tsx
+import { Card, Text } from '@vladimirmysko/stomme';
+
+<Card render={<a href="/quick-start" />} variant="classic">
+  <Text weight="bold">Quick start</Text>
+</Card>;
 ```
 
 ### Code blocks

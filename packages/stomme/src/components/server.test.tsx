@@ -6,6 +6,7 @@ import { Badge } from './badge/badge';
 import { Blockquote } from './blockquote/blockquote';
 import { CalloutIcon, CalloutRoot, CalloutText } from './callout/callout';
 import { Box } from './box/box';
+import { Card } from './card/card';
 import { Code } from './code/code';
 import {
   CodeBlockContent,
@@ -39,7 +40,7 @@ import * as icons from '../icons';
 
 /*
  * The layout, typography and static components (AspectRatio, Inset, Spinner,
- * VisuallyHidden, icons, Callout, DataList, CodeBlock but its copy button, the parts of Table inside the
+ * VisuallyHidden, icons, Card, Callout, DataList, CodeBlock but its copy button, the parts of Table inside the
  * table) have no 'use client' and must stay server components. Calling one as
  * a plain function, outside any React render, throws if it calls a hook. Without `document`, Base UI's `useRender`
  * calls none.
@@ -139,6 +140,14 @@ describe('components on the server', () => {
     const element = AspectRatio({ ratio: 2 });
     expect(element.type).toBe('div');
     expect((element.props as { className: string }).className).toBe('st-AspectRatio st-r-ratio');
+  });
+
+  it('renders Card without hooks', () => {
+    const element = Card({ size: '3', variant: 'ghost' });
+    expect(element.type).toBe('div');
+    expect((element.props as { className: string }).className).toBe(
+      'st-BaseCard st-Card st-variant-ghost st-r-size-3',
+    );
   });
 
   it('renders Inset without hooks', () => {

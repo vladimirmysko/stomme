@@ -1,9 +1,9 @@
 /*
- * Ported from Radix Themes' BaseCard, for CheckboxCards and the cards to come
- * (Card, RadioCards). The component sets `--base-card-padding-*`,
- * `--base-card-border-radius` and `--base-card-border-width`; the padding is
- * logical (`inline-start` / `inline-end`), where Radix's is left and right.
- * The shadows are tokens in tokens/base.css.
+ * Ported from Radix Themes' BaseCard, for Card, CheckboxCards and RadioCards.
+ * The component sets `--base-card-padding-*`, `--base-card-border-radius` and
+ * `--base-card-border-width`; the padding is logical (`inline-start` /
+ * `inline-end`), where Radix's is left and right. The shadows are tokens in
+ * tokens/base.css.
  */
 @layer stomme.components {
   .st-BaseCard {

@@ -7,6 +7,7 @@ export * from './components/avatar';
 export * from './components/badge';
 export * from './components/blockquote';
 export * from './components/callout';
+export * from './components/card';
 export * from './components/checkbox';
 export * from './components/checkbox-cards';
 export * from './components/checkbox-group';

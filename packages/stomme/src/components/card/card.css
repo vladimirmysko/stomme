@@ -1,0 +1,233 @@
+/*
+ * Ported from Radix Themes' Card. The card is a BaseCard (base-card.css);
+ * sizes come from the size utilities (card.props.ts), which set
+ * `--card-padding` and `--card-border-radius`. A card rendered as a link,
+ * button or label reacts to hover and press. Radix's `[data-state='open']` is
+ * Base UI's `[data-popup-open]`, set on a trigger while its popup is open.
+ * The shadows are tokens in tokens/base.css.
+ */
+@layer stomme.components {
+  .st-Card {
+    --base-card-padding-top: var(--card-padding);
+    --base-card-padding-bottom: var(--card-padding);
+    --base-card-padding-inline-start: var(--card-padding);
+    --base-card-padding-inline-end: var(--card-padding);
+    --base-card-border-radius: var(--card-border-radius);
+    --base-card-border-width: var(--card-border-width);
+  }
+
+  /* A link or button starts from no browser styles; BaseCard and the rules
+     here set the rest. */
+  :where(.st-Card):where(:any-link, button) {
+    all: unset;
+  }
+
+  :where(.st-Card):where(:any-link, button, label) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(.st-Card):where(:any-link) {
+    cursor: var(--cursor-link);
+  }
+
+  :where(.st-Card):where(button, label) {
+    cursor: var(--cursor-button);
+  }
+
+  .st-Card:where(:focus-visible) {
+    outline: 2px solid var(--focus-8);
+    outline-offset: -1px;
+  }
+
+  .st-Card:where(:focus-visible)::after {
+    outline: inherit;
+  }
+
+  .st-Card:where(:focus-visible):where(:active:not([data-popup-open]))::before {
+    background-image: linear-gradient(var(--focus-a2), var(--focus-a2));
+  }
+
+  /* Surface */
+
+  .st-Card:where(.st-variant-surface) {
+    --card-border-width: 1px;
+    --card-background-color: var(--color-panel);
+  }
+
+  .st-Card:where(.st-variant-surface)::before {
+    background-color: var(--card-background-color);
+    backdrop-filter: var(--backdrop-filter-panel);
+  }
+
+  .st-Card:where(.st-variant-surface)::after {
+    box-shadow: var(--base-card-surface-box-shadow);
+  }
+
+  @media (hover: hover) {
+    .st-Card:where(.st-variant-surface):where(:any-link, button, label):where(:hover)::after {
+      box-shadow: var(--base-card-surface-hover-box-shadow);
+    }
+  }
+
+  .st-Card:where(.st-variant-surface):where(:any-link, button, label):where(
+      [data-popup-open]
+    )::after {
+    box-shadow: var(--base-card-surface-hover-box-shadow);
+  }
+
+  .st-Card:where(.st-variant-surface):where(:any-link, button, label):where(
+      :active:not([data-popup-open])
+    )::after {
+    box-shadow: var(--base-card-surface-active-box-shadow);
+  }
+
+  /* Classic */
+
+  .st-Card:where(.st-variant-classic) {
+    --card-border-width: 1px;
+    --card-background-color: var(--color-panel);
+    box-shadow: var(--base-card-classic-box-shadow-outer);
+    transition: box-shadow 120ms;
+  }
+
+  .st-Card:where(.st-variant-classic)::before {
+    background-color: var(--card-background-color);
+    backdrop-filter: var(--backdrop-filter-panel);
+  }
+
+  .st-Card:where(.st-variant-classic)::after {
+    box-shadow: var(--base-card-classic-box-shadow-inner);
+  }
+
+  @media (hover: hover) {
+    .st-Card:where(.st-variant-classic):where(:any-link, button, label):where(:hover) {
+      box-shadow: var(--base-card-classic-hover-box-shadow-outer);
+      transition-duration: 40ms;
+    }
+
+    .st-Card:where(.st-variant-classic):where(:any-link, button, label):where(:hover)::after {
+      box-shadow: var(--base-card-classic-hover-box-shadow-inner);
+    }
+  }
+
+  .st-Card:where(.st-variant-classic):where(:any-link, button, label):where([data-popup-open]) {
+    box-shadow: var(--base-card-classic-hover-box-shadow-outer);
+    transition-duration: 40ms;
+  }
+
+  .st-Card:where(.st-variant-classic):where(:any-link, button, label):where(
+      [data-popup-open]
+    )::after {
+    box-shadow: var(--base-card-classic-hover-box-shadow-inner);
+  }
+
+  .st-Card:where(.st-variant-classic):where(:any-link, button, label):where(
+      :active:not([data-popup-open])
+    ) {
+    box-shadow: var(--base-card-classic-active-box-shadow-outer);
+    transition-duration: 40ms;
+  }
+
+  .st-Card:where(.st-variant-classic):where(:any-link, button, label):where(
+      :active:not([data-popup-open])
+    )::after {
+    box-shadow: var(--base-card-classic-active-box-shadow-inner);
+  }
+
+  /*
+   * Soft: a grey tint and no border, a step darker on hover and another on
+   * press, like a soft gray Button. Radix's Card has no soft variant.
+   */
+
+  .st-Card:where(.st-variant-soft) {
+    --card-border-width: 0px;
+    --card-background-color: var(--gray-a3);
+  }
+
+  .st-Card:where(.st-variant-soft)::before {
+    background-color: var(--card-background-color);
+  }
+
+  @media (hover: hover) {
+    .st-Card:where(.st-variant-soft):where(:any-link, button, label):where(:hover) {
+      --card-background-color: var(--gray-a4);
+    }
+  }
+
+  .st-Card:where(.st-variant-soft):where(:any-link, button, label):where([data-popup-open]) {
+    --card-background-color: var(--gray-a4);
+  }
+
+  .st-Card:where(.st-variant-soft):where(:any-link, button, label):where(
+      :active:not([data-popup-open])
+    ) {
+    --card-background-color: var(--gray-a5);
+  }
+
+  /*
+   * Ghost: no background or border, and pulled out by its padding with
+   * negative margins, so at rest its content lines up with the content
+   * around it, and a hover fill has room. A margin prop adds to the offset
+   * (`mt="2"` is space-2 minus the padding), through the overrides the margin
+   * utilities read. `--margin-*` start at zero here so they aren't inherited;
+   * a margin utility, in a later layer, wins.
+   */
+
+  .st-Card:where(.st-variant-ghost) {
+    --card-border-width: 0px;
+    --margin-top: 0px;
+    --margin-right: 0px;
+    --margin-bottom: 0px;
+    --margin-left: 0px;
+    --margin-top-override: calc(var(--margin-top) - var(--card-padding));
+    --margin-right-override: calc(var(--margin-right) - var(--card-padding));
+    --margin-bottom-override: calc(var(--margin-bottom) - var(--card-padding));
+    --margin-left-override: calc(var(--margin-left) - var(--card-padding));
+    margin: var(--margin-top-override) var(--margin-right-override) var(--margin-bottom-override)
+      var(--margin-left-override);
+  }
+
+  /* The overrides are for the card itself, not for margins inside it. */
+  :where(.st-Card.st-variant-ghost) > * {
+    --margin-top-override: initial;
+    --margin-right-override: initial;
+    --margin-bottom-override: initial;
+    --margin-left-override: initial;
+  }
+
+  @media (hover: hover) {
+    .st-Card:where(.st-variant-ghost):where(:any-link, button, label):where(:hover) {
+      background-color: var(--gray-a3);
+    }
+
+    .st-Card:where(.st-variant-ghost):where(:any-link, button, label):where(:hover:focus-visible) {
+      background-color: var(--focus-a2);
+    }
+  }
+
+  .st-Card:where(.st-variant-ghost):where(:any-link, button, label):where([data-popup-open]) {
+    background-color: var(--gray-a3);
+  }
+
+  .st-Card:where(.st-variant-ghost):where(:any-link, button, label):where(
+      :active:not([data-popup-open])
+    ) {
+    background-color: var(--gray-a4);
+  }
+
+  .st-Card:where(.st-variant-ghost):where(:any-link, button, label):where(
+      [data-popup-open],
+      :active
+    ):where(:focus-visible) {
+    background-color: var(--focus-a2);
+  }
+
+  /* A tap highlight that follows the card's shape */
+  @media (pointer: coarse) {
+    .st-Card:where(:any-link, button, label):where(
+        :active:not(:focus-visible, [data-popup-open])
+      )::before {
+      background-image: linear-gradient(var(--gray-a4), var(--gray-a4));
+    }
+  }
+}

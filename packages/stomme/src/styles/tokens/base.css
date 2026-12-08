@@ -262,12 +262,14 @@
       )
       var(--stomme-dark, brightness(0.95) saturate(1.2));
 
-    /* Cards (CheckboxCards, RadioCards), from Radix Themes' BaseCard. The classic outer
+    /* Cards (Card, CheckboxCards, RadioCards), from Radix Themes' BaseCard. The classic outer
        shadow is the inner one with a 1px smaller spread, and every state has
        as many shadows, so they transition. */
     --base-card-surface-box-shadow: 0 0 0 1px color-mix(in oklab, var(--gray-a5), var(--gray-5) 25%);
     --base-card-surface-hover-box-shadow: 0 0 0 1px
       color-mix(in oklab, var(--gray-a7), var(--gray-7) 25%);
+    --base-card-surface-active-box-shadow: 0 0 0 1px
+      color-mix(in oklab, var(--gray-a6), var(--gray-6) 25%);
     --base-card-classic-border-color: var(
         --stomme-light,
         color-mix(in oklab, var(--gray-a3), var(--gray-3) 25%)
@@ -276,6 +278,11 @@
     --base-card-classic-hover-border-color: var(
         --stomme-light,
         color-mix(in oklab, var(--gray-a4), var(--gray-4) 25%)
+      )
+      var(--stomme-dark, color-mix(in oklab, var(--gray-a6), var(--gray-6) 25%));
+    --base-card-classic-active-border-color: var(
+        --stomme-light,
+        color-mix(in oklab, var(--gray-a3), var(--gray-3) 25%)
       )
       var(--stomme-dark, color-mix(in oklab, var(--gray-a6), var(--gray-6) 25%));
     --base-card-classic-box-shadow-inner: var(
@@ -349,6 +356,42 @@
         0 0 3px -3px var(--gray-a3),
         0 0 12px -3px var(--gray-a3),
         0 0 16px -9px var(--gray-a7)
+      );
+    --base-card-classic-active-box-shadow-inner: var(
+        --stomme-light,
+        0 0 0 1px var(--base-card-classic-active-border-color),
+        0 0 0 1px var(--color-transparent),
+        0 0 0 0.5px var(--black-a1),
+        0 1px 1px 0 var(--gray-a4),
+        0 2px 1px -1px var(--black-a1),
+        0 1px 3px 0 var(--black-a1)
+      )
+      var(
+        --stomme-dark,
+        0 0 0 1px var(--base-card-classic-active-border-color),
+        0 0 0 1px var(--color-transparent),
+        0 0 0 0.5px var(--black-a3),
+        0 1px 1px 0 var(--black-a6),
+        0 2px 1px -1px var(--black-a6),
+        0 1px 3px 0 var(--black-a5)
+      );
+    --base-card-classic-active-box-shadow-outer: var(
+        --stomme-light,
+        0 0 0 0 var(--base-card-classic-active-border-color),
+        0 0 0 0 var(--color-transparent),
+        0 0 0 0 var(--black-a1),
+        0 1px 1px -1px var(--gray-a4),
+        0 2px 1px -2px var(--black-a1),
+        0 1px 3px -1px var(--black-a1)
+      )
+      var(
+        --stomme-dark,
+        0 0 0 0 var(--base-card-classic-active-border-color),
+        0 0 0 0 var(--color-transparent),
+        0 0 0 0 var(--black-a3),
+        0 1px 1px -1px var(--black-a6),
+        0 2px 1px -2px var(--black-a6),
+        0 1px 3px -1px var(--black-a5)
       );
 
     /* Accordion: an item's content opens and closes, and its chevron turns. */

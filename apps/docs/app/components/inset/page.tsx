@@ -4,6 +4,7 @@ import type * as React from 'react';
 import {
   Box,
   Button,
+  Card,
   Code,
   Dialog,
   Flex,
@@ -37,28 +38,10 @@ const imageStyle = {
   backgroundColor: 'var(--gray-5)',
 } as const;
 
-/*
- * Stomme has no Card yet, so the demos frame Inset in a panel that sets the
- * same properties a card will: what the Containers section describes.
- */
-const panelStyle = {
-  '--inset-padding-top': 'calc(var(--space-4) - 1px)',
-  '--inset-padding-right': 'calc(var(--space-4) - 1px)',
-  '--inset-padding-bottom': 'calc(var(--space-4) - 1px)',
-  '--inset-padding-left': 'calc(var(--space-4) - 1px)',
-  '--inset-border-width': '1px',
-  '--inset-border-radius': 'var(--radius-4)',
-  boxSizing: 'border-box',
-  padding: 'calc(var(--space-4) - 1px)',
-  border: '1px solid var(--gray-a6)',
-  borderRadius: 'var(--radius-4)',
-  backgroundColor: 'var(--color-panel-solid)',
-} as React.CSSProperties;
-
 function Panel({ children, width = '240px' }: { children: React.ReactNode; width?: string }) {
   return (
-    <Box width={width} style={panelStyle}>
-      {children}
+    <Box width={width}>
+      <Card size="2">{children}</Card>
     </Box>
   );
 }
